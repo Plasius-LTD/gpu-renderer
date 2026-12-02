@@ -11,6 +11,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+- Strengthen tokenless publication with a pinned npm client, an immediate current-main check and isolated OIDC publishing configuration.
+- Resolve the existing development process launcher to compatible patched versions and verify batch-argument boundaries.
+
 - **Added**
   - (placeholder)
 
