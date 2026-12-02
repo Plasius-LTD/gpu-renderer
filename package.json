@@ -40,7 +40,10 @@
     "zero-three:source": "node scripts/verify-zero-three.cjs --source-only",
     "zero-three:test": "node --test tests/zero-three.test.cjs",
     "pack:check": "node scripts/verify-public-package.cjs",
-    "prepublishOnly": "npm run build && npm run pack:check && npm run zero-three"
+    "prepublishOnly": "npm run build && npm run pack:check && npm run zero-three",
+    "test:release-policy": "node --test tests/tokenless-release-guards.tests.cjs tests/process-launcher.tests.cjs",
+    "posttest": "npm run test:release-policy",
+    "posttest:coverage": "npm run test:release-policy"
   },
   "keywords": [
     "webgpu",

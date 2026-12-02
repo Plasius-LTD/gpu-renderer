@@ -349,3 +349,7 @@ separate professional WebGPU animation API.
 inspection still redraws the paused pose. `start()` and `stop()` are idempotent;
 resuming excludes paused wall time, and a destroyed renderer cannot restart.
 Hosts can call `stop()` immediately after mounting when reduced motion is requested.
+
+## Tokenless publication
+
+Releases use this repository’s main `cd.yml` workflow and protected production environment with npm Trusted Publishing. The publishing job pins the reviewed npm client, rechecks current main immediately before publication, and isolates empty npm configuration. See the [release guard design](docs/design/tokenless-release-guards.md).
