@@ -16,6 +16,9 @@ All notable changes to this project will be documented in this file.
   bounded allocations, explicit scene revisions and failure-safe publication.
   Native image, cold/warm performance and visual-fidelity qualification remain
   required before adoption; diffuse reuse is an approximate hybrid technique.
+  Retain 58 native 1080p/4K cold/warm captures and their failed adoption gates;
+  exact shadows preserve pixels but are slower, and diffuse reuse shows cell
+  patches. Preserve the default-off state and all earlier evidence.
 
 - Add experimental coverage-first progressive GPU sum/count storage, bounded
   focus/stationary work ownership, GPU target generation and native-room prefix

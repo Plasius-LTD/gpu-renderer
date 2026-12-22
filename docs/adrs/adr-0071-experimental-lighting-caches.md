@@ -26,3 +26,12 @@ No frame reuse, radiance reprojection, changed camera-sample counts, changed bou
 Freeze the full native scene, sampler, depth policy and reference before comparing cache-off, each child and both children. Report cold construction, warm frame time, update overhead, cache coverage and allocations separately at native 1080p and 4K. Cold/no-reuse and exact-shadow controls must preserve the reference image and sample accounting. Diffuse reuse must satisfy retained image/energy/silhouette requirements and at least 4/5 in each agreed visual category against full-fidelity references before adoption. Timing alone cannot qualify it.
 
 Require portable lifecycle/admission tests, assembled WGSL compilation, GPU collision/invalidation/protected-material controls and real-device scene captures. Preserve failed candidates and historical evidence. No performance, 24 FPS or memory-reduction claim follows from implementation alone. Disable either child independently to restore its native work; disabling both restores the unchanged dispatcher.
+
+## Initial qualification outcome
+
+The [22 December native screen](../evidence/lighting-cache-screen-2026-12-22.md)
+completed both resolutions and rejected adoption. Exact shadow reuse preserved
+all pixels but was slower. Diffuse reuse reduced segments yet introduced visible
+cell patches; no mode passed the timing confidence gate. The experiment remains
+default off. Reconstructing and validating diffuse reuse, improving exact-shadow
+coverage, and converged-reference/motion qualification are required before rollout.

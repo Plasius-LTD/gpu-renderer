@@ -9,7 +9,9 @@ Diffuse reuse approximates indirect lighting on guarded rough opaque surfaces;
 static-shadow reuse requires an exact visibility-query match. Both use bounded
 GPU storage, with a configurable 128 MiB allocation cap. No production path is
 enabled and no speed or quality improvement is claimed before native cold/warm
-qualification. See [ADR 0071](docs/adrs/adr-0071-experimental-lighting-caches.md).
+qualification. The [native 1080p/4K screen](docs/evidence/lighting-cache-screen-2026-12-22.md)
+completed but rejected adoption: exact shadows were slower and diffuse reuse
+introduced visible cell patches. See [ADR 0071](docs/adrs/adr-0071-experimental-lighting-caches.md).
 
 The progressive refinement laboratory starts with one complete sample everywhere,
 then admits focus work from gpu-performance's budget plan and catches up all

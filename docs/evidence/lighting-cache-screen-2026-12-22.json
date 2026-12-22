@@ -1,0 +1,376 @@
+{
+  "schemaVersion": 1,
+  "task": "https://github.com/Plasius-LTD/gpu-renderer/issues/320",
+  "disposition": "experimental-not-qualified",
+  "device": "Apple M2 Max / WebGPU metal-3",
+  "nativeResolutions": {
+    "1080p": [
+      1920,
+      1080
+    ],
+    "4k": [
+      3840,
+      2160
+    ]
+  },
+  "sceneTriangles": 354246,
+  "actualSpp": 1,
+  "sequencePeriod": 32,
+  "ordinaryDepth": 20,
+  "opticalInterfaceBudget": 2048,
+  "seed": 7,
+  "denoise": false,
+  "splitting": false,
+  "cacheResidentBytes": 119538688,
+  "qualityQualified": false,
+  "performanceQualified": false,
+  "archives": {
+    "1080p": {
+      "name": "renderer-lighting-cache-copy-1080p-2026-12-22",
+      "manifestSha256": "12369b2648f637db0678ac4abbfbdb7983b08deb3ddefc4605299f3830fd4ccd",
+      "analysisSha256": "2f07f9f0f2fe055a55a1efc14366fc5eab18384947fc71c942218416b48bab16",
+      "frames": 29,
+      "inputManifestSha256": "d7a287701692818528b624e0e07e54754cd497b7b096fb52fb4ca2081fc4ef80",
+      "cacheSourceCommit": "20eeed32c19ceb51592d02e1603a5d3b979f4fbb",
+      "cacheSourceFiles": {
+        "wavefront-lighting-cache.js": "78dd1de7c06c1c0e6234049874ded649bf894bc7dd67076a2240a0676e7730c3",
+        "wavefront-lighting-cache-shader.js": "fdf53f9a97c93f31286a2f7c0b5150813365c2fce5ab594850dd1031f85dd4b5",
+        "wavefront-lighting-cache-runtime.js": "9481aa77929ccdb6c459d3a27a535ed0aea0ee9a3b10ebf2736fe450c55ec210"
+      }
+    },
+    "4k": {
+      "name": "renderer-lighting-cache-copy-4k-2026-12-22",
+      "manifestSha256": "6cba46dace36b24f8b4c1a871cdd7ce3266606dc017f42a8e834d33bcfc96f93",
+      "analysisSha256": "00d8d3a7b61307e48e13b580d0995ac37161f36f70ef983bb50b1a6f90fded7d",
+      "frames": 29,
+      "inputManifestSha256": "85e034c5f854c5519638a31bba0da3405d6d6b8a7842fd301d5f79e8d7bfd173",
+      "cacheSourceCommit": "20eeed32c19ceb51592d02e1603a5d3b979f4fbb",
+      "cacheSourceFiles": {
+        "wavefront-lighting-cache.js": "78dd1de7c06c1c0e6234049874ded649bf894bc7dd67076a2240a0676e7730c3",
+        "wavefront-lighting-cache-shader.js": "fdf53f9a97c93f31286a2f7c0b5150813365c2fce5ab594850dd1031f85dd4b5",
+        "wavefront-lighting-cache-runtime.js": "9481aa77929ccdb6c459d3a27a535ed0aea0ee9a3b10ebf2736fe450c55ec210"
+      }
+    }
+  },
+  "results": {
+    "1080p": {
+      "shadow": {
+        "baselineMs": 10477.5,
+        "coldMs": 10764.149999976158,
+        "warmMs": 10613.699999928474,
+        "improvementPercent": -1.3275189643357332,
+        "lower95Percent": -18.944349208381688,
+        "timingGate": false,
+        "nrmse": 0,
+        "energyDrift": 0,
+        "totalSegments": 5202622,
+        "shadowQueries": 7420450,
+        "shadowHits": 262144,
+        "diffuseHits": 0,
+        "statistics": {
+          "shadowQueries": 7420450,
+          "shadowHits": 262144,
+          "shadowInserts": 0,
+          "shadowInsertMisses": 7158306,
+          "diffuseEligible": 0,
+          "diffuseHits": 0,
+          "diffuseNewCells": 0,
+          "diffuseObservations": 0,
+          "diffuseSpreadVetoes": 0,
+          "diffuseCollisions": 0,
+          "diffuseInvalid": 0,
+          "diffuseMisses": 0
+        },
+        "pairs": [
+          {
+            "round": 0,
+            "baselineFirst": true,
+            "baselineMs": 10686,
+            "candidateMs": 10679.699999809265
+          },
+          {
+            "round": 1,
+            "baselineFirst": false,
+            "baselineMs": 10269,
+            "candidateMs": 10547.700000047684
+          }
+        ],
+        "coldFramesMs": [
+          10682.099999904633,
+          10846.200000047684
+        ],
+        "imageScreenPassed": true,
+        "baselineSegments": 5202622,
+        "segmentReductionPercent": 0.0
+      },
+      "diffuse": {
+        "baselineMs": 10394.849999904633,
+        "coldMs": 10618.200000047684,
+        "warmMs": 9672.799999952316,
+        "improvementPercent": 6.918080185080661,
+        "lower95Percent": -25.173086062013205,
+        "timingGate": false,
+        "nrmse": 0.4509959475043398,
+        "energyDrift": 4.20091246880392e-05,
+        "totalSegments": 3584752,
+        "shadowQueries": 0,
+        "shadowHits": 0,
+        "diffuseHits": 1165820,
+        "statistics": {
+          "shadowQueries": 0,
+          "shadowHits": 0,
+          "shadowInserts": 0,
+          "shadowInsertMisses": 0,
+          "diffuseEligible": 1569872,
+          "diffuseHits": 1165820,
+          "diffuseNewCells": 0,
+          "diffuseObservations": 0,
+          "diffuseSpreadVetoes": 325153,
+          "diffuseCollisions": 53749,
+          "diffuseInvalid": 0,
+          "diffuseMisses": 78899
+        },
+        "pairs": [
+          {
+            "round": 0,
+            "baselineFirst": true,
+            "baselineMs": 10510.699999809265,
+            "candidateMs": 9518.099999904633
+          },
+          {
+            "round": 1,
+            "baselineFirst": false,
+            "baselineMs": 10279,
+            "candidateMs": 9827.5
+          }
+        ],
+        "coldFramesMs": [
+          10573.400000095367,
+          10663
+        ],
+        "imageScreenPassed": false,
+        "baselineSegments": 5202622,
+        "segmentReductionPercent": 31.09720444806484
+      },
+      "combined": {
+        "baselineMs": 11475.5,
+        "coldMs": 11677.549999952316,
+        "warmMs": 10346.649999976158,
+        "improvementPercent": 9.839471746509782,
+        "lower95Percent": 2.177788523936491,
+        "timingGate": false,
+        "nrmse": 0.45074064806996816,
+        "energyDrift": 3.939606104616092e-05,
+        "totalSegments": 3588385,
+        "shadowQueries": 5572984,
+        "shadowHits": 165199,
+        "diffuseHits": 1163044,
+        "statistics": {
+          "shadowQueries": 5572984,
+          "shadowHits": 165199,
+          "shadowInserts": 0,
+          "shadowInsertMisses": 5407785,
+          "diffuseEligible": 1569872,
+          "diffuseHits": 1163044,
+          "diffuseNewCells": 0,
+          "diffuseObservations": 0,
+          "diffuseSpreadVetoes": 325153,
+          "diffuseCollisions": 53747,
+          "diffuseInvalid": 0,
+          "diffuseMisses": 81675
+        },
+        "pairs": [
+          {
+            "round": 0,
+            "baselineFirst": true,
+            "baselineMs": 11521.700000047684,
+            "candidateMs": 10457.5
+          },
+          {
+            "round": 1,
+            "baselineFirst": false,
+            "baselineMs": 11429.299999952316,
+            "candidateMs": 10235.799999952316
+          }
+        ],
+        "coldFramesMs": [
+          11727.5,
+          11627.599999904633
+        ],
+        "imageScreenPassed": false,
+        "baselineSegments": 5202622,
+        "segmentReductionPercent": 31.02737427397185
+      }
+    },
+    "4k": {
+      "shadow": {
+        "baselineMs": 39506.049999952316,
+        "coldMs": 40825.10000002384,
+        "warmMs": 41026.90000009537,
+        "improvementPercent": -3.8951678149449886,
+        "lower95Percent": -44.54992197753475,
+        "timingGate": false,
+        "nrmse": 0,
+        "energyDrift": 0,
+        "totalSegments": 20814836,
+        "segmentReductionPercent": 0.0,
+        "shadowQueries": 29683018,
+        "shadowHits": 262144,
+        "diffuseHits": 0,
+        "statistics": {
+          "shadowQueries": 29683018,
+          "shadowHits": 262144,
+          "shadowInserts": 0,
+          "shadowInsertMisses": 29420874,
+          "diffuseEligible": 0,
+          "diffuseHits": 0,
+          "diffuseNewCells": 0,
+          "diffuseObservations": 0,
+          "diffuseSpreadVetoes": 0,
+          "diffuseCollisions": 0,
+          "diffuseInvalid": 0,
+          "diffuseMisses": 0
+        },
+        "pairs": [
+          {
+            "round": 0,
+            "baselineFirst": true,
+            "baselineMs": 38944.200000047684,
+            "candidateMs": 41707.200000047684
+          },
+          {
+            "round": 1,
+            "baselineFirst": false,
+            "baselineMs": 40067.89999985695,
+            "candidateMs": 40346.60000014305
+          }
+        ],
+        "coldFramesMs": [
+          41030.5,
+          40619.700000047684
+        ],
+        "imageScreenPassed": true,
+        "baselineSegments": 20814836
+      },
+      "diffuse": {
+        "baselineMs": 39660.34999990463,
+        "coldMs": 40904.14999997616,
+        "warmMs": 36369.800000071526,
+        "improvementPercent": 8.293891045356,
+        "lower95Percent": 1.5091879413342113,
+        "timingGate": false,
+        "nrmse": 0.45712507310883765,
+        "energyDrift": 5.496493418044842e-05,
+        "totalSegments": 15730345,
+        "segmentReductionPercent": 24.42724506693207,
+        "shadowQueries": 0,
+        "shadowHits": 0,
+        "diffuseHits": 3552174,
+        "statistics": {
+          "shadowQueries": 0,
+          "shadowHits": 0,
+          "shadowInserts": 0,
+          "shadowInsertMisses": 0,
+          "diffuseEligible": 6279431,
+          "diffuseHits": 3552174,
+          "diffuseNewCells": 0,
+          "diffuseObservations": 0,
+          "diffuseSpreadVetoes": 88772,
+          "diffuseCollisions": 222553,
+          "diffuseInvalid": 0,
+          "diffuseMisses": 2638485
+        },
+        "pairs": [
+          {
+            "round": 0,
+            "baselineFirst": true,
+            "baselineMs": 39878.299999952316,
+            "candidateMs": 36357.90000009537
+          },
+          {
+            "round": 1,
+            "baselineFirst": false,
+            "baselineMs": 39442.39999985695,
+            "candidateMs": 36381.700000047684
+          }
+        ],
+        "coldFramesMs": [
+          40871.40000009537,
+          40936.89999985695
+        ],
+        "imageScreenPassed": false,
+        "baselineSegments": 20814836
+      },
+      "combined": {
+        "baselineMs": 39285.950000047684,
+        "coldMs": 39960.65000009537,
+        "warmMs": 35606,
+        "improvementPercent": 9.36491671507509,
+        "lower95Percent": 4.7135039646909815,
+        "timingGate": false,
+        "nrmse": 0.4566704309803095,
+        "energyDrift": 5.150661335509507e-05,
+        "totalSegments": 15759097,
+        "segmentReductionPercent": 24.28911282318055,
+        "shadowQueries": 23547260,
+        "shadowHits": 215735,
+        "diffuseHits": 3531215,
+        "statistics": {
+          "shadowQueries": 23547260,
+          "shadowHits": 215735,
+          "shadowInserts": 0,
+          "shadowInsertMisses": 23331525,
+          "diffuseEligible": 6279431,
+          "diffuseHits": 3531215,
+          "diffuseNewCells": 0,
+          "diffuseObservations": 0,
+          "diffuseSpreadVetoes": 88797,
+          "diffuseCollisions": 222553,
+          "diffuseInvalid": 0,
+          "diffuseMisses": 2659419
+        },
+        "pairs": [
+          {
+            "round": 0,
+            "baselineFirst": true,
+            "baselineMs": 39519.10000014305,
+            "candidateMs": 35673.5
+          },
+          {
+            "round": 1,
+            "baselineFirst": false,
+            "baselineMs": 39052.799999952316,
+            "candidateMs": 35538.5
+          }
+        ],
+        "coldFramesMs": [
+          40632.5,
+          39288.800000190735
+        ],
+        "imageScreenPassed": false,
+        "baselineSegments": 20814836
+      }
+    }
+  },
+  "validation": {
+    "tests": 622,
+    "passed": 622,
+    "skipped": 0,
+    "lineCoveragePercent": 96.25,
+    "changedSourceLineCoveragePercent": 100,
+    "portableCampaignTests": 259,
+    "gpuKeyMaterialControls": 13,
+    "gpuBankCopyControls": 16,
+    "sourceCiRun": "https://github.com/Plasius-LTD/gpu-renderer/actions/runs/51030391254",
+    "sourceCiConclusion": "success"
+  },
+  "limits": [
+    "Noisy one-SPP control, not converged full fidelity",
+    "Two timing pairs per mode, not sustained FPS",
+    "Completed-job timings, not GPU-only timestamps",
+    "Diffuse images have visible cell-shaped patches",
+    "Motion and scene/light invalidation image tests still required",
+    "Cache tables resident during paired baseline jobs; fully disabled runtime allocates zero",
+    "No production activation or release"
+  ]
+}
