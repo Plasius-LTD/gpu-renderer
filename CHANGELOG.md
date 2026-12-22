@@ -11,6 +11,12 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+- Add independent experimental diffuse-lighting and static-shadow cache policy,
+  GPU kernels and lifecycle integration (#320). Preserve default-off transport,
+  bounded allocations, explicit scene revisions and failure-safe publication.
+  Native image, cold/warm performance and visual-fidelity qualification remain
+  required before adoption; diffuse reuse is an approximate hybrid technique.
+
 - Add experimental coverage-first progressive GPU sum/count storage, bounded
   focus/stationary work ownership, GPU target generation and native-room prefix
   qualification controls (#286, site#2367). Preserve absolute camera ordinals,
