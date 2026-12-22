@@ -14,7 +14,7 @@ test('lighting caches are independent, disabled by default and allocate no off-s
 });
 test('admission counts both banks and tile records before allocation', () => {
   const o = lightingCacheOptions({ diffuse: true, staticShadows: true });
-  assert.equal(o.bytes, 2 * o.bankBytes + 256);
+  assert.equal(o.bytes, 2 * o.bankBytes + 512);
   assert.ok(o.bytes <= 128 * 1024 ** 2);
   assert.equal(o.markOffset + o.tilePixels * 16, o.bankBytes / 4);
   const rejected = lightingCacheOptions({ diffuse: true, allocationCapBytes: 1024 });
@@ -22,6 +22,8 @@ test('admission counts both banks and tile records before allocation', () => {
   assert.equal(rejected.bytes, 0);
   assert.match(rejected.reason, /allocation-cap/);
   assert.equal(lightingCacheOptions({ diffuse: true }, { maxBufferSize: 16 }).enabled, false);
+  assert.equal(lightingCacheOptions({ diffuse: true }, { maxStorageBuffersPerShaderStage: 10 }).enabled, true);
+  assert.equal(lightingCacheOptions({ diffuse: true }, { maxStorageBuffersPerShaderStage: 9 }).enabled, false);
 });
 test('all numerical controls reject invalid or unsupported input', () => {
   for (const options of [

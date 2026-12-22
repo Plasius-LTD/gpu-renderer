@@ -18,7 +18,7 @@ function harness(failure) {
     createCommandEncoder: () => encoder,
     queue: { writeBuffer: (...args) => calls.push(['write', ...args]), submit: args => calls.push(['submit', args]) },
   };
-  return { calls, buffers, encoder, create: options => createLightingCacheRuntime({ device, source, traceLayout: {}, options, usage, shaderStage: { COMPUTE: 4 } }) };
+  return { calls, buffers, encoder, create: options => createLightingCacheRuntime({ device, source, traceLayoutDescriptor: { entries: [{ binding: 0, buffer: {} }, { binding: 3, buffer: {} }] }, options, usage, shaderStage: { COMPUTE: 4 } }) };
 }
 test('off-state and rejected allocations create no buffers or pipelines', async () => {
   const h = harness();
@@ -29,6 +29,8 @@ test('off-state and rejected allocations create no buffers or pipelines', async 
 test('frame publication, diagnostic readback and warm reuse preserve immutable banks', async () => {
   const h = harness(), r = await h.create({ diffuse: true, staticShadows: true });
   assert.equal(r.enabled, true); assert.equal(h.buffers.reduce((n, b) => n + b.size, 0), r.memoryBytes);
+  assert.deepEqual(r.createTraceGroup([{ binding: 0 }, { binding: 3 }]).entries, [{ binding: 0 }]);
+  assert.ok(!r.pipelineLayout.bindGroupLayouts[0].entries.some(e => e.binding === 3));
   assert.throws(() => r.bindGroup, /active/);
   assert.equal(r.beginFrame({ epochs, diagnostics: true }).cold, true);
   assert.equal(r.flags, 3); assert.equal(r.bindGroup.entries[0].resource.buffer, h.buffers[0]);
@@ -41,8 +43,8 @@ test('frame publication, diagnostic readback and warm reuse preserve immutable b
   const stats = await r.readStatistics(async (buffer, bytes) => { assert.equal(buffer, h.buffers[1]); assert.equal(bytes, 256); const data = new Uint32Array(64); data[1] = 17; return data.buffer; });
   assert.equal(stats.shadowHits, 17);
   assert.equal(r.beginFrame({ epochs }).cold, false);
-  assert.equal(r.bindGroup.entries[0].resource.buffer, h.buffers[1]);
-  assert.ok(h.calls.some(c => c[0] === 'copy' && c[1] === h.buffers[1] && c[3] === h.buffers[0]));
+  assert.equal(r.bindGroup.entries[0].resource.buffer, h.buffers[0]);
+  assert.ok(h.calls.some(c => c[0] === 'copy' && c[1] === h.buffers[0] && c[2] === r.config.bankBytes && c[3] === h.buffers[0] && c[4] === 0));
   r.abortFrame(); r.abortFrame();
   assert.equal(r.beginFrame({ epochs }).cold, false); r.completeFrame();
   assert.equal(r.beginFrame({ epochs, reset: true }).cold, true); r.abortFrame();

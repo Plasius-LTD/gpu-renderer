@@ -5,7 +5,7 @@ const check = (condition, message) => { if (!condition) throw new Error(message)
 const STAT_NAMES = ['shadowQueries', 'shadowHits', 'shadowInserts', 'shadowInsertMisses', 'diffuseEligible', 'diffuseHits', 'diffuseNewCells', 'diffuseObservations', 'diffuseSpreadVetoes', 'diffuseCollisions', 'diffuseInvalid', 'diffuseMisses'];
 
 /** Internal experimental GPU integration. Callers own scene epochs and frame success. */
-export async function createLightingCacheRuntime({ device, source, traceLayout, options, wait = p => p, usage = globalThis.GPUBufferUsage, shaderStage = globalThis.GPUShaderStage }) {
+export async function createLightingCacheRuntime({ device, source, traceLayoutDescriptor, options, wait = p => p, usage = globalThis.GPUBufferUsage, shaderStage = globalThis.GPUShaderStage }) {
   const config = lightingCacheOptions(options, device.limits);
   if (!config.enabled) return { enabled: false, reason: config.reason, memoryBytes: 0, destroy() {} };
   const buffers = [];
@@ -13,10 +13,11 @@ export async function createLightingCacheRuntime({ device, source, traceLayout, 
   let state = createLightingCacheFrameState(), token = null, mode = 0, disposed = false;
   try {
     const layout = device.createBindGroupLayout({ label: 'lighting-cache-bindings', entries: [
-      { binding: 0, visibility: shaderStage.COMPUTE, buffer: { type: 'read-only-storage' } },
-      { binding: 1, visibility: shaderStage.COMPUTE, buffer: { type: 'storage' } },
-      { binding: 2, visibility: shaderStage.COMPUTE, buffer: { type: 'uniform' } },
+      { binding: 0, visibility: shaderStage.COMPUTE, buffer: { type: 'storage' } },
+      { binding: 1, visibility: shaderStage.COMPUTE, buffer: { type: 'uniform' } },
     ] });
+    check(traceLayoutDescriptor?.entries?.some(e => e.binding === 3 && e.buffer), 'Missing canonical accumulation binding');
+    const traceLayout = device.createBindGroupLayout({ ...traceLayoutDescriptor, label: 'lighting-cache-trace-layout', entries: traceLayoutDescriptor.entries.filter(e => e.binding !== 3) });
     const pipelineLayout = device.createPipelineLayout({ bindGroupLayouts: [traceLayout, layout] });
     const shader = withLightingCaches(source);
     const module = device.createShaderModule({ label: 'experimental-lighting-caches', code: shader });
@@ -27,17 +28,18 @@ export async function createLightingCacheRuntime({ device, source, traceLayout, 
     for (const entryPoint of ['resolveSurfaceRecords', 'reserveDiffuseLightingCells', 'collectDiffuseLightingCells']) {
       pipelines[entryPoint] = await wait(device.createComputePipelineAsync({ label: `lighting-cache-${entryPoint}`, layout: pipelineLayout, compute: { module, entryPoint } }));
     }
-    const banks = [0, 1].map(i => make(`lighting-cache-bank-${i}`, config.bankBytes, usage.STORAGE | usage.COPY_SRC | usage.COPY_DST));
+    const arena = make('lighting-cache-arena', 2 * config.bankBytes, usage.STORAGE | usage.COPY_SRC | usage.COPY_DST);
+    const diagnostic = make('lighting-cache-diagnostic', 256, usage.STORAGE | usage.COPY_DST);
     const uniform = make('lighting-cache-config', 256, usage.UNIFORM | usage.COPY_DST);
     const groups = [0, 1].map(read => device.createBindGroup({ layout, entries: [
-      { binding: 0, resource: { buffer: banks[read] } },
-      { binding: 1, resource: { buffer: banks[1 - read] } },
-      { binding: 2, resource: { buffer: uniform } },
+      { binding: 0, resource: { buffer: arena } },
+      { binding: 1, resource: { buffer: uniform } },
     ] }));
     let last = null, publishedBank = 0;
     const active = () => check(!disposed && token !== null, 'No active lighting cache frame');
     return {
       enabled: true, config, pipelines, pipelineLayout, source: shader, memoryBytes: config.bytes,
+      createTraceGroup(entries) { return device.createBindGroup({ layout: traceLayout, entries: entries.filter(e => e.binding !== 3) }); },
       get bindGroup() { active(); return groups[token.read]; },
       get flags() { return mode; },
       get evidence() { return last; },
@@ -56,11 +58,12 @@ export async function createLightingCacheRuntime({ device, source, traceLayout, 
           u.set([mode, config.diffuseOffset, config.shadowOffset, config.markOffset, config.diffuseEntries, config.shadowEntries, config.minimumObservations, config.maximumObservations]);
           f.set([config.cellSize, config.normalBins, config.roughnessFloor, config.baseColourFloor, config.relativeError, config.absoluteError], 8);
           u.set([token.generation, Number(diagnostics), config.tilePixels, 0], 16);
+          u.set([token.read * config.bankBytes / 4, token.write * config.bankBytes / 4, 0, 0], 20);
           device.queue.writeBuffer(uniform, 0, data);
           const encoder = device.createCommandEncoder({ label: 'lighting-cache-frame-begin' });
-          if (token.clear) { encoder.clearBuffer(banks[0]); encoder.clearBuffer(banks[1]); }
-          else encoder.copyBufferToBuffer(banks[token.read], 0, banks[token.write], 0, config.markOffset * 4);
-          encoder.clearBuffer(banks[token.write], 0, 256);
+          if (token.clear) { encoder.clearBuffer(arena); }
+          else encoder.copyBufferToBuffer(arena, token.read * config.bankBytes, arena, token.write * config.bankBytes, config.markOffset * 4);
+          encoder.clearBuffer(arena, token.write * config.bankBytes, 256);
           device.queue.submit([encoder.finish()]);
           last = { cold: token.clear, flags: mode, generation: token.generation, allocatedBytes: config.bytes, diagnostics, published: false };
         } catch (error) { state.abort(token); token = null; throw error; }
@@ -68,7 +71,7 @@ export async function createLightingCacheRuntime({ device, source, traceLayout, 
       },
       beginTile(encoder, pixels) {
         active(); check(Number.isInteger(pixels) && pixels > 0 && pixels <= config.tilePixels, 'Cache tile capacity exceeded');
-        if (mode & 1) encoder.clearBuffer(banks[token.write], config.markOffset * 4, config.tilePixels * 64);
+        if (mode & 1) encoder.clearBuffer(arena, token.write * config.bankBytes + config.markOffset * 4, config.tilePixels * 64);
       },
       collectTile(encoder, traceGroup, offsets, pixels) {
         active(); check(Number.isInteger(pixels) && pixels > 0 && pixels <= config.tilePixels, 'Cache tile capacity exceeded');
@@ -84,7 +87,10 @@ export async function createLightingCacheRuntime({ device, source, traceLayout, 
       abortFrame() { if (token) { state.abort(token); token = null; } },
       async readStatistics(readBuffer) {
         check(!disposed && token === null && last?.published && last.diagnostics, 'Statistics require a completed diagnostic frame');
-        const values = new Uint32Array(await readBuffer(banks[publishedBank], 256));
+        const encoder = device.createCommandEncoder({ label: 'lighting-cache-statistics' });
+        encoder.copyBufferToBuffer(arena, publishedBank * config.bankBytes, diagnostic, 0, 256);
+        device.queue.submit([encoder.finish()]);
+        const values = new Uint32Array(await readBuffer(diagnostic, 256));
         return Object.fromEntries(STAT_NAMES.map((name, i) => [name, values[i]]));
       },
       destroy() { if (disposed) return; disposed = true; state.dispose(); token = null; for (const b of buffers) b.destroy(); },

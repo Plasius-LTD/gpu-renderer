@@ -27,11 +27,11 @@ export function lightingCacheOptions(input = {}, limits = {}) {
   const shadowOffset = diffuseOffset + (o.diffuse ? o.diffuseEntries * LIGHTING_CACHE_LAYOUT.diffuseWords : 0);
   const markOffset = shadowOffset + (o.staticShadows ? o.shadowEntries * LIGHTING_CACHE_LAYOUT.shadowWords : 0);
   const bankBytes = flags ? (markOffset + (o.diffuse ? o.tilePixels * LIGHTING_CACHE_LAYOUT.markWords : 0)) * 4 : 0;
-  const requestedBytes = flags ? 2 * bankBytes + 256 : 0;
+  const requestedBytes = flags ? 2 * bankBytes + 512 : 0;
   let reason = flags ? null : 'disabled';
   if (requestedBytes > o.allocationCapBytes) reason = 'allocation-cap-exceeded';
-  if (bankBytes > Math.min(limits.maxBufferSize ?? Infinity, limits.maxStorageBufferBindingSize ?? Infinity)) reason = 'device-buffer-limit-exceeded';
-  if (flags && (limits.maxStorageBuffersPerShaderStage ?? 16) < 16) reason = 'device-storage-binding-limit-exceeded';
+  if (2 * bankBytes > Math.min(limits.maxBufferSize ?? Infinity, limits.maxStorageBufferBindingSize ?? Infinity)) reason = 'device-buffer-limit-exceeded';
+  if (flags && (limits.maxStorageBuffersPerShaderStage ?? 10) < 10) reason = 'device-storage-binding-limit-exceeded';
   const enabled = flags !== 0 && reason === null;
   return Object.freeze({ ...o, flags, enabled, reason, diffuseOffset, shadowOffset, markOffset, bankBytes, requestedBytes, bytes: enabled ? requestedBytes : 0 });
 }

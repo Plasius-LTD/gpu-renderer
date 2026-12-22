@@ -25,7 +25,9 @@ test('diffuse reuse preserves live material evaluation and excludes optical and 
   assert.match(s, /resolve_complete_path_tree/);
   assert.match(s, /total.xyz - pathNodes\[root\].directRadiance/);
   assert.match(s, /mean \* hit.color.xyz/);
-  assert.match(s, /lightingCacheWrite\[entry \+ 17u\].*lightingCacheConfig.frame.x/);
+  assert.match(s, /lightingCacheArena\[lightingCacheConfig.banks.y \+ entry \+ 17u\].*lightingCacheConfig.frame.x/);
+  assert.equal((s.match(/@group\(1\).*var<storage/g) ?? []).length, 1);
+  assert.match(s, /atomicLoad\(&lightingCacheArena\[lightingCacheConfig.banks.x \+ index\]\)/);
   assert.match(s, /reserveDiffuseLightingCells/);
   assert.match(s, /collectDiffuseLightingCells/);
 });

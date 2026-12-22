@@ -12,17 +12,20 @@ export function withLightingCaches(source, enabled = true) {
 }
 
 export function lightingCacheWgsl() {
-  return /* wgsl */ `
+  const code = /* wgsl */ `
 struct LightingCacheConfig {
   tables: vec4<u32>, // flags, diffuse offset, shadow offset, tile marks offset
   limits: vec4<u32>, // diffuse capacity, shadow capacity, min/max observations
   surface: vec4<f32>, // cell size, normal bins, roughness floor, colour floor
   quality: vec4<f32>, // relative and absolute spread-of-mean limits
   frame: vec4<u32>, // generation, diagnostics, tile capacity, reserved
+  banks: vec4<u32>, // read/write word offsets within one arena
 };
-@group(1) @binding(0) var<storage, read> lightingCacheRead: array<u32>;
-@group(1) @binding(1) var<storage, read_write> lightingCacheWrite: array<atomic<u32>>;
-@group(1) @binding(2) var<uniform> lightingCacheConfig: LightingCacheConfig;
+@group(1) @binding(0) var<storage, read_write> lightingCacheArena: array<atomic<u32>>;
+@group(1) @binding(1) var<uniform> lightingCacheConfig: LightingCacheConfig;
+fn lighting_cache_read(index: u32) -> u32 {
+  return atomicLoad(&lightingCacheArena[lightingCacheConfig.banks.x + index]);
+}
 
 fn lighting_cache_stat(index: u32) {
   if (lightingCacheConfig.frame.y != 0u) { atomicAdd(&lightingCacheWrite[index], 1u); }
@@ -179,4 +182,7 @@ fn collectDiffuseLightingCells(@builtin(global_invocation_id) globalId: vec3<u32
   lighting_cache_stat(7u);
 }
 `;
+  return code
+    .replaceAll(/lightingCacheRead\[([^\]]+)\]/g, 'lighting_cache_read($1)')
+    .replaceAll(/lightingCacheWrite\[([^\]]+)\]/g, 'lightingCacheArena[lightingCacheConfig.banks.y + $1]');
 }
