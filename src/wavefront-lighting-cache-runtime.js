@@ -1,5 +1,5 @@
 import { lightingCacheOptions, createLightingCacheFrameState } from './wavefront-lighting-cache.js';
-import { withLightingCaches } from './wavefront-lighting-cache-shader.js';
+import { withLightingCaches, lightingCacheCopyWgsl } from './wavefront-lighting-cache-shader.js';
 
 const check = (condition, message) => { if (!condition) throw new Error(message); };
 const STAT_NAMES = ['shadowQueries', 'shadowHits', 'shadowInserts', 'shadowInsertMisses', 'diffuseEligible', 'diffuseHits', 'diffuseNewCells', 'diffuseObservations', 'diffuseSpreadVetoes', 'diffuseCollisions', 'diffuseInvalid', 'diffuseMisses'];
@@ -28,6 +28,11 @@ export async function createLightingCacheRuntime({ device, source, traceLayoutDe
     for (const entryPoint of ['resolveSurfaceRecords', 'reserveDiffuseLightingCells', 'collectDiffuseLightingCells']) {
       pipelines[entryPoint] = await wait(device.createComputePipelineAsync({ label: `lighting-cache-${entryPoint}`, layout: pipelineLayout, compute: { module, entryPoint } }));
     }
+    const copySource = lightingCacheCopyWgsl();
+    const copyModule = device.createShaderModule({ label: 'lighting-cache-copy', code: copySource });
+    const copyPipeline = await wait(device.createComputePipelineAsync({ label: 'lighting-cache-copy', layout: device.createPipelineLayout({ bindGroupLayouts: [layout] }), compute: { module: copyModule, entryPoint: 'copyLightingCacheBank' } }));
+    const copyGroups = Math.ceil(config.markOffset / 256);
+    const copyWidth = Math.min(copyGroups, device.limits.maxComputeWorkgroupsPerDimension ?? 65535);
     const arena = make('lighting-cache-arena', 2 * config.bankBytes, usage.STORAGE | usage.COPY_SRC | usage.COPY_DST);
     const diagnostic = make('lighting-cache-diagnostic', 256, usage.STORAGE | usage.COPY_DST);
     const uniform = make('lighting-cache-config', 256, usage.UNIFORM | usage.COPY_DST);
@@ -38,7 +43,7 @@ export async function createLightingCacheRuntime({ device, source, traceLayoutDe
     let last = null, publishedBank = 0;
     const active = () => check(!disposed && token !== null, 'No active lighting cache frame');
     return {
-      enabled: true, config, pipelines, pipelineLayout, source: shader, memoryBytes: config.bytes,
+      enabled: true, config, pipelines, pipelineLayout, source: shader, copySource, memoryBytes: config.bytes,
       createTraceGroup(entries) { return device.createBindGroup({ layout: traceLayout, entries: entries.filter(e => e.binding !== 3) }); },
       get bindGroup() { active(); return groups[token.read]; },
       get flags() { return mode; },
@@ -58,11 +63,15 @@ export async function createLightingCacheRuntime({ device, source, traceLayoutDe
           u.set([mode, config.diffuseOffset, config.shadowOffset, config.markOffset, config.diffuseEntries, config.shadowEntries, config.minimumObservations, config.maximumObservations]);
           f.set([config.cellSize, config.normalBins, config.roughnessFloor, config.baseColourFloor, config.relativeError, config.absoluteError], 8);
           u.set([token.generation, Number(diagnostics), config.tilePixels, 0], 16);
-          u.set([token.read * config.bankBytes / 4, token.write * config.bankBytes / 4, 0, 0], 20);
+          u.set([token.read * config.bankBytes / 4, token.write * config.bankBytes / 4, copyWidth, 0], 20);
           device.queue.writeBuffer(uniform, 0, data);
           const encoder = device.createCommandEncoder({ label: 'lighting-cache-frame-begin' });
           if (token.clear) { encoder.clearBuffer(arena); }
-          else encoder.copyBufferToBuffer(arena, token.read * config.bankBytes, arena, token.write * config.bankBytes, config.markOffset * 4);
+          else {
+            const pass = encoder.beginComputePass({ label: 'lighting-cache-bank-copy' });
+            pass.setPipeline(copyPipeline); pass.setBindGroup(0, groups[token.read]);
+            pass.dispatchWorkgroups(copyWidth, Math.ceil(copyGroups / copyWidth)); pass.end();
+          }
           encoder.clearBuffer(arena, token.write * config.bankBytes, 256);
           device.queue.submit([encoder.finish()]);
           last = { cold: token.clear, flags: mode, generation: token.generation, allocatedBytes: config.bytes, diagnostics, published: false };

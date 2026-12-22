@@ -3,6 +3,21 @@ const replaceOne = (source, seam, replacement) => {
   return source.replace(seam, replacement);
 };
 
+// WebGPU forbids copyBufferToBuffer within one buffer, even for disjoint ranges.
+// One bounded compute copy preserves the two-bank snapshot without host readback.
+export function lightingCacheCopyWgsl() {
+  return /* wgsl */ `
+struct LightingCacheCopyConfig { words: array<vec4<u32>, 6> };
+@group(0) @binding(0) var<storage, read_write> arena: array<atomic<u32>>;
+@group(0) @binding(1) var<uniform> params: LightingCacheCopyConfig;
+@compute @workgroup_size(256)
+fn copyLightingCacheBank(@builtin(global_invocation_id) id: vec3<u32>) {
+  let index = id.x + id.y * params.words[5].z * 256u;
+  if (index >= params.words[0].w) { return; }
+  atomicStore(&arena[params.words[5].y + index], atomicLoad(&arena[params.words[5].x + index]));
+}`;
+}
+
 /** Adds an isolated group without modifying the off-state transport module. */
 export function withLightingCaches(source, enabled = true) {
   if (!enabled) return source;

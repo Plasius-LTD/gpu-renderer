@@ -1,8 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { withLightingCaches, lightingCacheWgsl } from '../src/wavefront-lighting-cache-shader.js';
+import { withLightingCaches, lightingCacheWgsl, lightingCacheCopyWgsl } from '../src/wavefront-lighting-cache-shader.js';
 
 const source = 'fn scene_ray_visibility_blocked(testRay: RayRecord, maxDistance: f32) -> bool { return false; }\nfn resolveSurfaceRecords() {\n  let scatter = scatter_direction(ray, hit);\n}';
+test('warm-bank copy stays on GPU and bounds each invocation to the immutable table region', () => {
+  const code = lightingCacheCopyWgsl();
+  assert.match(code, /index >= params.words\[0\].w/);
+  assert.match(code, /atomicStore\(&arena\[params.words\[5\].y \+ index\], atomicLoad\(&arena\[params.words\[5\].x \+ index\]\)\)/);
+});
 test('disabled shader is unchanged and enabled injection fails closed on seam drift', () => {
   assert.equal(withLightingCaches(source, false), source);
   assert.throws(() => withLightingCaches(''), /seam/);

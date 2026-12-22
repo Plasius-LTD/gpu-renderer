@@ -8,7 +8,7 @@ const usage = { STORAGE: 1, COPY_SRC: 2, COPY_DST: 4, UNIFORM: 8 };
 function harness(failure) {
   const calls = [], buffers = [];
   const pass = { setPipeline: p => calls.push(['pipeline', p]), setBindGroup: (...args) => calls.push(['group', ...args]), dispatchWorkgroups: n => calls.push(['dispatch', n]), end: () => calls.push(['end']) };
-  const encoder = { clearBuffer: (...args) => calls.push(['clear', ...args]), copyBufferToBuffer: (...args) => calls.push(['copy', ...args]), beginComputePass: d => { calls.push(['pass', d]); return pass; }, finish: () => ({ command: true }) };
+  const encoder = { clearBuffer: (...args) => calls.push(['clear', ...args]), copyBufferToBuffer: (...args) => { assert.notEqual(args[0], args[2], 'WebGPU forbids same-buffer copies'); calls.push(['copy', ...args]); }, beginComputePass: d => { calls.push(['pass', d]); return pass; }, finish: () => ({ command: true }) };
   const device = {
     limits: {},
     createBuffer(d) { if (failure === 'buffer' && buffers.length === 1) throw Error('allocation failed'); const b = { ...d, destroyed: false, destroy() { this.destroyed = true; } }; buffers.push(b); return b; },
@@ -44,7 +44,8 @@ test('frame publication, diagnostic readback and warm reuse preserve immutable b
   assert.equal(stats.shadowHits, 17);
   assert.equal(r.beginFrame({ epochs }).cold, false);
   assert.equal(r.bindGroup.entries[0].resource.buffer, h.buffers[0]);
-  assert.ok(h.calls.some(c => c[0] === 'copy' && c[1] === h.buffers[0] && c[2] === r.config.bankBytes && c[3] === h.buffers[0] && c[4] === 0));
+  assert.ok(h.calls.some(c => c[0] === 'pass' && c[1].label === 'lighting-cache-bank-copy'));
+  assert.ok(!h.calls.some(c => c[0] === 'copy' && c[1] === c[3]));
   r.abortFrame(); r.abortFrame();
   assert.equal(r.beginFrame({ epochs }).cold, false); r.completeFrame();
   assert.equal(r.beginFrame({ epochs, reset: true }).cold, true); r.abortFrame();
