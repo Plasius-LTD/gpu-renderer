@@ -1,5 +1,18 @@
 # @plasius/gpu-renderer
 
+Experimental lighting caches are being qualified under [Task #320](https://github.com/Plasius-LTD/gpu-renderer/issues/320).
+The independent `renderer.lighting.diffuseCache.enabled` and
+`renderer.lighting.staticShadowCache.enabled` selectors default off. The internal
+`createLightingCacheRuntime` integration requires explicit geometry, material,
+lighting, transport and sampling epochs and successful-frame publication.
+Diffuse reuse approximates indirect lighting on guarded rough opaque surfaces;
+static-shadow reuse requires an exact visibility-query match. Both use bounded
+GPU storage, with a configurable 128 MiB allocation cap. No production path is
+enabled and no speed or quality improvement is claimed before native cold/warm
+qualification. The [native 1080p/4K screen](docs/evidence/lighting-cache-screen-2026-12-22.md)
+completed but rejected adoption: exact shadows were slower and diffuse reuse
+introduced visible cell patches. See [ADR 0071](docs/adrs/adr-0071-experimental-lighting-caches.md).
+
 The progressive refinement laboratory starts with one complete sample everywhere,
 then admits focus work from gpu-performance's budget plan and catches up all
 stationary pixels. GPU FP32 sums and packed actual counts persist only for a valid

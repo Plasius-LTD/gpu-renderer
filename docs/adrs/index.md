@@ -64,3 +64,4 @@
 - [ADR 0068: Match ordinary continuation proposals and densities](adr-0068-bsdf-proposal-density.md)
 - [ADR 0069: Provisional performance baseline with preserved convergence evidence](adr-0069-provisional-performance-baseline.md)
 - [ADR 0070: Interaction-responsive progressive sampling](adr-0070-interaction-progressive-sampling.md)
+- [ADR 0071: Experimental diffuse-lighting and static-shadow caches](adr-0071-experimental-lighting-caches.md)
