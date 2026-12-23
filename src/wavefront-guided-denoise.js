@@ -7,11 +7,15 @@ export function resolveGuidedDenoise(options={}) {
   if(!enabled)return Object.freeze({enabled:false,additionalBytes:0});
   const {width,height}=options,cap=options.guidedSpatialDenoise?.maximumAdditionalBytes??192*1024**2;
   if(![width,height,cap].every(n=>Number.isSafeInteger(n)&&n>0))throw new RangeError('Invalid guided denoise dimensions/allocation cap.');
-  const textureBytes=width*height*(options.scratchView?20:28),additionalBytes=textureBytes+1024;
+  const passes=options.guidedSpatialDenoise?.passes??3;
+  const demodulateAlbedo=options.guidedSpatialDenoise?.demodulateAlbedo===undefined?false:options.guidedSpatialDenoise.demodulateAlbedo;
+  if(!Number.isInteger(passes)||passes<1||passes>5||typeof demodulateAlbedo!=='boolean')throw new RangeError('Invalid guided denoise passes/demodulation.');
+  const uniformBytes=(passes+1)*256;
+  const textureBytes=width*height*(options.scratchView?20:28),additionalBytes=textureBytes+uniformBytes;
   if(!Number.isSafeInteger(additionalBytes)||additionalBytes>cap)throw new RangeError('Guided denoise allocation exceeds cap.');
   const strength=options.guidedSpatialDenoise?.strength??2,minimumBlend=options.guidedSpatialDenoise?.minimumBlend??0;
   if(!Number.isFinite(strength)||strength<0||!Number.isFinite(minimumBlend)||minimumBlend<0||minimumBlend>1)throw new RangeError('Invalid guided denoise strength/blend.');
-  return Object.freeze({enabled:true,width,height,textureBytes,uniformBytes:1024,additionalBytes,maximumAdditionalBytes:cap,passes:3,strength,minimumBlend});
+  return Object.freeze({enabled:true,width,height,textureBytes,uniformBytes,additionalBytes,maximumAdditionalBytes:cap,passes,strength,minimumBlend,demodulateAlbedo});
 }
 
 // Internal coordinator API. Own only added resources; caller owns raw radiance,
@@ -28,11 +32,15 @@ export async function createGuidedSpatialDenoiser(device,constants,options={}) {
     const normals=texture('normal-depth','rgba16float'),albedo=texture('albedo','rgba8unorm');
     const scratchA=options.scratchView??texture('scratch-a','rgba16float').createView(),scratchB=texture('scratch-b','rgba16float');
     const normalView=normals.createView(),albedoView=albedo.createView(),viewB=scratchB.createView();
-    const uniforms=device.createBuffer({label:'guided-denoise.uniforms',size:1024,usage:constants.buffer.UNIFORM|constants.buffer.COPY_DST});owned.push(uniforms);
-    const payload=new Uint32Array(256);
-    for(const [slot,step] of [1,2,4,0].entries())payload.set([width,height,step,slot===3?0:1],slot*64);
+    const uniforms=device.createBuffer({label:'guided-denoise.uniforms',size:memory.uniformBytes,usage:constants.buffer.UNIFORM|constants.buffer.COPY_DST});owned.push(uniforms);
+    const payload=new Uint32Array(memory.uniformBytes/4);
+    const steps=Array.from({length:memory.passes},(_,i)=>2**i);
+    for(const [slot,step] of [...steps,0].entries())payload.set([width,height,step,slot===memory.passes?0:1],slot*64);
     const floats=new Float32Array(payload.buffer);
-    for(let slot=0;slot<4;slot++)floats.set([memory.strength,memory.minimumBlend,0,0],slot*64+4);
+    for(let slot=0;slot<=memory.passes;slot++){
+      floats.set([memory.strength,memory.minimumBlend],slot*64+4);
+      payload.set([Number(memory.demodulateAlbedo),steps.at(-1)],slot*64+6);
+    }
     device.queue.writeBuffer(uniforms,0,payload);
     const stage=constants.shader.COMPUTE;
     const buffer=(binding,type,size,dynamic=false)=>({binding,visibility:stage,buffer:{type,minBindingSize:size,...(dynamic?{hasDynamicOffset:true}:{})}});
@@ -53,18 +61,19 @@ export async function createGuidedSpatialDenoiser(device,constants,options={}) {
       {binding:2,resource:{buffer:options.hitBuffer}},{binding:3,resource:{buffer:options.counterBuffer}},
       {binding:4,resource:normalView},{binding:5,resource:albedoView}]});
     const base=[{binding:0,resource:{buffer:uniforms,size:32}},{binding:2,resource:options.inputView},{binding:3,resource:normalView},{binding:4,resource:albedoView},{binding:5,resource:{buffer:options.pixelState}}];
-    const filterGroups=[[options.inputView,scratchA],[scratchA,viewB],[viewB,scratchA]].map(([input,output])=>device.createBindGroup({layout:filterLayout,entries:[...base,{binding:1,resource:input},{binding:6,resource:output}]}));
-    const resolveGroup=device.createBindGroup({layout:resolveLayout,entries:[...base.filter(e=>e.binding!==3&&e.binding!==4),{binding:1,resource:scratchA},{binding:7,resource:options.outputView}]});
-    return Object.freeze({memory,normalTexture:normals,albedoTexture:albedo,filteredView:scratchA,
+    const filterGroups=steps.map((_,i)=>device.createBindGroup({layout:filterLayout,entries:[...base,{binding:1,resource:i===0?options.inputView:(i%2?scratchA:viewB)},{binding:6,resource:i%2?viewB:scratchA}]}));
+    const filteredView=memory.passes%2?scratchA:viewB;
+    const resolveGroup=device.createBindGroup({layout:resolveLayout,entries:[...base.filter(e=>e.binding!==3&&e.binding!==4),{binding:1,resource:filteredView},{binding:7,resource:options.outputView}]});
+    return Object.freeze({memory,normalTexture:normals,albedoTexture:albedo,filteredView,
       // Native sample slots restart per tile; this seam deliberately does not
       // infer sample ordinals for arbitrary external coordinators.
       capture(configOffset){return configOffset===0?{pipeline:capturePipeline,bindGroup:captureGroup}:null;},
       encode(encoder,{filtered=true,timestampWrites}={}){
         if(destroyed)throw new Error('Guided denoiser destroyed.');
         const run=(label,pipeline,group,offset,writes)=>{const p=encoder.beginComputePass({label,...(writes?{timestampWrites:writes}:{})});p.setPipeline(pipeline);p.setBindGroup(0,group,[offset]);p.dispatchWorkgroups(Math.ceil(width/8),Math.ceil(height/8));p.end();};
-        if(filtered)for(let i=0;i<3;i++)run('guided-denoise-'+(1<<i),filterPipeline,filterGroups[i],i*256,i===0&&timestampWrites?{querySet:timestampWrites.querySet,beginningOfPassWriteIndex:timestampWrites.beginningOfPassWriteIndex}:undefined);
+        if(filtered)for(let i=0;i<memory.passes;i++)run('guided-denoise-'+steps[i],filterPipeline,filterGroups[i],i*256,i===0&&timestampWrites?{querySet:timestampWrites.querySet,beginningOfPassWriteIndex:timestampWrites.beginningOfPassWriteIndex}:undefined);
         const writes=timestampWrites?{querySet:timestampWrites.querySet,...(!filtered?{beginningOfPassWriteIndex:timestampWrites.beginningOfPassWriteIndex}:{}),endOfPassWriteIndex:timestampWrites.endOfPassWriteIndex}:undefined;
-        run('guided-denoise-resolve',resolvePipeline,resolveGroup,filtered?0:768,writes);
+        run('guided-denoise-resolve',resolvePipeline,resolveGroup,filtered?0:memory.passes*256,writes);
       },destroy});
   }catch(error){destroy();throw error;}
 }
