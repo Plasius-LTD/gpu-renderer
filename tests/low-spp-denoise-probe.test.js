@@ -14,7 +14,7 @@ test('room selection forwards the same options to physical preflight and GPU all
  assert.match(read('native-room-reference.js'),/runLowSppDenoiseProbe\(cancellation.signal\)/);
  assert.match(read('native-room-reference.js'),/native:\{guidedSpatialDenoise,/);
  assert.match(read('native-guided-postprocess.js'),/guidedSpatialDenoise:native.guidedSpatialDenoise/);
- assert.match(read('guided-denoise-probe.js'),/runClothDenoiseProbe\(signal,guidedSpatialDenoise\)/);
+ assert.match(read('guided-denoise-probe.js'),/runClothDenoiseProbe\(signal,guidedSpatialDenoise,flags\)/);
  assert.match(read('cloth-denoise-probe.js'),/guidedSpatialDenoise,'renderer.denoise.guidedSpatial.enabled'/);
 });
 test('physical improvement gate preserves rejection and forwards cancellation and independent options',async()=>{

@@ -1,6 +1,6 @@
 # ADR 0072: Bounded specular reconstruction and compact kernels
 
-Status: experimental, independently default off. Task #218 / Story2249 / Feature2114.
+Status: experimental, independently default off. Task #218 / Story #2249 / Feature #2114.
 
 Extend the existing guided renderer instead of adding a dependency or changing
 path transport. Compare a nine-tap tent kernel with the existing 25-tap kernel.
