@@ -118,6 +118,12 @@ fn filter_guided(@builtin(global_invocation_id) id:vec3<u32>) {
   var color=vec4<f32>(sum/max(total,0.00001)*cloth_modulation(albedo),center.w);
   if (cloth) { color=vec4<f32>(center.xyz+color.xyz,center.w); }
   if (settings.step == settings.finalStep) { color=guided_value(pixel,color); }
+  // Narrow explicitly for extended/demodulated reconstruction. Storage writes
+  // may otherwise truncate f32 to f16 on some devices, accumulating downward
+  // drift across passes. Preserve the legacy three-pass default byte path.
+  if (settings.finalStep > 4u || settings.demodulateAlbedo != 0u) {
+    color=vec4<f32>(quantizeToF16(color.xyz),color.w);
+  }
   textureStore(filterOutput,pixel,color);
 }
 @compute @workgroup_size(8,8)

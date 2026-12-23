@@ -38,3 +38,10 @@ test('every pass count resolves the actual final texture and blends only on its 
   d.destroy();assert.ok(f.resources.every(x=>x.destroyed));
  }
 });
+
+// Explicit narrowing prevents accumulating truncation bias in extended modes.
+test('extended filter rounds half-float output while retaining the legacy default',async()=>{
+ const {GUIDED_FILTER_WGSL}=await import('../src/wavefront-guided-denoise-shader.js');
+ assert.match(GUIDED_FILTER_WGSL,/settings.finalStep > 4u \|\| settings.demodulateAlbedo != 0u/);
+ assert.match(GUIDED_FILTER_WGSL,/quantizeToF16\(color.xyz\)/);
+});
