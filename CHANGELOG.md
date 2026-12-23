@@ -11,6 +11,11 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+- Add explicit canonical transmission eligibility and exact early specular
+  finalization behind separate default-off denoise flags (#218). Correct the
+  physical probe to execute production hit classification, protect unsupported
+  hits and retain prior evidence. Add independent glass/early-finish presets.
+
 - Add independent default-off compact-kernel and bounded specular denoise
   experiments (#218), optional exact surface-identity guidance and analytic
   reflection-edge regressions. Add independently selectable local room presets

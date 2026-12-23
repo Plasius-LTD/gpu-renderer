@@ -4,6 +4,8 @@ export function roomDenoiseSettings(value) {
   'guided-compact':{'renderer.denoise.compactKernel.enabled':true},
   'guided-specular':{'renderer.denoise.specularSpatial.enabled':true},
   'guided-combined':{'renderer.denoise.compactKernel.enabled':true,'renderer.denoise.specularSpatial.enabled':true},
+  'guided-glass':{'renderer.denoise.compactKernel.enabled':true,'renderer.denoise.specularSpatial.enabled':true,'renderer.denoise.transmissionSpatial.enabled':true},
+  'guided-glass-fast':{'renderer.denoise.compactKernel.enabled':true,'renderer.denoise.specularSpatial.enabled':true,'renderer.denoise.transmissionSpatial.enabled':true,'renderer.denoise.finalizeSpecularEarly.enabled':true},
  };
  if(Object.hasOwn(experiments,value)){
   const flags=Object.freeze(experiments[value]);

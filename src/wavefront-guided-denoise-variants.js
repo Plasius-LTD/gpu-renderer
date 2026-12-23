@@ -30,6 +30,9 @@ export function guidedDenoiseSources(config){
   textureStore(identityOutput,pixel,vec4<u32>(select(0xffffffffu,(hit.objectId<<16u)|materialKey,identityValid),0u,0u,0u));
   var normalDepth=vec4<f32>(0.0);`);
   capture=once(capture,'select(0.0,select(1.0, 0.5, cloth),eligible)','surfaceClass');
+  if(config.transmissionSpatial){
+   capture=once(capture,'identityValid && hit.hitType == 0u','identityValid && (hit.hitType == 0u || (hit.hitType == 3u && optical))');
+  }
   filter=once(filter,'fn completed_count(',`@group(0) @binding(8) var surfaceIdentity:texture_2d<u32>;
 fn is_specular(a:vec4<f32>) -> bool {return a.w > 0.0 && a.w < 0.4;}
 fn completed_count(`);
@@ -55,6 +58,23 @@ fn completed_count(`);
   filter=once(filter,'      let weight=kernel(x)*kernel(y)*pow(normalDot,64.0)',`
       if (specular && any(abs(rangeDelta)>vec3<f32>(${rangeSigma.toFixed(9)}))) {continue;}
       let weight=kernel(x)*kernel(y)*pow(normalDot,64.0)`);
+  // Only specialize when the last local pass writes the final ping-pong target.
+  // Explicit intermediate rounding is necessary to match the old storage/read
+  // boundary before the final blend. Three-pass non-demodulated storage retains
+  // its device-defined narrowing, so it deliberately keeps the reference path.
+  if(config.finalizeSpecularEarly && config.passes>passes && config.passes%2===passes%2
+    && (config.passes>3 || config.demodulateAlbedo)){
+   filter=once(filter,'  let center=textureLoad(filterInput,pixel,0);\n','');
+   filter=once(filter,'  if (center.w == 0.0 || albedo.w == 0.0)',`
+  // Early finalized specular pixels already occupy the final output.
+  if (is_specular(albedo) && settings.step > ${2**(passes-1)}u) {return;}
+  let center=textureLoad(filterInput,pixel,0);
+  if (center.w == 0.0 || albedo.w == 0.0)`);
+   filter=once(filter,'  if (settings.step == settings.finalStep) { color=guided_value(pixel,color); }',`
+  if (specular && settings.step == ${2**(passes-1)}u) {
+    color=guided_value(pixel,vec4<f32>(quantizeToF16(color.xyz),color.w));
+  } else if (settings.step == settings.finalStep) { color=guided_value(pixel,color); }`);
+  }
  }
  return {capture,filter};
 }
