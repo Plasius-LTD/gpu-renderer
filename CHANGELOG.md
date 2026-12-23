@@ -11,6 +11,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+- Add independent default-off compact-kernel and bounded specular denoise
+  experiments (#218), optional exact surface-identity guidance and analytic
+  reflection-edge regressions. Preserve standard defaults and raw transport.
+
 - Add configurable 1–5-pass guided reconstruction and opt-in diffuse albedo
   demodulation for low-SPP experiments (#218). Keep three passes and cloth-only
   demodulation as defaults, protect optical/material boundaries, and apply the

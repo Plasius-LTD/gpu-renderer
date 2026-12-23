@@ -1763,3 +1763,15 @@ and camera-inside initialization are not implemented by this experiment. Mixed
 metallic/clearcoat optical materials are rejected, not silently approximated.
 Disable the new flag to restore the prior transport. See
 [design and remaining tests](docs/rough-dielectric-transport.md).
+
+
+Experimental denoise cost/surface controls (#218):
+`renderer.denoise.compactKernel.enabled` selects a nine-tap kernel, permitting
+up to six configured passes. `renderer.denoise.specularSpatial.enabled` enables
+bounded local glossy/transmission reconstruction with an optional four-byte
+surface-identity guide. Both default off and require the existing guided parent.
+`guidedSpatialDenoise.specular` accepts `passes` (1–3, default2), `maximumBlend`
+(0–1, default0.8), and `rangeSigma` (>0–1, default0.15). Reflection/transmission
+are not divided by diffuse albedo. Primary guides cannot identify reflected scene
+surfaces; this is experimental spatial filtering, not separated-lobe or temporal
+reconstruction. See the [qualification contract](docs/design/specular-denoise-cost.md).
