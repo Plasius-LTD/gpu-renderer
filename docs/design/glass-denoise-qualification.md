@@ -41,3 +41,11 @@ absolute campaign deadlines. Use new once-only archive directories, never edit
 sealed evidence. Local package/coverage/changed-source LCOV/lint/types/build/
 package/Zero-Three checks, browser preflight and exact-head CI remain required.
 No production rollout, release, renderer #259 hold change or Three.js.
+
+After the first corrected 1080p screen, also test the existing five-pass compact
+configuration. It must retain diffuse RMSE <=1.10 of the strong reference and
+<=0.80 of the legacy reference, with all original specular/edge/identity guards.
+Reject it if these gates fail. Record ten alternating warmup applications before
+each six-pair comparison; retain every measured observation. This is a configured
+pass-count experiment, not a transport change. Preserve the first screen and
+report warmup protocol differences explicitly.

@@ -1792,7 +1792,8 @@ for raw rendering. The existing host feature-flag snapshot is the evaluator.
 See [qualification and limitations](docs/design/glass-denoise-qualification.md).
 
 The local room fixture offers **compact**, legacy **gloss**, **glass + gloss**,
-and **glass + gloss, early finish** presets in the existing denoise selector. Each runs
+**glass + gloss, lighter smoothing**, and **glass + gloss, early finish** presets
+in the existing denoise selector. Each runs
 physical analytic preflight for the selected mechanisms. Raw reference, standard
 and stronger low-SPP presets retain their existing selections. These experiments
 do not enable remote flags or change the transport sampler.
@@ -1800,3 +1801,10 @@ do not enable remote flags or change the transport sampler.
 Native 1080p/4K results, retained failures, allocation trade-offs and remaining
 glass noise are recorded in the [specular denoise screen](docs/evidence/specular-denoise-2026-12-23.md).
 Its timing results are provisional because of concurrent local model activity.
+
+The [canonical glass correction and cost screen](docs/evidence/glass-denoise-2026-12-23.md)
+supersedes its native glass interpretation. Five compact passes preserve glass/gloss
+HDR and save about 14% filter time in the measured 4K pairs, but leave more diffuse
+wall mottling; 1080p variance also fails the performance gate. Six-pass glass stays
+the conservative local preset. Early finalization preserves HDR but is slower on
+this device. These results establish neither full-scene matched quality nor FPS.
