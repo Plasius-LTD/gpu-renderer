@@ -18,8 +18,11 @@ export function evaluateSpecularProbe(probe,output,guides){
  for(let p=0;p<probe.width*probe.height;p++){
   const y=Math.floor(p/probe.width),x=p%probe.width,o=p*4;
   if(y<96&&Math.abs(guides[o+3]-(y<24?32/255:64/255))>.001)guideFailures++;
-  if(y>=96&&guides[o+3]!==0)guideFailures++;
-  if(y>=96&&x>=80&&x<112){if(output[o+3]!==0)invalid++;continue;}
+  // Geometry capture does not read completion counts. The filter independently
+  // rejects incomplete/invalid pixels, including every radiance channel.
+  const invalidCount=y>=96&&x>=80&&x<112;
+  if(y>=96&&Math.abs(guides[o+3]-(invalidCount?64/255:0))>.001)guideFailures++;
+  if(invalidCount){for(let c=0;c<4;c++)if(output[o+c]!==0)invalid++;continue;}
   for(let c=0;c<3;c++){
    if(!Number.isFinite(output[o+c]))invalid++;
    const d=output[o+c]-probe.truth[o+c];
