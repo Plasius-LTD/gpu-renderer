@@ -31,3 +31,8 @@ The [test contract](../design/low-spp-guided-denoise.md) freezes analytic guards
 and native-image comparison requirements. A smoother noisy input is not evidence
 of converged correctness or an 80% fidelity score. No production rollout is
 implied. Disable the guided flag to restore raw presentation.
+
+The [retained screen](../evidence/low-spp-denoise-2026-12-23.md) requires explicit
+half-float rounding for extended reconstruction to avoid accumulated narrowing
+drift. This numerical correction is confined to extended/demodulated settings,
+preserving the original default. Native results remain experimental.

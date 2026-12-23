@@ -14,7 +14,9 @@ All notable changes to this project will be documented in this file.
 - Add configurable 1–5-pass guided reconstruction and opt-in diffuse albedo
   demodulation for low-SPP experiments (#218). Keep three passes and cloth-only
   demodulation as defaults, protect optical/material boundaries, and apply the
-  raw-image blend once. Raw HDR and transport remain unchanged.
+  raw-image blend once. Raw HDR and transport remain unchanged. Add a local
+  stronger-smoothing preset with automated physical comparison; explicitly round
+  extended half-float output to avoid accumulating truncation drift.
 
 - Add experimental coverage-first progressive GPU sum/count storage, bounded
   focus/stationary work ownership, GPU target generation and native-room prefix

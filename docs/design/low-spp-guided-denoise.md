@@ -36,3 +36,10 @@ motion stability, full material/scene coverage and release gates remain required
 before broader claims. Preserve previous evidence. Update README, Unreleased
 CHANGELOG, ADR guidance and measured results, then run package/coverage, lint,
 types, build, package/Zero-Three and exact-head CI. No main/CD release is proposed.
+
+## Retained result
+
+The [23 December comparison](../evidence/low-spp-denoise-2026-12-23.md) records
+the rejected first attempt, explicit half-float rounding correction, passed
+analytic gates and native 1080p/4K images. It reports added filter time and
+remaining protected-surface noise without claiming converged quality or FPS.

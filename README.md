@@ -455,9 +455,14 @@ Internal coordinator options `guidedSpatialDenoise.strength` (default 2) and
 `guidedSpatialDenoise.passes` selects 1–5 a-trous passes (default 3). The
 optional `demodulateAlbedo` setting (default false) filters diffuse lighting
 separately from base colour, then restores the colour before the final blend.
+Choose **Guided denoising → On — stronger low-SPP smoothing** in the local room
+demo to exercise five passes with diffuse demodulation. Its physical preflight
+requires at least 20% lower analytic RMSE than standard smoothing, while keeping
+the existing texture, normal, HDR and edge thresholds.
 These experimental controls retain the existing protected-material, depth,
 normal and completed-sample guards. More passes add GPU work, with no additional
-full-screen texture. See the [low-SPP test contract](docs/design/low-spp-guided-denoise.md).
+full-screen texture. See the [low-SPP test contract](docs/design/low-spp-guided-denoise.md) and
+[measured 1080p/4K comparison](docs/evidence/low-spp-denoise-2026-12-23.md).
 See [ADR0053](docs/adrs/adr-0053-cloth-material-fidelity.md) and the
 [physical checks and 1080p/4K captures](docs/evidence/cloth-material-2026-09-29.md).
 Material response is visibly clearer; fine-weave equivalence, converged quality
