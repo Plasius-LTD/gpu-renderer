@@ -40,7 +40,7 @@ fn capture_primary_guides(@builtin(global_invocation_id) id: vec3<u32>) {
 
 export const GUIDED_FILTER_WGSL=toneMap+`
 struct FilterConfig { width:u32, height:u32, step:u32, filtered:u32,
-  strength:f32, minimumBlend:f32, padding:vec2<f32> };
+  strength:f32, minimumBlend:f32, demodulateAlbedo:u32, finalStep:u32 };
 @group(0) @binding(0) var<uniform> settings: FilterConfig;
 @group(0) @binding(1) var filterInput: texture_2d<f32>;
 @group(0) @binding(2) var rawInput: texture_2d<f32>;
@@ -62,7 +62,7 @@ fn range_color(c:vec3<f32>) -> vec3<f32> { return c/(vec3<f32>(1.0)+c); }
 fn cloth_modulation(albedo:vec4<f32>) -> vec3<f32> {
   // Alpha encodes protected=0, cloth=~0.5, ordinary diffuse=1. The floor
   // bounds dark-channel amplification; this is not a separated-lobe filter.
-  return select(vec3<f32>(1.0),max(albedo.xyz,vec3<f32>(0.1)),albedo.w < 0.75);
+  return select(vec3<f32>(1.0),max(albedo.xyz,vec3<f32>(0.1)),albedo.w < 0.75 || settings.demodulateAlbedo != 0u);
 }
 fn kernel(offset:i32) -> f32 { return select(select(1.0,4.0,abs(offset)==1),6.0,offset==0); }
 fn guided_value(pixel:vec2<i32>,filtered:vec4<f32>) -> vec4<f32> {
@@ -85,7 +85,7 @@ fn filter_guided(@builtin(global_invocation_id) id:vec3<u32>) {
   let geometry=textureLoad(normalDepth,pixel,0);
   let spp=max(completed_count(pixel),1.0);
   let sigma=0.15+0.45/sqrt(spp);
-  let cloth=albedo.w < 0.75;
+  let cloth=albedo.w < 0.75 || settings.demodulateAlbedo != 0u;
   let centerSignal=center.xyz/cloth_modulation(albedo);
   let centerRange=range_color(centerSignal);
   var sum=vec3<f32>(0.0); var total=0.0;
@@ -117,7 +117,13 @@ fn filter_guided(@builtin(global_invocation_id) id:vec3<u32>) {
   }
   var color=vec4<f32>(sum/max(total,0.00001)*cloth_modulation(albedo),center.w);
   if (cloth) { color=vec4<f32>(center.xyz+color.xyz,center.w); }
-  if (settings.step == 4u) { color=guided_value(pixel,color); }
+  if (settings.step == settings.finalStep) { color=guided_value(pixel,color); }
+  // Narrow explicitly for extended/demodulated reconstruction. Storage writes
+  // may otherwise truncate f32 to f16 on some devices, accumulating downward
+  // drift across passes. Preserve the legacy three-pass default byte path.
+  if (settings.finalStep > 4u || settings.demodulateAlbedo != 0u) {
+    color=vec4<f32>(quantizeToF16(color.xyz),color.w);
+  }
   textureStore(filterOutput,pixel,color);
 }
 @compute @workgroup_size(8,8)

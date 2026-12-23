@@ -1,0 +1,355 @@
+{
+  "schemaVersion": 1,
+  "results": [
+    {
+      "resolution": "1080p",
+      "width": 1920,
+      "height": 1080,
+      "actualSpp": 1,
+      "source": {
+        "repository": "https://github.com/Plasius-LTD/gpu-renderer",
+        "commit": "b11f891b68cc35fb4e8166153c33b105d66ab37b",
+        "files": {
+          "wavefront-guided-denoise.js": "a0144b1000656930d1856b766d7a8cb4d9b8ead7de896088aea00b43076404a9",
+          "wavefront-guided-denoise-shader.js": "7e3c4e685eb7af3cbd85155d2f4774eb8aab5e6ba55814d98edb99f650d073c2"
+        }
+      },
+      "adapter": {
+        "vendor": "apple",
+        "architecture": "metal-3",
+        "isFallbackAdapter": false
+      },
+      "rawReferenceExact": true,
+      "rawUnchanged": true,
+      "protectedChanges": 0,
+      "invalid": 0,
+      "eligiblePixels": 1793277,
+      "analytic": {
+        "legacy": {
+          "passed": true,
+          "constantError": 0,
+          "protectedError": 0.0019373893737792969,
+          "invalid": 0,
+          "rmseRatio": 0.02039538198333686,
+          "edgeError": 0.0078125,
+          "inputRmse": 0.11661207195678461,
+          "outputRmse": 0.0023783477514269864,
+          "scope": "synthetic-correctness-not-performance-or-room-convergence",
+          "cloth": {
+            "passed": true,
+            "textureRelativeError": 0.0006296661869257621,
+            "normalRelativeError": 0.0006296462005919522,
+            "constantError": 0,
+            "protectedError": 0.0007506608963012695,
+            "guideFailures": 0,
+            "invalid": 0,
+            "rmseRatio": 0.0197353236330962,
+            "scope": "synthetic-cloth-correctness-not-native-performance-or-convergence"
+          },
+          "adapter": {
+            "vendor": "apple",
+            "architecture": "metal-3"
+          }
+        },
+        "defaults": {
+          "passed": true,
+          "constantError": 0,
+          "protectedError": 0.0019373893737792969,
+          "invalid": 0,
+          "rmseRatio": 0.02039538198333686,
+          "edgeError": 0.0078125,
+          "inputRmse": 0.11661207195678461,
+          "outputRmse": 0.0023783477514269864,
+          "scope": "synthetic-correctness-not-performance-or-room-convergence",
+          "cloth": {
+            "passed": true,
+            "textureRelativeError": 0.0006296661869257621,
+            "normalRelativeError": 0.0006296462005919522,
+            "constantError": 0,
+            "protectedError": 0.0007506608963012695,
+            "guideFailures": 0,
+            "invalid": 0,
+            "rmseRatio": 0.0197353236330962,
+            "scope": "synthetic-cloth-correctness-not-native-performance-or-convergence"
+          },
+          "adapter": {
+            "vendor": "apple",
+            "architecture": "metal-3"
+          }
+        },
+        "candidate": {
+          "passed": true,
+          "constantError": 0,
+          "protectedError": 0.0019373893737792969,
+          "invalid": 0,
+          "rmseRatio": 0.014728715210484085,
+          "edgeError": 0.001953125,
+          "inputRmse": 0.11661207195678461,
+          "outputRmse": 0.0017175459979559581,
+          "scope": "synthetic-correctness-not-performance-or-room-convergence",
+          "cloth": {
+            "passed": true,
+            "textureRelativeError": 0.0020751730071419403,
+            "normalRelativeError": 0.0006296462005919522,
+            "constantError": 0,
+            "protectedError": 0.0007506608963012695,
+            "guideFailures": 0,
+            "invalid": 0,
+            "rmseRatio": 0.013108260431585542,
+            "scope": "synthetic-cloth-correctness-not-native-performance-or-convergence"
+          },
+          "adapter": {
+            "vendor": "apple",
+            "architecture": "metal-3"
+          }
+        },
+        "ratio": 0.7221593212874133,
+        "passed": true,
+        "requiredRmseRatio": 0.8,
+        "scope": "Analytic correctness only; no native performance claim"
+      },
+      "rgbMeanRatioToRaw": {
+        "legacy": 0.9656699466474201,
+        "candidate": 0.9667070667081086
+      },
+      "wallResidual": {
+        "roiUv": [
+          0.12,
+          0.1,
+          0.33,
+          0.35
+        ],
+        "raw": 0.6793618262787061,
+        "legacy": 0.025898736306726493,
+        "candidate": 0.005951579013763971,
+        "scope": "Descriptive local roughness; not error against converged truth or a fidelity score"
+      },
+      "memory": {
+        "legacy": {
+          "enabled": true,
+          "width": 1920,
+          "height": 1080,
+          "textureBytes": 41472000,
+          "uniformBytes": 1024,
+          "additionalBytes": 41473024,
+          "maximumAdditionalBytes": 201326592,
+          "passes": 3,
+          "strength": 2,
+          "minimumBlend": 0,
+          "diagnosticStagingBytes": 262192,
+          "diagnosticStagingIncludedInFixtureTotal": true
+        },
+        "candidate": {
+          "enabled": true,
+          "width": 1920,
+          "height": 1080,
+          "textureBytes": 41472000,
+          "uniformBytes": 1536,
+          "additionalBytes": 41473536,
+          "maximumAdditionalBytes": 201326592,
+          "passes": 5,
+          "strength": 2,
+          "minimumBlend": 0,
+          "demodulateAlbedo": true,
+          "diagnosticStagingBytes": 262192,
+          "diagnosticStagingIncludedInFixtureTotal": true
+        },
+        "simultaneousFilterBytes": 82946560
+      },
+      "timing": {
+        "legacy": {
+          "pairs": 6,
+          "gpuMedianMs": 4.2926079999999995,
+          "jobMedianMs": 5.350000023841858
+        },
+        "candidate": {
+          "pairs": 6,
+          "gpuMedianMs": 6.88128,
+          "jobMedianMs": 7.850000023841858
+        }
+      },
+      "timingScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+      "renderJob": 12402.799999952316,
+      "scope": "One static full-scene 1-SPP input, six paired postprocess samples; no motion/convergence/80-percent qualification",
+      "archive": {
+        "directory": "renderer-guided-denoise-native-1080p-2026-12-23",
+        "seal": "e154e43bd6fa2cbfff8a4454d487e533d1544531dc411154a8c469e62e3f1827"
+      }
+    },
+    {
+      "resolution": "4k",
+      "width": 3840,
+      "height": 2160,
+      "actualSpp": 1,
+      "source": {
+        "repository": "https://github.com/Plasius-LTD/gpu-renderer",
+        "commit": "b11f891b68cc35fb4e8166153c33b105d66ab37b",
+        "files": {
+          "wavefront-guided-denoise.js": "a0144b1000656930d1856b766d7a8cb4d9b8ead7de896088aea00b43076404a9",
+          "wavefront-guided-denoise-shader.js": "7e3c4e685eb7af3cbd85155d2f4774eb8aab5e6ba55814d98edb99f650d073c2"
+        }
+      },
+      "adapter": {
+        "vendor": "apple",
+        "architecture": "metal-3",
+        "isFallbackAdapter": false
+      },
+      "rawReferenceExact": true,
+      "rawUnchanged": true,
+      "protectedChanges": 0,
+      "invalid": 0,
+      "eligiblePixels": 7173072,
+      "analytic": {
+        "legacy": {
+          "passed": true,
+          "constantError": 0,
+          "protectedError": 0.0019373893737792969,
+          "invalid": 0,
+          "rmseRatio": 0.02039538198333686,
+          "edgeError": 0.0078125,
+          "inputRmse": 0.11661207195678461,
+          "outputRmse": 0.0023783477514269864,
+          "scope": "synthetic-correctness-not-performance-or-room-convergence",
+          "cloth": {
+            "passed": true,
+            "textureRelativeError": 0.0006296661869257621,
+            "normalRelativeError": 0.0006296462005919522,
+            "constantError": 0,
+            "protectedError": 0.0007506608963012695,
+            "guideFailures": 0,
+            "invalid": 0,
+            "rmseRatio": 0.0197353236330962,
+            "scope": "synthetic-cloth-correctness-not-native-performance-or-convergence"
+          },
+          "adapter": {
+            "vendor": "apple",
+            "architecture": "metal-3"
+          }
+        },
+        "defaults": {
+          "passed": true,
+          "constantError": 0,
+          "protectedError": 0.0019373893737792969,
+          "invalid": 0,
+          "rmseRatio": 0.02039538198333686,
+          "edgeError": 0.0078125,
+          "inputRmse": 0.11661207195678461,
+          "outputRmse": 0.0023783477514269864,
+          "scope": "synthetic-correctness-not-performance-or-room-convergence",
+          "cloth": {
+            "passed": true,
+            "textureRelativeError": 0.0006296661869257621,
+            "normalRelativeError": 0.0006296462005919522,
+            "constantError": 0,
+            "protectedError": 0.0007506608963012695,
+            "guideFailures": 0,
+            "invalid": 0,
+            "rmseRatio": 0.0197353236330962,
+            "scope": "synthetic-cloth-correctness-not-native-performance-or-convergence"
+          },
+          "adapter": {
+            "vendor": "apple",
+            "architecture": "metal-3"
+          }
+        },
+        "candidate": {
+          "passed": true,
+          "constantError": 0,
+          "protectedError": 0.0019373893737792969,
+          "invalid": 0,
+          "rmseRatio": 0.014728715210484085,
+          "edgeError": 0.001953125,
+          "inputRmse": 0.11661207195678461,
+          "outputRmse": 0.0017175459979559581,
+          "scope": "synthetic-correctness-not-performance-or-room-convergence",
+          "cloth": {
+            "passed": true,
+            "textureRelativeError": 0.0020751730071419403,
+            "normalRelativeError": 0.0006296462005919522,
+            "constantError": 0,
+            "protectedError": 0.0007506608963012695,
+            "guideFailures": 0,
+            "invalid": 0,
+            "rmseRatio": 0.013108260431585542,
+            "scope": "synthetic-cloth-correctness-not-native-performance-or-convergence"
+          },
+          "adapter": {
+            "vendor": "apple",
+            "architecture": "metal-3"
+          }
+        },
+        "ratio": 0.7221593212874133,
+        "passed": true,
+        "requiredRmseRatio": 0.8,
+        "scope": "Analytic correctness only; no native performance claim"
+      },
+      "rgbMeanRatioToRaw": {
+        "legacy": 0.9647526297905178,
+        "candidate": 0.9656554972789823
+      },
+      "wallResidual": {
+        "roiUv": [
+          0.12,
+          0.1,
+          0.33,
+          0.35
+        ],
+        "raw": 0.681573800956101,
+        "legacy": 0.025068609650933323,
+        "candidate": 0.005172738018911231,
+        "scope": "Descriptive local roughness; not error against converged truth or a fidelity score"
+      },
+      "memory": {
+        "legacy": {
+          "enabled": true,
+          "width": 3840,
+          "height": 2160,
+          "textureBytes": 165888000,
+          "uniformBytes": 1024,
+          "additionalBytes": 165889024,
+          "maximumAdditionalBytes": 201326592,
+          "passes": 3,
+          "strength": 2,
+          "minimumBlend": 0,
+          "diagnosticStagingBytes": 262192,
+          "diagnosticStagingIncludedInFixtureTotal": true
+        },
+        "candidate": {
+          "enabled": true,
+          "width": 3840,
+          "height": 2160,
+          "textureBytes": 165888000,
+          "uniformBytes": 1536,
+          "additionalBytes": 165889536,
+          "maximumAdditionalBytes": 201326592,
+          "passes": 5,
+          "strength": 2,
+          "minimumBlend": 0,
+          "demodulateAlbedo": true,
+          "diagnosticStagingBytes": 262192,
+          "diagnosticStagingIncludedInFixtureTotal": true
+        },
+        "simultaneousFilterBytes": 331778560
+      },
+      "timing": {
+        "legacy": {
+          "pairs": 6,
+          "gpuMedianMs": 17.334272,
+          "jobMedianMs": 18.49999988079071
+        },
+        "candidate": {
+          "pairs": 6,
+          "gpuMedianMs": 28.114944,
+          "jobMedianMs": 29.549999952316284
+        }
+      },
+      "timingScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+      "renderJob": 39116.200000047684,
+      "scope": "One static full-scene 1-SPP input, six paired postprocess samples; no motion/convergence/80-percent qualification",
+      "archive": {
+        "directory": "renderer-guided-denoise-native-4k-2026-12-23",
+        "seal": "44a0e516b74781c34fdb34a90e40ddbb33d65da7115472f3ade76b97c44bd0a5"
+      }
+    }
+  ]
+}

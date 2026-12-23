@@ -59,7 +59,7 @@ export function evaluateClothProbe(probe,output,guides,normals) {
  return {passed:true,...result,scope:'synthetic-cloth-correctness-not-native-performance-or-convergence'};
 }
 
-export async function runClothDenoiseProbe(signal) {
+export async function runClothDenoiseProbe(signal,guidedSpatialDenoise={}) {
  const {createGuidedSpatialDenoiser}=await import('/src/wavefront-guided-denoise.js');
  const {createTextureReader}=await import('./native-guided-postprocess.js');
  const {assertShaderModuleCompiles}=await import('/src/wavefront-runtime-support.js');
@@ -74,7 +74,7 @@ export async function runClothDenoiseProbe(signal) {
   const raw=texture('rgba16float'),scratch=texture('rgba16float'),display=texture('rgba8unorm');
   const frame=new Uint32Array(80);frame.set([128,128]);const counters=new Uint32Array(32);counters[0]=16384;
   denoiser=await wait(createGuidedSpatialDenoiser(device,{texture:GPUTextureUsage,buffer:GPUBufferUsage,shader:GPUShaderStage},{
-   'renderer.denoise.guidedSpatial.enabled':true,width:128,height:128,inputView:raw.createView(),scratchView:scratch.createView(),outputView:display.createView(),pixelState:buffer(probe.words,GPUBufferUsage.STORAGE),
+   guidedSpatialDenoise,'renderer.denoise.guidedSpatial.enabled':true,width:128,height:128,inputView:raw.createView(),scratchView:scratch.createView(),outputView:display.createView(),pixelState:buffer(probe.words,GPUBufferUsage.STORAGE),
    frameBuffer:buffer(frame,GPUBufferUsage.UNIFORM),rayBuffer:buffer(probe.rays,GPUBufferUsage.STORAGE),hitBuffer:buffer(probe.hits,GPUBufferUsage.STORAGE),counterBuffer:buffer(counters,GPUBufferUsage.STORAGE)}));
   const source=buffer(probe.raw,GPUBufferUsage.STORAGE),module=device.createShaderModule({code:`
    @group(0) @binding(0) var<storage,read> source:array<vec4<f32>>;

@@ -1,3 +1,4 @@
+import {roomDenoiseSettings} from './fixtures/room-denoise-settings.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -25,7 +26,7 @@ test('actual room page initializes, forwards and resets canonical support cleara
  const defaults={mode:'off',fill:.55,x:2.85,z:-.1,radius:.055,height:.18,glassIor:1.5,waterIor:1.333,supportClearance:0,distance:.45,elevation:25};
  let forwarded,skyComparison=skyImportance.runRoomSkyImportance;
  const depthLimits={minimum:1,maximum:20,default:6};let requestedDepth;
- const context=vm.createContext({document,...ui,...qualification,...convergence,...skyImportance,runRoomSkyImportance:(...args)=>skyComparison(...args),ROOM_CAPTURE_DEPTH_LIMITS:depthLimits,MAX_ROUGH_SPLIT_PATH_DEPTH,MAX_OPTICAL_INTERFACES,DEFAULT_OPTICAL_INTERFACES,OPTICAL_INTERFACE_BUDGET_FLAG,opticalSelectionsFromSearch,location:{search:''},
+ const context=vm.createContext({document,roomDenoiseSettings,...ui,...qualification,...convergence,...skyImportance,runRoomSkyImportance:(...args)=>skyComparison(...args),ROOM_CAPTURE_DEPTH_LIMITS:depthLimits,MAX_ROUGH_SPLIT_PATH_DEPTH,MAX_OPTICAL_INTERFACES,DEFAULT_OPTICAL_INTERFACES,OPTICAL_INTERFACE_BUDGET_FLAG,opticalSelectionsFromSearch,location:{search:''},
   ROOM_LIGHTING_DEFAULTS:{style:'daylight',intensity:1,minimumIntensity:0,maximumIntensity:10},
   ROOM_COAT_DEFAULTS:{weight:1,roughness:.1},GLASS_WATER_DEFAULTS:defaults,
   ROOM_DEFAULTS:{centralReference:'seating',view:'entry',fovYDegrees:52,x:1,z:2,yaw:3},
