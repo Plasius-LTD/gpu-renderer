@@ -1781,3 +1781,7 @@ The local room fixture offers independent **compact**, **glass and gloss**, and
 physical analytic preflight for the selected mechanisms. Raw reference, standard
 and stronger low-SPP presets retain their existing selections. These experiments
 do not enable remote flags or change the transport sampler.
+
+Native 1080p/4K results, retained failures, allocation trade-offs and remaining
+glass noise are recorded in the [specular denoise screen](docs/evidence/specular-denoise-2026-12-23.md).
+Its timing results are provisional because of concurrent local model activity.
