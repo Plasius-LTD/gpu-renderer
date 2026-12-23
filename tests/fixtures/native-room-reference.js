@@ -119,7 +119,7 @@ async function captureRoomReference({qualification=false,referenceTransportSampl
  const settings=roomReferenceSettings(el("resolution").value,el("sampler").value,el('spp').valueAsNumber,el('max-depth').valueAsNumber),view=focusSettings().view;
  const splitDepth=Number(el("splitting").value);
  if(splitDepth&&settings.maxDepth>MAX_ROUGH_SPLIT_PATH_DEPTH){status.textContent=`Rough-bounce splitting supports at most ${MAX_ROUGH_SPLIT_PATH_DEPTH} bounces. Disable splitting or lower the bounce limit.`;return;}
- const {enabled:guidedDenoise,options:guidedSpatialDenoise}=roomDenoiseSettings(el('denoise').value);
+ const {enabled:guidedDenoise,options:guidedSpatialDenoise,flags:guidedDenoiseFlags}=roomDenoiseSettings(el('denoise').value);
  const sheen=el('sheen').value==='on';
  const layeredClearcoat=el('clearcoat').value==='on',woodCoat=coatSelection();
  const boundedDielectricBranching=el('bounded-dielectric').value==='on',nestedMediaRefraction=el('nested-media').value==='on';
@@ -169,7 +169,8 @@ async function captureRoomReference({qualification=false,referenceTransportSampl
   composed.scene.probeDepth=settings.maxDepth;
   composed.scene.camera=clothCloseupCamera(composed.scene,composed.evidence,closeup);receipt.scene.camera={...composed.scene.camera};
   check(!cancellation.signal.aborted,"Capture cancelled");
-  if(guidedDenoise&&guidedSpatialDenoise.passes){status.textContent='Checking low-SPP denoiser improvement';const {runLowSppDenoiseProbe}=await import('./low-spp-denoise-probe.js');receipt.denoiseProbe=await runLowSppDenoiseProbe(cancellation.signal);}
+  if(guidedDenoiseFlags){status.textContent='Checking selected denoise experiment';const {runSpecularDenoisePreflight}=await import('./specular-denoise-preflight.js');receipt.denoiseProbe=await runSpecularDenoisePreflight(cancellation.signal,el('denoise').value);}
+  else if(guidedDenoise&&guidedSpatialDenoise.passes){status.textContent='Checking low-SPP denoiser improvement';const {runLowSppDenoiseProbe}=await import('./low-spp-denoise-probe.js');receipt.denoiseProbe=await runLowSppDenoiseProbe(cancellation.signal);}
   else if(guidedDenoise){status.textContent='Checking denoiser against analytic HDR/edge/noise probes';const {runGuidedDenoiseProbe}=await import('./guided-denoise-probe.js');receipt.denoiseProbe=await runGuidedDenoiseProbe(cancellation.signal);}
   if(materialInspection){const {runClothInspectionProbe}=await import('./cloth-inspection-probe.js');receipt.inspection.probe=await runClothInspectionProbe(cancellation.signal);}
   status.textContent='Checking UV0/UV1 texture sampling and CPU/GPU geometry parity';
@@ -192,7 +193,7 @@ async function captureRoomReference({qualification=false,referenceTransportSampl
   const plan=selectInspectionPlan(distribution,createRadialSamplingPlan(settings.width,settings.height,settings.maximumSpp),settings.maximumSpp);
   receipt.budgets={bands:plan.bands,meanSpp:plan.meanSpp,totalSamples:plan.totalSamples,sha256:await hashBytes(plan.budgets.buffer)};
   canvas.width=settings.width;canvas.height=settings.height;status.textContent="Preparing the composed room renderer";
-  runner=await createPairedProbeRunner(composed.scene,cancellation.signal,{splitDepth,guidedDenoise,sheen,layeredClearcoat,boundedDielectricBranching,nestedMediaRefraction,roughDielectricTransport,opticalInterfaceBudget,referenceTransportSampling,environmentImportance,sampler:settings.sampler,native:{guidedSpatialDenoise,width:settings.width,height:settings.height,maximumSpp:settings.maximumSpp,canvas,budgets:plan.budgets}});
+  runner=await createPairedProbeRunner(composed.scene,cancellation.signal,{splitDepth,guidedDenoise,sheen,layeredClearcoat,boundedDielectricBranching,nestedMediaRefraction,roughDielectricTransport,opticalInterfaceBudget,referenceTransportSampling,environmentImportance,sampler:settings.sampler,native:{guidedSpatialDenoise,guidedDenoiseFlags,width:settings.width,height:settings.height,maximumSpp:settings.maximumSpp,canvas,budgets:plan.budgets}});
   check(runner.sceneSnapshot.triangleCount===composed.evidence.sceneTriangleCount&&runner.sceneSnapshot.maxDepth===settings.maxDepth&&runner.sceneSnapshot.samplesPerPixel===settings.maximumSpp&&runner.sceneSnapshot.bvhNodeCount>0&&runner.sceneSnapshot.displayQuality===true,"Composed GPU scene admission failed");
   receipt.admission=runner.sceneSnapshot;receipt.adapter=runner.adapter;receipt.memory=runner.memory;receipt.pipelineSetup=runner.pipelineSetup;
   if(referenceTransportSampling)receipt.referenceSampling={...runner.referenceSampling,seed:el('capture-seed').valueAsNumber};

@@ -231,7 +231,7 @@ full-float EXR, linear float32, PNG and provenance without overwriting evidence.
 `scripts/verify-optical-isolation.mjs WORKSPACE_ROOT SUMMARY.json REFERENCE_DIR`
 independently verifies chunks/counts and compares linear rows; it reports failed
 furnace gates rather than certifying a full scene. A separate diagnostic URL
-`?opticalDepth=32` tests the existing engine depth admission; default20 controls
+`?opticalDepth=32` tests the existing engine depth admission; default 20 controls
 and their failures remain unchanged.
 
 Environment MIS correction (#234): continuations now carry their previous
@@ -1763,3 +1763,25 @@ and camera-inside initialization are not implemented by this experiment. Mixed
 metallic/clearcoat optical materials are rejected, not silently approximated.
 Disable the new flag to restore the prior transport. See
 [design and remaining tests](docs/rough-dielectric-transport.md).
+
+
+Experimental denoise cost/surface controls (#218):
+`renderer.denoise.compactKernel.enabled` selects a nine-tap kernel, permitting
+up to six configured passes. `renderer.denoise.specularSpatial.enabled` enables
+bounded local glossy/transmission reconstruction with an optional four-byte
+surface-identity guide. Both default off and require the existing guided parent.
+`guidedSpatialDenoise.specular` accepts `passes` (1–3, default 2), `maximumBlend`
+(0–1, default 0.8), and `rangeSigma` (>0–1, default 0.15). Reflection/transmission
+are not divided by diffuse albedo. Primary guides cannot identify reflected scene
+surfaces; this is experimental spatial filtering, not separated-lobe or temporal
+reconstruction. See the [qualification contract](docs/design/specular-denoise-cost.md).
+
+The local room fixture offers independent **compact**, **glass and gloss**, and
+**combined** experimental presets in the existing denoise selector. Each runs
+physical analytic preflight for the selected mechanisms. Raw reference, standard
+and stronger low-SPP presets retain their existing selections. These experiments
+do not enable remote flags or change the transport sampler.
+
+Native 1080p/4K results, retained failures, allocation trade-offs and remaining
+glass noise are recorded in the [specular denoise screen](docs/evidence/specular-denoise-2026-12-23.md).
+Its timing results are provisional because of concurrent local model activity.

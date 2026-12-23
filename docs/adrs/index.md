@@ -66,3 +66,5 @@
 - [ADR 0070: Interaction-responsive progressive sampling](adr-0070-interaction-progressive-sampling.md)
 
 - [ADR 0071: Configurable low-SPP reconstruction](adr-0071-configurable-low-spp-reconstruction.md)
+
+- [ADR 0072: Bounded specular reconstruction](adr-0072-bounded-specular-reconstruction.md)

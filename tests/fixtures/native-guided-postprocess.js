@@ -33,7 +33,7 @@ export async function createGuidedRoomPostprocess(c) {
  const views=descriptors.get('plasius.wavefront.bind.denoise.radianceToScratch').entries;
  const rawView=views.find(e=>e.binding===14).resource;
  const denoiser=await createGuidedSpatialDenoiser(device,{texture:GPUTextureUsage,buffer:GPUBufferUsage,shader:GPUShaderStage},{
-  'renderer.denoise.guidedSpatial.enabled':true,width:native.width,height:native.height,guidedSpatialDenoise:native.guidedSpatialDenoise,
+  'renderer.denoise.guidedSpatial.enabled':true,width:native.width,height:native.height,guidedSpatialDenoise:native.guidedSpatialDenoise,...(native.guidedDenoiseFlags??{}),
   inputView:rawView,scratchView:views.find(e=>e.binding===15).resource,outputView:trace.find(e=>e.binding===7).resource,
   pixelState:b.pixelState,frameBuffer:frame,hitBuffer:trace.find(e=>e.binding===2).resource.buffer,rayBuffer:queue,counterBuffer:counters});
  let query,queryResolve,queryReadback,inspectionPipeline,inspectionGroup,inspectionSettings;
