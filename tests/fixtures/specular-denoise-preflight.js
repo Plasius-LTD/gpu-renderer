@@ -13,6 +13,6 @@ export async function runSpecularDenoisePreflight(signal,preset) {
  const candidate=compact?await runGuidedDenoiseProbe(signal,options,{'renderer.denoise.compactKernel.enabled':true}):strong;
  const passed=legacy.passed&&strong.passed&&candidate.passed&&strong.outputRmse/legacy.outputRmse<=.8&&candidate.outputRmse/strong.outputRmse<=1.1&&candidate.outputRmse/legacy.outputRmse<=.8;
  if(!passed)throw new Error('Denoise quality gate failed: '+JSON.stringify({legacy,strong,candidate}));
- const specular=flags['renderer.denoise.specularSpatial.enabled']?await runSpecularDenoiseProbe(signal,{compactKernel:compact}):null;
+ const specular=flags['renderer.denoise.specularSpatial.enabled']?await runSpecularDenoiseProbe(signal,{compactKernel:compact,passes:options.passes,transmissionSpatial:flags['renderer.denoise.transmissionSpatial.enabled']===true,finalizeSpecularEarly:flags['renderer.denoise.finalizeSpecularEarly.enabled']===true,compareEarly:flags['renderer.denoise.finalizeSpecularEarly.enabled']===true}):null;
  return {passed,legacy,strong,candidate,specular,flags,scope:'analytic-correctness-not-native-performance-or-convergence'};
 }

@@ -1,0 +1,1931 @@
+{
+  "schemaVersion": 1,
+  "status": "experimental-glass-correction-and-cost-screen",
+  "results": [
+    {
+      "resolution": "1080p",
+      "settings": {
+        "width": 1920,
+        "height": 1080,
+        "maxDepth": 20,
+        "maximumSpp": 32,
+        "sampler": "fixed-pattern",
+        "denoise": false,
+        "requestedSpp": 1,
+        "maximumInterfaces": 2048
+      },
+      "adapter": {
+        "vendor": "apple",
+        "architecture": "metal-3",
+        "isFallbackAdapter": false
+      },
+      "source": {
+        "repository": "gpu-renderer",
+        "commit": "f69cda8f5f6294c6ea80d7f748b5a3f9a0668b95",
+        "files": {
+          "wavefront-guided-denoise.js": "1a7fe8eafedd1ee44e92fe91c544481f0914c429becaf4110220af26453b305f",
+          "wavefront-guided-denoise-shader.js": "7e3c4e685eb7af3cbd85155d2f4774eb8aab5e6ba55814d98edb99f650d073c2",
+          "wavefront-guided-denoise-variants.js": "76e99f954d9a20648c4fc5302ff776e4a533edae40e5316fc7deb1b06dae962e"
+        }
+      },
+      "analytic": {
+        "legacy": {
+          "passed": true,
+          "constantError": 0,
+          "protectedError": 0.0019373893737792969,
+          "invalid": 0,
+          "rmseRatio": 0.02039538198333686,
+          "edgeError": 0.0078125,
+          "inputRmse": 0.11661207195678461,
+          "outputRmse": 0.0023783477514269864,
+          "scope": "synthetic-correctness-not-performance-or-room-convergence",
+          "cloth": {
+            "passed": true,
+            "textureRelativeError": 0.0006296661869257621,
+            "normalRelativeError": 0.0006296462005919522,
+            "constantError": 0,
+            "protectedError": 0.0007506608963012695,
+            "guideFailures": 0,
+            "invalid": 0,
+            "rmseRatio": 0.0197353236330962,
+            "scope": "synthetic-cloth-correctness-not-native-performance-or-convergence"
+          },
+          "adapter": {
+            "vendor": "apple",
+            "architecture": "metal-3"
+          }
+        },
+        "strong": {
+          "passed": true,
+          "constantError": 0,
+          "protectedError": 0.0019373893737792969,
+          "invalid": 0,
+          "rmseRatio": 0.014728715210484085,
+          "edgeError": 0.001953125,
+          "inputRmse": 0.11661207195678461,
+          "outputRmse": 0.0017175459979559581,
+          "scope": "synthetic-correctness-not-performance-or-room-convergence",
+          "cloth": {
+            "passed": true,
+            "textureRelativeError": 0.0020751730071419403,
+            "normalRelativeError": 0.0006296462005919522,
+            "constantError": 0,
+            "protectedError": 0.0007506608963012695,
+            "guideFailures": 0,
+            "invalid": 0,
+            "rmseRatio": 0.013108260431585542,
+            "scope": "synthetic-cloth-correctness-not-native-performance-or-convergence"
+          },
+          "adapter": {
+            "vendor": "apple",
+            "architecture": "metal-3"
+          }
+        },
+        "compact": {
+          "passed": true,
+          "constantError": 0,
+          "protectedError": 0.0019373893737792969,
+          "invalid": 0,
+          "rmseRatio": 0.014386181974658694,
+          "edgeError": 0.001953125,
+          "inputRmse": 0.11661207195678461,
+          "outputRmse": 0.0016776024876122972,
+          "scope": "synthetic-correctness-not-performance-or-room-convergence",
+          "cloth": {
+            "passed": true,
+            "textureRelativeError": 0.0037027745519386097,
+            "normalRelativeError": 0.0006296462005919522,
+            "constantError": 0,
+            "protectedError": 0.0007506608963012695,
+            "guideFailures": 0,
+            "invalid": 0,
+            "rmseRatio": 0.011061149550993552,
+            "scope": "synthetic-cloth-correctness-not-native-performance-or-convergence"
+          },
+          "adapter": {
+            "vendor": "apple",
+            "architecture": "metal-3"
+          }
+        },
+        "specular": {
+          "passed": true,
+          "rmseRatio": 0.23847194444603143,
+          "edgeError": 9.766221046447754e-05,
+          "detailError": 4.883110523223877e-05,
+          "identityError": 0.0001952648162841797,
+          "protectedError": 0,
+          "invalid": 0,
+          "guideFailures": 0,
+          "scope": "analytic-specular-not-converged-scene-or-motion"
+        },
+        "combined": {
+          "passed": true,
+          "rmseRatio": 0.24894591191364643,
+          "edgeError": 9.766221046447754e-05,
+          "detailError": 4.883110523223877e-05,
+          "identityError": 0.0001952648162841797,
+          "protectedError": 0,
+          "invalid": 0,
+          "guideFailures": 0,
+          "scope": "analytic-specular-not-converged-scene-or-motion"
+        },
+        "early": [
+          {
+            "passed": true,
+            "rmseRatio": 0.3321318884546281,
+            "edgeError": 9.766221046447754e-05,
+            "detailError": 4.883110523223877e-05,
+            "identityError": 0.0001952648162841797,
+            "protectedError": 0,
+            "invalid": 0,
+            "guideFailures": 0,
+            "scope": "analytic-specular-not-converged-scene-or-motion",
+            "earlyExact": {
+              "passed": true,
+              "differences": 0,
+              "passes": 3,
+              "specularPasses": 1
+            }
+          },
+          {
+            "passed": true,
+            "rmseRatio": 0.24894591191364643,
+            "edgeError": 9.766221046447754e-05,
+            "detailError": 4.883110523223877e-05,
+            "identityError": 0.0001952648162841797,
+            "protectedError": 0,
+            "invalid": 0,
+            "guideFailures": 0,
+            "scope": "analytic-specular-not-converged-scene-or-motion",
+            "earlyExact": {
+              "passed": true,
+              "differences": 0,
+              "passes": 4,
+              "specularPasses": 2
+            }
+          },
+          {
+            "passed": true,
+            "rmseRatio": 0.3321318884546281,
+            "edgeError": 9.766221046447754e-05,
+            "detailError": 4.883110523223877e-05,
+            "identityError": 0.0001952648162841797,
+            "protectedError": 0,
+            "invalid": 0,
+            "guideFailures": 0,
+            "scope": "analytic-specular-not-converged-scene-or-motion",
+            "earlyExact": {
+              "passed": true,
+              "differences": 0,
+              "passes": 5,
+              "specularPasses": 1
+            }
+          },
+          {
+            "passed": true,
+            "rmseRatio": 0.23027074520317406,
+            "edgeError": 0.0012695342302322388,
+            "detailError": 0.0028564445674419403,
+            "identityError": 0.0001952648162841797,
+            "protectedError": 0,
+            "invalid": 0,
+            "guideFailures": 0,
+            "scope": "analytic-specular-not-converged-scene-or-motion",
+            "earlyExact": {
+              "passed": true,
+              "differences": 0,
+              "passes": 5,
+              "specularPasses": 3
+            }
+          },
+          {
+            "passed": true,
+            "rmseRatio": 0.24894591191364643,
+            "edgeError": 9.766221046447754e-05,
+            "detailError": 4.883110523223877e-05,
+            "identityError": 0.0001952648162841797,
+            "protectedError": 0,
+            "invalid": 0,
+            "guideFailures": 0,
+            "scope": "analytic-specular-not-converged-scene-or-motion",
+            "earlyExact": {
+              "passed": true,
+              "differences": 0,
+              "passes": 6,
+              "specularPasses": 2
+            }
+          },
+          {
+            "passed": true,
+            "rmseRatio": 0.23027074520317406,
+            "edgeError": 0.0012695342302322388,
+            "detailError": 0.0028564445674419403,
+            "identityError": 0.0001952648162841797,
+            "protectedError": 0,
+            "invalid": 0,
+            "guideFailures": 0,
+            "scope": "analytic-specular-not-converged-scene-or-motion",
+            "earlyExact": {
+              "passed": true,
+              "differences": 0,
+              "passes": 6,
+              "specularPasses": 3
+            }
+          }
+        ],
+        "ratio": 0.9767438482630465,
+        "passed": true,
+        "scope": "Analytic correctness; not native performance or scene convergence"
+      },
+      "rawReferenceExact": true,
+      "strongReferenceExact": true,
+      "previousReferenceExact": true,
+      "earlyExact": true,
+      "rawUnchanged": true,
+      "transmissionPixels": 14931,
+      "images": {
+        "strong-filtered": {
+          "invalid": 0,
+          "changedFromPrevious": 1999631,
+          "rgbMeanRatioToRaw": 0.9667070667081086,
+          "classes": {
+            "32": {
+              "pixels": 14931,
+              "changed": 0,
+              "rawSum": 17353.218379630434,
+              "filteredSum": 17347.031732678413,
+              "squaredChange": 0,
+              "maxChange": 0
+            },
+            "64": {
+              "pixels": 265392,
+              "changed": 209428,
+              "rawSum": 113135.13695409425,
+              "filteredSum": 113095.15450799465,
+              "squaredChange": 525.0246583995577,
+              "maxChange": 0.80859375
+            },
+            "128": {
+              "pixels": 158621,
+              "changed": 158597,
+              "rawSum": 109865.35432622941,
+              "filteredSum": 108552.59127628803,
+              "squaredChange": 90.73029678865842,
+              "maxChange": 4.71484375
+            },
+            "255": {
+              "pixels": 1634656,
+              "changed": 1631606,
+              "rawSum": 2533833.6694477308,
+              "filteredSum": 2442831.7662388682,
+              "squaredChange": 1385.8084030120422,
+              "maxChange": 4.6875
+            }
+          },
+          "sha256": "844a6813776d3118fb431ff01014c4b34d36d6bb6f04fc673b611490a703a20a",
+          "memory": {
+            "enabled": true,
+            "width": 1920,
+            "height": 1080,
+            "compactKernel": false,
+            "specularSpatial": false,
+            "transmissionSpatial": false,
+            "finalizeSpecularEarly": false,
+            "specular": {
+              "passes": 2,
+              "maximumBlend": 0.8,
+              "rangeSigma": 0.15
+            },
+            "textureBytes": 41472000,
+            "uniformBytes": 1536,
+            "additionalBytes": 41473536,
+            "maximumAdditionalBytes": 201326592,
+            "passes": 5,
+            "strength": 2,
+            "minimumBlend": 0,
+            "demodulateAlbedo": true,
+            "diagnosticStagingBytes": 262192,
+            "diagnosticStagingIncludedInFixtureTotal": true
+          },
+          "protectedChanges": 0
+        },
+        "previous-filtered": {
+          "invalid": 0,
+          "changedFromPrevious": 0,
+          "rgbMeanRatioToRaw": 0.9750178950702516,
+          "classes": {
+            "32": {
+              "pixels": 14931,
+              "changed": 0,
+              "rawSum": 17353.218379630434,
+              "filteredSum": 17347.031732678413,
+              "squaredChange": 0,
+              "maxChange": 0
+            },
+            "64": {
+              "pixels": 265392,
+              "changed": 0,
+              "rawSum": 113135.13695409425,
+              "filteredSum": 112908.62718093395,
+              "squaredChange": 0,
+              "maxChange": 0
+            },
+            "128": {
+              "pixels": 158621,
+              "changed": 0,
+              "rawSum": 109865.35432622941,
+              "filteredSum": 108971.82918345928,
+              "squaredChange": 0,
+              "maxChange": 0
+            },
+            "255": {
+              "pixels": 1634656,
+              "changed": 0,
+              "rawSum": 2533833.6694477308,
+              "filteredSum": 2465654.850810945,
+              "squaredChange": 0,
+              "maxChange": 0
+            }
+          },
+          "sha256": "274f41dad8effa609e640891a4f57bb2afa9df667a356fb7d002fbfcdf0918bd",
+          "memory": {
+            "enabled": true,
+            "width": 1920,
+            "height": 1080,
+            "compactKernel": true,
+            "specularSpatial": true,
+            "transmissionSpatial": false,
+            "finalizeSpecularEarly": false,
+            "specular": {
+              "passes": 2,
+              "maximumBlend": 0.8,
+              "rangeSigma": 0.15
+            },
+            "textureBytes": 49766400,
+            "uniformBytes": 1792,
+            "additionalBytes": 49768192,
+            "maximumAdditionalBytes": 201326592,
+            "passes": 6,
+            "strength": 2,
+            "minimumBlend": 0,
+            "demodulateAlbedo": true,
+            "diagnosticStagingBytes": 262192,
+            "diagnosticStagingIncludedInFixtureTotal": true
+          },
+          "protectedChanges": 0
+        },
+        "glass-filtered": {
+          "invalid": 0,
+          "changedFromPrevious": 13484,
+          "rgbMeanRatioToRaw": 0.974994418055395,
+          "classes": {
+            "32": {
+              "pixels": 14931,
+              "changed": 13484,
+              "rawSum": 17353.218379630434,
+              "filteredSum": 17281.902094364166,
+              "squaredChange": 214.44770020319356,
+              "maxChange": 0.47265625
+            },
+            "64": {
+              "pixels": 265392,
+              "changed": 0,
+              "rawSum": 113135.13695409425,
+              "filteredSum": 112908.62718093395,
+              "squaredChange": 0,
+              "maxChange": 0
+            },
+            "128": {
+              "pixels": 158621,
+              "changed": 0,
+              "rawSum": 109865.35432622941,
+              "filteredSum": 108971.82918345928,
+              "squaredChange": 0,
+              "maxChange": 0
+            },
+            "255": {
+              "pixels": 1634656,
+              "changed": 0,
+              "rawSum": 2533833.6694477308,
+              "filteredSum": 2465654.850810945,
+              "squaredChange": 0,
+              "maxChange": 0
+            }
+          },
+          "sha256": "1ae31298c65a9ad747bb547dd56c04dbd5d2ecca01661272cd47a39e4eefdc6c",
+          "memory": {
+            "enabled": true,
+            "width": 1920,
+            "height": 1080,
+            "compactKernel": true,
+            "specularSpatial": true,
+            "transmissionSpatial": true,
+            "finalizeSpecularEarly": false,
+            "specular": {
+              "passes": 2,
+              "maximumBlend": 0.8,
+              "rangeSigma": 0.15
+            },
+            "textureBytes": 49766400,
+            "uniformBytes": 1792,
+            "additionalBytes": 49768192,
+            "maximumAdditionalBytes": 201326592,
+            "passes": 6,
+            "strength": 2,
+            "minimumBlend": 0,
+            "demodulateAlbedo": true,
+            "diagnosticStagingBytes": 262192,
+            "diagnosticStagingIncludedInFixtureTotal": true
+          },
+          "protectedChanges": 0
+        },
+        "early-filtered": {
+          "invalid": 0,
+          "changedFromPrevious": 13484,
+          "rgbMeanRatioToRaw": 0.974994418055395,
+          "classes": {
+            "32": {
+              "pixels": 14931,
+              "changed": 13484,
+              "rawSum": 17353.218379630434,
+              "filteredSum": 17281.902094364166,
+              "squaredChange": 214.44770020319356,
+              "maxChange": 0.47265625
+            },
+            "64": {
+              "pixels": 265392,
+              "changed": 0,
+              "rawSum": 113135.13695409425,
+              "filteredSum": 112908.62718093395,
+              "squaredChange": 0,
+              "maxChange": 0
+            },
+            "128": {
+              "pixels": 158621,
+              "changed": 0,
+              "rawSum": 109865.35432622941,
+              "filteredSum": 108971.82918345928,
+              "squaredChange": 0,
+              "maxChange": 0
+            },
+            "255": {
+              "pixels": 1634656,
+              "changed": 0,
+              "rawSum": 2533833.6694477308,
+              "filteredSum": 2465654.850810945,
+              "squaredChange": 0,
+              "maxChange": 0
+            }
+          },
+          "sha256": "1ae31298c65a9ad747bb547dd56c04dbd5d2ecca01661272cd47a39e4eefdc6c",
+          "memory": {
+            "enabled": true,
+            "width": 1920,
+            "height": 1080,
+            "compactKernel": true,
+            "specularSpatial": true,
+            "transmissionSpatial": true,
+            "finalizeSpecularEarly": true,
+            "specular": {
+              "passes": 2,
+              "maximumBlend": 0.8,
+              "rangeSigma": 0.15
+            },
+            "textureBytes": 49766400,
+            "uniformBytes": 1792,
+            "additionalBytes": 49768192,
+            "maximumAdditionalBytes": 201326592,
+            "passes": 6,
+            "strength": 2,
+            "minimumBlend": 0,
+            "demodulateAlbedo": true,
+            "diagnosticStagingBytes": 262192,
+            "diagnosticStagingIncludedInFixtureTotal": true
+          },
+          "protectedChanges": 0
+        }
+      },
+      "timing": {
+        "glass": {
+          "baseline": "previous",
+          "candidate": "glass",
+          "pairs": 6,
+          "baselineGpuMedianMs": 5.013503999999999,
+          "candidateGpuMedianMs": 4.784128,
+          "baselineJobMedianMs": 6.150000095367432,
+          "candidateJobMedianMs": 5.600000023841858,
+          "pairedMeanImprovement": -0.0730966448827748,
+          "lower95Improvement": -0.30640258817956706,
+          "baselineCv": 0.48753848541085637,
+          "requiredImprovement": 0.9750769708217127,
+          "numericalGate": false
+        },
+        "early": {
+          "baseline": "glass",
+          "candidate": "early",
+          "pairs": 6,
+          "baselineGpuMedianMs": 4.620288,
+          "candidateGpuMedianMs": 4.653056,
+          "baselineJobMedianMs": 5.599999904632568,
+          "candidateJobMedianMs": 5.7499998807907104,
+          "pairedMeanImprovement": -0.011873130894870076,
+          "lower95Improvement": -0.023151726597581742,
+          "baselineCv": 0.014876721250640499,
+          "requiredImprovement": 0.05,
+          "numericalGate": false
+        },
+        "overall": {
+          "baseline": "previous",
+          "candidate": "early",
+          "pairs": 6,
+          "baselineGpuMedianMs": 4.554752,
+          "candidateGpuMedianMs": 4.75136,
+          "baselineJobMedianMs": 5.5,
+          "candidateJobMedianMs": 5.650000095367432,
+          "pairedMeanImprovement": -0.050276052449965546,
+          "lower95Improvement": -0.07075359873771647,
+          "baselineCv": 0.00788090010798798,
+          "requiredImprovement": 0.05,
+          "numericalGate": false
+        }
+      },
+      "monitoredQuiet": true,
+      "workloadMonitor": {
+        "samples": 56,
+        "maximumGapMs": 1079,
+        "first": 1798042892624,
+        "last": 1798042949752
+      },
+      "timingScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+      "peakFilterBytes": 190778112,
+      "renderJob": 11102.099999904633,
+      "scope": "Static native full-room 1-SPP reconstruction. Monitored known workloads and coordinated local chats; not proof of machine-wide exclusivity. No converged-scene, motion, FPS or 80-percent-fidelity claim.",
+      "archiveName": "renderer-glass-quiet-1080p-2026-12-23"
+    },
+    {
+      "resolution": "4k",
+      "settings": {
+        "width": 3840,
+        "height": 2160,
+        "maxDepth": 20,
+        "maximumSpp": 32,
+        "sampler": "fixed-pattern",
+        "denoise": false,
+        "requestedSpp": 1,
+        "maximumInterfaces": 2048
+      },
+      "adapter": {
+        "vendor": "apple",
+        "architecture": "metal-3",
+        "isFallbackAdapter": false
+      },
+      "source": {
+        "repository": "gpu-renderer",
+        "commit": "f69cda8f5f6294c6ea80d7f748b5a3f9a0668b95",
+        "files": {
+          "wavefront-guided-denoise.js": "1a7fe8eafedd1ee44e92fe91c544481f0914c429becaf4110220af26453b305f",
+          "wavefront-guided-denoise-shader.js": "7e3c4e685eb7af3cbd85155d2f4774eb8aab5e6ba55814d98edb99f650d073c2",
+          "wavefront-guided-denoise-variants.js": "76e99f954d9a20648c4fc5302ff776e4a533edae40e5316fc7deb1b06dae962e"
+        }
+      },
+      "analytic": {
+        "legacy": {
+          "passed": true,
+          "constantError": 0,
+          "protectedError": 0.0019373893737792969,
+          "invalid": 0,
+          "rmseRatio": 0.02039538198333686,
+          "edgeError": 0.0078125,
+          "inputRmse": 0.11661207195678461,
+          "outputRmse": 0.0023783477514269864,
+          "scope": "synthetic-correctness-not-performance-or-room-convergence",
+          "cloth": {
+            "passed": true,
+            "textureRelativeError": 0.0006296661869257621,
+            "normalRelativeError": 0.0006296462005919522,
+            "constantError": 0,
+            "protectedError": 0.0007506608963012695,
+            "guideFailures": 0,
+            "invalid": 0,
+            "rmseRatio": 0.0197353236330962,
+            "scope": "synthetic-cloth-correctness-not-native-performance-or-convergence"
+          },
+          "adapter": {
+            "vendor": "apple",
+            "architecture": "metal-3"
+          }
+        },
+        "strong": {
+          "passed": true,
+          "constantError": 0,
+          "protectedError": 0.0019373893737792969,
+          "invalid": 0,
+          "rmseRatio": 0.014728715210484085,
+          "edgeError": 0.001953125,
+          "inputRmse": 0.11661207195678461,
+          "outputRmse": 0.0017175459979559581,
+          "scope": "synthetic-correctness-not-performance-or-room-convergence",
+          "cloth": {
+            "passed": true,
+            "textureRelativeError": 0.0020751730071419403,
+            "normalRelativeError": 0.0006296462005919522,
+            "constantError": 0,
+            "protectedError": 0.0007506608963012695,
+            "guideFailures": 0,
+            "invalid": 0,
+            "rmseRatio": 0.013108260431585542,
+            "scope": "synthetic-cloth-correctness-not-native-performance-or-convergence"
+          },
+          "adapter": {
+            "vendor": "apple",
+            "architecture": "metal-3"
+          }
+        },
+        "compact": {
+          "passed": true,
+          "constantError": 0,
+          "protectedError": 0.0019373893737792969,
+          "invalid": 0,
+          "rmseRatio": 0.014386181974658694,
+          "edgeError": 0.001953125,
+          "inputRmse": 0.11661207195678461,
+          "outputRmse": 0.0016776024876122972,
+          "scope": "synthetic-correctness-not-performance-or-room-convergence",
+          "cloth": {
+            "passed": true,
+            "textureRelativeError": 0.0037027745519386097,
+            "normalRelativeError": 0.0006296462005919522,
+            "constantError": 0,
+            "protectedError": 0.0007506608963012695,
+            "guideFailures": 0,
+            "invalid": 0,
+            "rmseRatio": 0.011061149550993552,
+            "scope": "synthetic-cloth-correctness-not-native-performance-or-convergence"
+          },
+          "adapter": {
+            "vendor": "apple",
+            "architecture": "metal-3"
+          }
+        },
+        "specular": {
+          "passed": true,
+          "rmseRatio": 0.23847194444603143,
+          "edgeError": 9.766221046447754e-05,
+          "detailError": 4.883110523223877e-05,
+          "identityError": 0.0001952648162841797,
+          "protectedError": 0,
+          "invalid": 0,
+          "guideFailures": 0,
+          "scope": "analytic-specular-not-converged-scene-or-motion"
+        },
+        "combined": {
+          "passed": true,
+          "rmseRatio": 0.24894591191364643,
+          "edgeError": 9.766221046447754e-05,
+          "detailError": 4.883110523223877e-05,
+          "identityError": 0.0001952648162841797,
+          "protectedError": 0,
+          "invalid": 0,
+          "guideFailures": 0,
+          "scope": "analytic-specular-not-converged-scene-or-motion"
+        },
+        "early": [
+          {
+            "passed": true,
+            "rmseRatio": 0.3321318884546281,
+            "edgeError": 9.766221046447754e-05,
+            "detailError": 4.883110523223877e-05,
+            "identityError": 0.0001952648162841797,
+            "protectedError": 0,
+            "invalid": 0,
+            "guideFailures": 0,
+            "scope": "analytic-specular-not-converged-scene-or-motion",
+            "earlyExact": {
+              "passed": true,
+              "differences": 0,
+              "passes": 3,
+              "specularPasses": 1
+            }
+          },
+          {
+            "passed": true,
+            "rmseRatio": 0.24894591191364643,
+            "edgeError": 9.766221046447754e-05,
+            "detailError": 4.883110523223877e-05,
+            "identityError": 0.0001952648162841797,
+            "protectedError": 0,
+            "invalid": 0,
+            "guideFailures": 0,
+            "scope": "analytic-specular-not-converged-scene-or-motion",
+            "earlyExact": {
+              "passed": true,
+              "differences": 0,
+              "passes": 4,
+              "specularPasses": 2
+            }
+          },
+          {
+            "passed": true,
+            "rmseRatio": 0.3321318884546281,
+            "edgeError": 9.766221046447754e-05,
+            "detailError": 4.883110523223877e-05,
+            "identityError": 0.0001952648162841797,
+            "protectedError": 0,
+            "invalid": 0,
+            "guideFailures": 0,
+            "scope": "analytic-specular-not-converged-scene-or-motion",
+            "earlyExact": {
+              "passed": true,
+              "differences": 0,
+              "passes": 5,
+              "specularPasses": 1
+            }
+          },
+          {
+            "passed": true,
+            "rmseRatio": 0.23027074520317406,
+            "edgeError": 0.0012695342302322388,
+            "detailError": 0.0028564445674419403,
+            "identityError": 0.0001952648162841797,
+            "protectedError": 0,
+            "invalid": 0,
+            "guideFailures": 0,
+            "scope": "analytic-specular-not-converged-scene-or-motion",
+            "earlyExact": {
+              "passed": true,
+              "differences": 0,
+              "passes": 5,
+              "specularPasses": 3
+            }
+          },
+          {
+            "passed": true,
+            "rmseRatio": 0.24894591191364643,
+            "edgeError": 9.766221046447754e-05,
+            "detailError": 4.883110523223877e-05,
+            "identityError": 0.0001952648162841797,
+            "protectedError": 0,
+            "invalid": 0,
+            "guideFailures": 0,
+            "scope": "analytic-specular-not-converged-scene-or-motion",
+            "earlyExact": {
+              "passed": true,
+              "differences": 0,
+              "passes": 6,
+              "specularPasses": 2
+            }
+          },
+          {
+            "passed": true,
+            "rmseRatio": 0.23027074520317406,
+            "edgeError": 0.0012695342302322388,
+            "detailError": 0.0028564445674419403,
+            "identityError": 0.0001952648162841797,
+            "protectedError": 0,
+            "invalid": 0,
+            "guideFailures": 0,
+            "scope": "analytic-specular-not-converged-scene-or-motion",
+            "earlyExact": {
+              "passed": true,
+              "differences": 0,
+              "passes": 6,
+              "specularPasses": 3
+            }
+          }
+        ],
+        "compact5": {
+          "passed": true,
+          "constantError": 0,
+          "protectedError": 0.0019373893737792969,
+          "invalid": 0,
+          "rmseRatio": 0.01188632688346491,
+          "edgeError": 0.00390625,
+          "inputRmse": 0.11661207195678461,
+          "outputRmse": 0.0013860892058364736,
+          "scope": "synthetic-correctness-not-performance-or-room-convergence",
+          "cloth": {
+            "passed": true,
+            "textureRelativeError": 0.0006296661869257621,
+            "normalRelativeError": 0.0006296462005919522,
+            "constantError": 0,
+            "protectedError": 0.0007506608963012695,
+            "guideFailures": 0,
+            "invalid": 0,
+            "rmseRatio": 0.015354024295385878,
+            "scope": "synthetic-cloth-correctness-not-native-performance-or-convergence"
+          },
+          "adapter": {
+            "vendor": "apple",
+            "architecture": "metal-3"
+          }
+        },
+        "specularFive": {
+          "passed": true,
+          "rmseRatio": 0.24894591191364643,
+          "edgeError": 9.766221046447754e-05,
+          "detailError": 4.883110523223877e-05,
+          "identityError": 0.0001952648162841797,
+          "protectedError": 0,
+          "invalid": 0,
+          "guideFailures": 0,
+          "scope": "analytic-specular-not-converged-scene-or-motion"
+        },
+        "compact5Admitted": true,
+        "ratio": 0.9767438482630465,
+        "passed": true,
+        "scope": "Analytic correctness; not native performance or scene convergence"
+      },
+      "rawReferenceExact": true,
+      "strongReferenceExact": true,
+      "previousReferenceExact": true,
+      "earlyExact": true,
+      "rawUnchanged": true,
+      "transmissionPixels": 59714,
+      "images": {
+        "strong-filtered": {
+          "invalid": 0,
+          "changedFromPrevious": 8080799,
+          "rgbMeanRatioToRaw": 0.9656554972789823,
+          "classes": {
+            "32": {
+              "pixels": 59714,
+              "changed": 0,
+              "rawSum": 70537.18258607289,
+              "filteredSum": 70512.13441741467,
+              "squaredChange": 0,
+              "maxChange": 0
+            },
+            "64": {
+              "pixels": 1061614,
+              "changed": 923108,
+              "rawSum": 453994.14013646473,
+              "filteredSum": 453834.0579534173,
+              "squaredChange": 3007.948812521221,
+              "maxChange": 1.07421875
+            },
+            "128": {
+              "pixels": 634512,
+              "changed": 634328,
+              "rawSum": 438278.5426239735,
+              "filteredSum": 432667.3392224908,
+              "squaredChange": 132.23174365495703,
+              "maxChange": 3.96484375
+            },
+            "255": {
+              "pixels": 6538560,
+              "changed": 6523363,
+              "rawSum": 10143677.636846453,
+              "filteredSum": 9768027.180359423,
+              "squaredChange": 4201.585953073326,
+              "maxChange": 5.4140625
+            }
+          },
+          "sha256": "7fa7dfb709b42991b8ab25ae42278db36c7a66037907af509ec7f642a4e368de",
+          "memory": {
+            "enabled": true,
+            "width": 3840,
+            "height": 2160,
+            "compactKernel": false,
+            "specularSpatial": false,
+            "transmissionSpatial": false,
+            "finalizeSpecularEarly": false,
+            "specular": {
+              "passes": 2,
+              "maximumBlend": 0.8,
+              "rangeSigma": 0.15
+            },
+            "textureBytes": 165888000,
+            "uniformBytes": 1536,
+            "additionalBytes": 165889536,
+            "maximumAdditionalBytes": 201326592,
+            "passes": 5,
+            "strength": 2,
+            "minimumBlend": 0,
+            "demodulateAlbedo": true,
+            "diagnosticStagingBytes": 262192,
+            "diagnosticStagingIncludedInFixtureTotal": true
+          },
+          "protectedChanges": 0
+        },
+        "previous-filtered": {
+          "invalid": 0,
+          "changedFromPrevious": 0,
+          "rgbMeanRatioToRaw": 0.9738813730346721,
+          "classes": {
+            "32": {
+              "pixels": 59714,
+              "changed": 0,
+              "rawSum": 70537.18258607289,
+              "filteredSum": 70512.13441741467,
+              "squaredChange": 0,
+              "maxChange": 0
+            },
+            "64": {
+              "pixels": 1061614,
+              "changed": 0,
+              "rawSum": 453994.14013646473,
+              "filteredSum": 452665.0968928933,
+              "squaredChange": 0,
+              "maxChange": 0
+            },
+            "128": {
+              "pixels": 634512,
+              "changed": 0,
+              "rawSum": 438278.5426239735,
+              "filteredSum": 434408.957161963,
+              "squaredChange": 0,
+              "maxChange": 0
+            },
+            "255": {
+              "pixels": 6538560,
+              "changed": 0,
+              "rawSum": 10143677.636846453,
+              "filteredSum": 9858815.109755635,
+              "squaredChange": 0,
+              "maxChange": 0
+            }
+          },
+          "sha256": "68f758c18e67d56208a5e79a751c7a2d618941d7d7e025ed8731436a86294acd",
+          "memory": {
+            "enabled": true,
+            "width": 3840,
+            "height": 2160,
+            "compactKernel": true,
+            "specularSpatial": true,
+            "transmissionSpatial": false,
+            "finalizeSpecularEarly": false,
+            "specular": {
+              "passes": 2,
+              "maximumBlend": 0.8,
+              "rangeSigma": 0.15
+            },
+            "textureBytes": 199065600,
+            "uniformBytes": 1792,
+            "additionalBytes": 199067392,
+            "maximumAdditionalBytes": 201326592,
+            "passes": 6,
+            "strength": 2,
+            "minimumBlend": 0,
+            "demodulateAlbedo": true,
+            "diagnosticStagingBytes": 262192,
+            "diagnosticStagingIncludedInFixtureTotal": true
+          },
+          "protectedChanges": 0
+        },
+        "glass-filtered": {
+          "invalid": 0,
+          "changedFromPrevious": 54051,
+          "rgbMeanRatioToRaw": 0.9738558213810006,
+          "classes": {
+            "32": {
+              "pixels": 59714,
+              "changed": 54051,
+              "rawSum": 70537.18258607289,
+              "filteredSum": 70228.34529525042,
+              "squaredChange": 894.1965976856891,
+              "maxChange": 0.76171875
+            },
+            "64": {
+              "pixels": 1061614,
+              "changed": 0,
+              "rawSum": 453994.14013646473,
+              "filteredSum": 452665.0968928933,
+              "squaredChange": 0,
+              "maxChange": 0
+            },
+            "128": {
+              "pixels": 634512,
+              "changed": 0,
+              "rawSum": 438278.5426239735,
+              "filteredSum": 434408.957161963,
+              "squaredChange": 0,
+              "maxChange": 0
+            },
+            "255": {
+              "pixels": 6538560,
+              "changed": 0,
+              "rawSum": 10143677.636846453,
+              "filteredSum": 9858815.109755635,
+              "squaredChange": 0,
+              "maxChange": 0
+            }
+          },
+          "sha256": "0fce0fbc533d81c6802f2a0dca09466b677ff4724e0f686e1f50c208a3dc7a84",
+          "memory": {
+            "enabled": true,
+            "width": 3840,
+            "height": 2160,
+            "compactKernel": true,
+            "specularSpatial": true,
+            "transmissionSpatial": true,
+            "finalizeSpecularEarly": false,
+            "specular": {
+              "passes": 2,
+              "maximumBlend": 0.8,
+              "rangeSigma": 0.15
+            },
+            "textureBytes": 199065600,
+            "uniformBytes": 1792,
+            "additionalBytes": 199067392,
+            "maximumAdditionalBytes": 201326592,
+            "passes": 6,
+            "strength": 2,
+            "minimumBlend": 0,
+            "demodulateAlbedo": true,
+            "diagnosticStagingBytes": 262192,
+            "diagnosticStagingIncludedInFixtureTotal": true
+          },
+          "protectedChanges": 0
+        },
+        "early-filtered": {
+          "invalid": 0,
+          "changedFromPrevious": 54051,
+          "rgbMeanRatioToRaw": 0.9738558213810006,
+          "classes": {
+            "32": {
+              "pixels": 59714,
+              "changed": 54051,
+              "rawSum": 70537.18258607289,
+              "filteredSum": 70228.34529525042,
+              "squaredChange": 894.1965976856891,
+              "maxChange": 0.76171875
+            },
+            "64": {
+              "pixels": 1061614,
+              "changed": 0,
+              "rawSum": 453994.14013646473,
+              "filteredSum": 452665.0968928933,
+              "squaredChange": 0,
+              "maxChange": 0
+            },
+            "128": {
+              "pixels": 634512,
+              "changed": 0,
+              "rawSum": 438278.5426239735,
+              "filteredSum": 434408.957161963,
+              "squaredChange": 0,
+              "maxChange": 0
+            },
+            "255": {
+              "pixels": 6538560,
+              "changed": 0,
+              "rawSum": 10143677.636846453,
+              "filteredSum": 9858815.109755635,
+              "squaredChange": 0,
+              "maxChange": 0
+            }
+          },
+          "sha256": "0fce0fbc533d81c6802f2a0dca09466b677ff4724e0f686e1f50c208a3dc7a84",
+          "memory": {
+            "enabled": true,
+            "width": 3840,
+            "height": 2160,
+            "compactKernel": true,
+            "specularSpatial": true,
+            "transmissionSpatial": true,
+            "finalizeSpecularEarly": true,
+            "specular": {
+              "passes": 2,
+              "maximumBlend": 0.8,
+              "rangeSigma": 0.15
+            },
+            "textureBytes": 199065600,
+            "uniformBytes": 1792,
+            "additionalBytes": 199067392,
+            "maximumAdditionalBytes": 201326592,
+            "passes": 6,
+            "strength": 2,
+            "minimumBlend": 0,
+            "demodulateAlbedo": true,
+            "diagnosticStagingBytes": 262192,
+            "diagnosticStagingIncludedInFixtureTotal": true
+          },
+          "protectedChanges": 0
+        },
+        "five-filtered": {
+          "invalid": 0,
+          "changedFromPrevious": 7138324,
+          "rgbMeanRatioToRaw": 0.9737839474528762,
+          "classes": {
+            "32": {
+              "pixels": 59714,
+              "changed": 54051,
+              "rawSum": 70537.18258607289,
+              "filteredSum": 70228.34529525042,
+              "squaredChange": 894.1965976856891,
+              "maxChange": 0.76171875
+            },
+            "64": {
+              "pixels": 1061614,
+              "changed": 0,
+              "rawSum": 453994.14013646473,
+              "filteredSum": 452665.0968928933,
+              "squaredChange": 0,
+              "maxChange": 0
+            },
+            "128": {
+              "pixels": 634512,
+              "changed": 630553,
+              "rawSum": 438278.5426239735,
+              "filteredSum": 434297.4102470875,
+              "squaredChange": 51.816404202109766,
+              "maxChange": 1.33203125
+            },
+            "255": {
+              "pixels": 6538560,
+              "changed": 6453720,
+              "rawSum": 10143677.636846453,
+              "filteredSum": 9858128.389786065,
+              "squaredChange": 4600.587053382559,
+              "maxChange": 2.0546875
+            }
+          },
+          "sha256": "2f0221ec5711fb923fed4803cb8360f3fa560ac2bfccbdd66fb31f8f8e2b39d6",
+          "memory": {
+            "enabled": true,
+            "width": 3840,
+            "height": 2160,
+            "compactKernel": true,
+            "specularSpatial": true,
+            "transmissionSpatial": true,
+            "finalizeSpecularEarly": false,
+            "specular": {
+              "passes": 2,
+              "maximumBlend": 0.8,
+              "rangeSigma": 0.15
+            },
+            "textureBytes": 199065600,
+            "uniformBytes": 1536,
+            "additionalBytes": 199067136,
+            "maximumAdditionalBytes": 201326592,
+            "passes": 5,
+            "strength": 2,
+            "minimumBlend": 0,
+            "demodulateAlbedo": true,
+            "diagnosticStagingBytes": 262192,
+            "diagnosticStagingIncludedInFixtureTotal": true
+          },
+          "protectedChanges": 0
+        }
+      },
+      "timing": {
+        "glass": {
+          "baseline": "previous",
+          "candidate": "glass",
+          "pairs": 6,
+          "baselineGpuMedianMs": 18.35008,
+          "candidateGpuMedianMs": 18.448384,
+          "baselineJobMedianMs": 19.75,
+          "candidateJobMedianMs": 19.800000071525574,
+          "pairedMeanImprovement": -0.0024022731942083078,
+          "lower95Improvement": -0.009411747821731258,
+          "baselineCv": 0.005825183692706749,
+          "requiredImprovement": 0.05,
+          "numericalGate": false
+        },
+        "early": {
+          "baseline": "glass",
+          "candidate": "early",
+          "pairs": 6,
+          "baselineGpuMedianMs": 18.382848,
+          "candidateGpuMedianMs": 18.776063999999998,
+          "baselineJobMedianMs": 20.199999928474426,
+          "candidateJobMedianMs": 21.300000071525574,
+          "pairedMeanImprovement": -0.021450422755851073,
+          "lower95Improvement": -0.032932167106816276,
+          "baselineCv": 0.005825183692706779,
+          "requiredImprovement": 0.05,
+          "numericalGate": false
+        },
+        "overall": {
+          "baseline": "previous",
+          "candidate": "early",
+          "pairs": 6,
+          "baselineGpuMedianMs": 18.481152,
+          "candidateGpuMedianMs": 18.8416,
+          "baselineJobMedianMs": 20.049999952316284,
+          "candidateJobMedianMs": 20.450000047683716,
+          "pairedMeanImprovement": -0.02017573492043297,
+          "lower95Improvement": -0.03025627481256011,
+          "baselineCv": 0.00830091262331376,
+          "requiredImprovement": 0.05,
+          "numericalGate": false
+        },
+        "five": {
+          "baseline": "glass",
+          "candidate": "five",
+          "pairs": 6,
+          "baselineGpuMedianMs": 18.546688000000003,
+          "candidateGpuMedianMs": 15.958016,
+          "baselineJobMedianMs": 19.950000047683716,
+          "candidateJobMedianMs": 17.550000071525574,
+          "pairedMeanImprovement": 0.13934254985656166,
+          "lower95Improvement": 0.12800655699410324,
+          "baselineCv": 0.009899145396688305,
+          "requiredImprovement": 0.05,
+          "numericalGate": true
+        }
+      },
+      "fiveSpecularExact": {
+        "passed": true,
+        "differences": 0
+      },
+      "monitoredQuiet": true,
+      "workloadMonitor": {
+        "samples": 113,
+        "maximumGapMs": 1068,
+        "first": 1798043604529,
+        "last": 1798043721484
+      },
+      "timingScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+      "peakFilterBytes": 962158848,
+      "renderJob": 40951.40000009537,
+      "scope": "Static native full-room 1-SPP reconstruction. Monitored known workloads and coordinated local chats; not proof of machine-wide exclusivity. No converged-scene, motion, FPS or 80-percent-fidelity claim.",
+      "archiveName": "renderer-glass-uncontended-4k-2026-12-23"
+    },
+    {
+      "resolution": "1080p",
+      "settings": {
+        "width": 1920,
+        "height": 1080,
+        "maxDepth": 20,
+        "maximumSpp": 32,
+        "sampler": "fixed-pattern",
+        "denoise": false,
+        "requestedSpp": 1,
+        "maximumInterfaces": 2048
+      },
+      "adapter": {
+        "vendor": "apple",
+        "architecture": "metal-3",
+        "isFallbackAdapter": false
+      },
+      "source": {
+        "repository": "gpu-renderer",
+        "commit": "f69cda8f5f6294c6ea80d7f748b5a3f9a0668b95",
+        "files": {
+          "wavefront-guided-denoise.js": "1a7fe8eafedd1ee44e92fe91c544481f0914c429becaf4110220af26453b305f",
+          "wavefront-guided-denoise-shader.js": "7e3c4e685eb7af3cbd85155d2f4774eb8aab5e6ba55814d98edb99f650d073c2",
+          "wavefront-guided-denoise-variants.js": "76e99f954d9a20648c4fc5302ff776e4a533edae40e5316fc7deb1b06dae962e"
+        }
+      },
+      "analytic": {
+        "legacy": {
+          "passed": true,
+          "constantError": 0,
+          "protectedError": 0.0019373893737792969,
+          "invalid": 0,
+          "rmseRatio": 0.02039538198333686,
+          "edgeError": 0.0078125,
+          "inputRmse": 0.11661207195678461,
+          "outputRmse": 0.0023783477514269864,
+          "scope": "synthetic-correctness-not-performance-or-room-convergence",
+          "cloth": {
+            "passed": true,
+            "textureRelativeError": 0.0006296661869257621,
+            "normalRelativeError": 0.0006296462005919522,
+            "constantError": 0,
+            "protectedError": 0.0007506608963012695,
+            "guideFailures": 0,
+            "invalid": 0,
+            "rmseRatio": 0.0197353236330962,
+            "scope": "synthetic-cloth-correctness-not-native-performance-or-convergence"
+          },
+          "adapter": {
+            "vendor": "apple",
+            "architecture": "metal-3"
+          }
+        },
+        "strong": {
+          "passed": true,
+          "constantError": 0,
+          "protectedError": 0.0019373893737792969,
+          "invalid": 0,
+          "rmseRatio": 0.014728715210484085,
+          "edgeError": 0.001953125,
+          "inputRmse": 0.11661207195678461,
+          "outputRmse": 0.0017175459979559581,
+          "scope": "synthetic-correctness-not-performance-or-room-convergence",
+          "cloth": {
+            "passed": true,
+            "textureRelativeError": 0.0020751730071419403,
+            "normalRelativeError": 0.0006296462005919522,
+            "constantError": 0,
+            "protectedError": 0.0007506608963012695,
+            "guideFailures": 0,
+            "invalid": 0,
+            "rmseRatio": 0.013108260431585542,
+            "scope": "synthetic-cloth-correctness-not-native-performance-or-convergence"
+          },
+          "adapter": {
+            "vendor": "apple",
+            "architecture": "metal-3"
+          }
+        },
+        "compact": {
+          "passed": true,
+          "constantError": 0,
+          "protectedError": 0.0019373893737792969,
+          "invalid": 0,
+          "rmseRatio": 0.014386181974658694,
+          "edgeError": 0.001953125,
+          "inputRmse": 0.11661207195678461,
+          "outputRmse": 0.0016776024876122972,
+          "scope": "synthetic-correctness-not-performance-or-room-convergence",
+          "cloth": {
+            "passed": true,
+            "textureRelativeError": 0.0037027745519386097,
+            "normalRelativeError": 0.0006296462005919522,
+            "constantError": 0,
+            "protectedError": 0.0007506608963012695,
+            "guideFailures": 0,
+            "invalid": 0,
+            "rmseRatio": 0.011061149550993552,
+            "scope": "synthetic-cloth-correctness-not-native-performance-or-convergence"
+          },
+          "adapter": {
+            "vendor": "apple",
+            "architecture": "metal-3"
+          }
+        },
+        "specular": {
+          "passed": true,
+          "rmseRatio": 0.23847194444603143,
+          "edgeError": 9.766221046447754e-05,
+          "detailError": 4.883110523223877e-05,
+          "identityError": 0.0001952648162841797,
+          "protectedError": 0,
+          "invalid": 0,
+          "guideFailures": 0,
+          "scope": "analytic-specular-not-converged-scene-or-motion"
+        },
+        "combined": {
+          "passed": true,
+          "rmseRatio": 0.24894591191364643,
+          "edgeError": 9.766221046447754e-05,
+          "detailError": 4.883110523223877e-05,
+          "identityError": 0.0001952648162841797,
+          "protectedError": 0,
+          "invalid": 0,
+          "guideFailures": 0,
+          "scope": "analytic-specular-not-converged-scene-or-motion"
+        },
+        "early": [
+          {
+            "passed": true,
+            "rmseRatio": 0.3321318884546281,
+            "edgeError": 9.766221046447754e-05,
+            "detailError": 4.883110523223877e-05,
+            "identityError": 0.0001952648162841797,
+            "protectedError": 0,
+            "invalid": 0,
+            "guideFailures": 0,
+            "scope": "analytic-specular-not-converged-scene-or-motion",
+            "earlyExact": {
+              "passed": true,
+              "differences": 0,
+              "passes": 3,
+              "specularPasses": 1
+            }
+          },
+          {
+            "passed": true,
+            "rmseRatio": 0.24894591191364643,
+            "edgeError": 9.766221046447754e-05,
+            "detailError": 4.883110523223877e-05,
+            "identityError": 0.0001952648162841797,
+            "protectedError": 0,
+            "invalid": 0,
+            "guideFailures": 0,
+            "scope": "analytic-specular-not-converged-scene-or-motion",
+            "earlyExact": {
+              "passed": true,
+              "differences": 0,
+              "passes": 4,
+              "specularPasses": 2
+            }
+          },
+          {
+            "passed": true,
+            "rmseRatio": 0.3321318884546281,
+            "edgeError": 9.766221046447754e-05,
+            "detailError": 4.883110523223877e-05,
+            "identityError": 0.0001952648162841797,
+            "protectedError": 0,
+            "invalid": 0,
+            "guideFailures": 0,
+            "scope": "analytic-specular-not-converged-scene-or-motion",
+            "earlyExact": {
+              "passed": true,
+              "differences": 0,
+              "passes": 5,
+              "specularPasses": 1
+            }
+          },
+          {
+            "passed": true,
+            "rmseRatio": 0.23027074520317406,
+            "edgeError": 0.0012695342302322388,
+            "detailError": 0.0028564445674419403,
+            "identityError": 0.0001952648162841797,
+            "protectedError": 0,
+            "invalid": 0,
+            "guideFailures": 0,
+            "scope": "analytic-specular-not-converged-scene-or-motion",
+            "earlyExact": {
+              "passed": true,
+              "differences": 0,
+              "passes": 5,
+              "specularPasses": 3
+            }
+          },
+          {
+            "passed": true,
+            "rmseRatio": 0.24894591191364643,
+            "edgeError": 9.766221046447754e-05,
+            "detailError": 4.883110523223877e-05,
+            "identityError": 0.0001952648162841797,
+            "protectedError": 0,
+            "invalid": 0,
+            "guideFailures": 0,
+            "scope": "analytic-specular-not-converged-scene-or-motion",
+            "earlyExact": {
+              "passed": true,
+              "differences": 0,
+              "passes": 6,
+              "specularPasses": 2
+            }
+          },
+          {
+            "passed": true,
+            "rmseRatio": 0.23027074520317406,
+            "edgeError": 0.0012695342302322388,
+            "detailError": 0.0028564445674419403,
+            "identityError": 0.0001952648162841797,
+            "protectedError": 0,
+            "invalid": 0,
+            "guideFailures": 0,
+            "scope": "analytic-specular-not-converged-scene-or-motion",
+            "earlyExact": {
+              "passed": true,
+              "differences": 0,
+              "passes": 6,
+              "specularPasses": 3
+            }
+          }
+        ],
+        "compact5": {
+          "passed": true,
+          "constantError": 0,
+          "protectedError": 0.0019373893737792969,
+          "invalid": 0,
+          "rmseRatio": 0.01188632688346491,
+          "edgeError": 0.00390625,
+          "inputRmse": 0.11661207195678461,
+          "outputRmse": 0.0013860892058364736,
+          "scope": "synthetic-correctness-not-performance-or-room-convergence",
+          "cloth": {
+            "passed": true,
+            "textureRelativeError": 0.0006296661869257621,
+            "normalRelativeError": 0.0006296462005919522,
+            "constantError": 0,
+            "protectedError": 0.0007506608963012695,
+            "guideFailures": 0,
+            "invalid": 0,
+            "rmseRatio": 0.015354024295385878,
+            "scope": "synthetic-cloth-correctness-not-native-performance-or-convergence"
+          },
+          "adapter": {
+            "vendor": "apple",
+            "architecture": "metal-3"
+          }
+        },
+        "specularFive": {
+          "passed": true,
+          "rmseRatio": 0.24894591191364643,
+          "edgeError": 9.766221046447754e-05,
+          "detailError": 4.883110523223877e-05,
+          "identityError": 0.0001952648162841797,
+          "protectedError": 0,
+          "invalid": 0,
+          "guideFailures": 0,
+          "scope": "analytic-specular-not-converged-scene-or-motion"
+        },
+        "compact5Admitted": true,
+        "ratio": 0.9767438482630465,
+        "passed": true,
+        "scope": "Analytic correctness; not native performance or scene convergence"
+      },
+      "rawReferenceExact": true,
+      "strongReferenceExact": true,
+      "previousReferenceExact": true,
+      "earlyExact": true,
+      "rawUnchanged": true,
+      "transmissionPixels": 14931,
+      "images": {
+        "strong-filtered": {
+          "invalid": 0,
+          "changedFromPrevious": 1999631,
+          "rgbMeanRatioToRaw": 0.9667070667081086,
+          "classes": {
+            "32": {
+              "pixels": 14931,
+              "changed": 0,
+              "rawSum": 17353.218379630434,
+              "filteredSum": 17347.031732678413,
+              "squaredChange": 0,
+              "maxChange": 0
+            },
+            "64": {
+              "pixels": 265392,
+              "changed": 209428,
+              "rawSum": 113135.13695409425,
+              "filteredSum": 113095.15450799465,
+              "squaredChange": 525.0246583995577,
+              "maxChange": 0.80859375
+            },
+            "128": {
+              "pixels": 158621,
+              "changed": 158597,
+              "rawSum": 109865.35432622941,
+              "filteredSum": 108552.59127628803,
+              "squaredChange": 90.73029678865842,
+              "maxChange": 4.71484375
+            },
+            "255": {
+              "pixels": 1634656,
+              "changed": 1631606,
+              "rawSum": 2533833.6694477308,
+              "filteredSum": 2442831.7662388682,
+              "squaredChange": 1385.8084030120422,
+              "maxChange": 4.6875
+            }
+          },
+          "sha256": "844a6813776d3118fb431ff01014c4b34d36d6bb6f04fc673b611490a703a20a",
+          "memory": {
+            "enabled": true,
+            "width": 1920,
+            "height": 1080,
+            "compactKernel": false,
+            "specularSpatial": false,
+            "transmissionSpatial": false,
+            "finalizeSpecularEarly": false,
+            "specular": {
+              "passes": 2,
+              "maximumBlend": 0.8,
+              "rangeSigma": 0.15
+            },
+            "textureBytes": 41472000,
+            "uniformBytes": 1536,
+            "additionalBytes": 41473536,
+            "maximumAdditionalBytes": 201326592,
+            "passes": 5,
+            "strength": 2,
+            "minimumBlend": 0,
+            "demodulateAlbedo": true,
+            "diagnosticStagingBytes": 262192,
+            "diagnosticStagingIncludedInFixtureTotal": true
+          },
+          "protectedChanges": 0
+        },
+        "previous-filtered": {
+          "invalid": 0,
+          "changedFromPrevious": 0,
+          "rgbMeanRatioToRaw": 0.9750178950702516,
+          "classes": {
+            "32": {
+              "pixels": 14931,
+              "changed": 0,
+              "rawSum": 17353.218379630434,
+              "filteredSum": 17347.031732678413,
+              "squaredChange": 0,
+              "maxChange": 0
+            },
+            "64": {
+              "pixels": 265392,
+              "changed": 0,
+              "rawSum": 113135.13695409425,
+              "filteredSum": 112908.62718093395,
+              "squaredChange": 0,
+              "maxChange": 0
+            },
+            "128": {
+              "pixels": 158621,
+              "changed": 0,
+              "rawSum": 109865.35432622941,
+              "filteredSum": 108971.82918345928,
+              "squaredChange": 0,
+              "maxChange": 0
+            },
+            "255": {
+              "pixels": 1634656,
+              "changed": 0,
+              "rawSum": 2533833.6694477308,
+              "filteredSum": 2465654.850810945,
+              "squaredChange": 0,
+              "maxChange": 0
+            }
+          },
+          "sha256": "274f41dad8effa609e640891a4f57bb2afa9df667a356fb7d002fbfcdf0918bd",
+          "memory": {
+            "enabled": true,
+            "width": 1920,
+            "height": 1080,
+            "compactKernel": true,
+            "specularSpatial": true,
+            "transmissionSpatial": false,
+            "finalizeSpecularEarly": false,
+            "specular": {
+              "passes": 2,
+              "maximumBlend": 0.8,
+              "rangeSigma": 0.15
+            },
+            "textureBytes": 49766400,
+            "uniformBytes": 1792,
+            "additionalBytes": 49768192,
+            "maximumAdditionalBytes": 201326592,
+            "passes": 6,
+            "strength": 2,
+            "minimumBlend": 0,
+            "demodulateAlbedo": true,
+            "diagnosticStagingBytes": 262192,
+            "diagnosticStagingIncludedInFixtureTotal": true
+          },
+          "protectedChanges": 0
+        },
+        "glass-filtered": {
+          "invalid": 0,
+          "changedFromPrevious": 13484,
+          "rgbMeanRatioToRaw": 0.974994418055395,
+          "classes": {
+            "32": {
+              "pixels": 14931,
+              "changed": 13484,
+              "rawSum": 17353.218379630434,
+              "filteredSum": 17281.902094364166,
+              "squaredChange": 214.44770020319356,
+              "maxChange": 0.47265625
+            },
+            "64": {
+              "pixels": 265392,
+              "changed": 0,
+              "rawSum": 113135.13695409425,
+              "filteredSum": 112908.62718093395,
+              "squaredChange": 0,
+              "maxChange": 0
+            },
+            "128": {
+              "pixels": 158621,
+              "changed": 0,
+              "rawSum": 109865.35432622941,
+              "filteredSum": 108971.82918345928,
+              "squaredChange": 0,
+              "maxChange": 0
+            },
+            "255": {
+              "pixels": 1634656,
+              "changed": 0,
+              "rawSum": 2533833.6694477308,
+              "filteredSum": 2465654.850810945,
+              "squaredChange": 0,
+              "maxChange": 0
+            }
+          },
+          "sha256": "1ae31298c65a9ad747bb547dd56c04dbd5d2ecca01661272cd47a39e4eefdc6c",
+          "memory": {
+            "enabled": true,
+            "width": 1920,
+            "height": 1080,
+            "compactKernel": true,
+            "specularSpatial": true,
+            "transmissionSpatial": true,
+            "finalizeSpecularEarly": false,
+            "specular": {
+              "passes": 2,
+              "maximumBlend": 0.8,
+              "rangeSigma": 0.15
+            },
+            "textureBytes": 49766400,
+            "uniformBytes": 1792,
+            "additionalBytes": 49768192,
+            "maximumAdditionalBytes": 201326592,
+            "passes": 6,
+            "strength": 2,
+            "minimumBlend": 0,
+            "demodulateAlbedo": true,
+            "diagnosticStagingBytes": 262192,
+            "diagnosticStagingIncludedInFixtureTotal": true
+          },
+          "protectedChanges": 0
+        },
+        "early-filtered": {
+          "invalid": 0,
+          "changedFromPrevious": 13484,
+          "rgbMeanRatioToRaw": 0.974994418055395,
+          "classes": {
+            "32": {
+              "pixels": 14931,
+              "changed": 13484,
+              "rawSum": 17353.218379630434,
+              "filteredSum": 17281.902094364166,
+              "squaredChange": 214.44770020319356,
+              "maxChange": 0.47265625
+            },
+            "64": {
+              "pixels": 265392,
+              "changed": 0,
+              "rawSum": 113135.13695409425,
+              "filteredSum": 112908.62718093395,
+              "squaredChange": 0,
+              "maxChange": 0
+            },
+            "128": {
+              "pixels": 158621,
+              "changed": 0,
+              "rawSum": 109865.35432622941,
+              "filteredSum": 108971.82918345928,
+              "squaredChange": 0,
+              "maxChange": 0
+            },
+            "255": {
+              "pixels": 1634656,
+              "changed": 0,
+              "rawSum": 2533833.6694477308,
+              "filteredSum": 2465654.850810945,
+              "squaredChange": 0,
+              "maxChange": 0
+            }
+          },
+          "sha256": "1ae31298c65a9ad747bb547dd56c04dbd5d2ecca01661272cd47a39e4eefdc6c",
+          "memory": {
+            "enabled": true,
+            "width": 1920,
+            "height": 1080,
+            "compactKernel": true,
+            "specularSpatial": true,
+            "transmissionSpatial": true,
+            "finalizeSpecularEarly": true,
+            "specular": {
+              "passes": 2,
+              "maximumBlend": 0.8,
+              "rangeSigma": 0.15
+            },
+            "textureBytes": 49766400,
+            "uniformBytes": 1792,
+            "additionalBytes": 49768192,
+            "maximumAdditionalBytes": 201326592,
+            "passes": 6,
+            "strength": 2,
+            "minimumBlend": 0,
+            "demodulateAlbedo": true,
+            "diagnosticStagingBytes": 262192,
+            "diagnosticStagingIncludedInFixtureTotal": true
+          },
+          "protectedChanges": 0
+        },
+        "five-filtered": {
+          "invalid": 0,
+          "changedFromPrevious": 1778388,
+          "rgbMeanRatioToRaw": 0.9747561660339921,
+          "classes": {
+            "32": {
+              "pixels": 14931,
+              "changed": 13484,
+              "rawSum": 17353.218379630434,
+              "filteredSum": 17281.902094364166,
+              "squaredChange": 214.44770020319356,
+              "maxChange": 0.47265625
+            },
+            "64": {
+              "pixels": 265392,
+              "changed": 0,
+              "rawSum": 113135.13695409425,
+              "filteredSum": 112908.62718093395,
+              "squaredChange": 0,
+              "maxChange": 0
+            },
+            "128": {
+              "pixels": 158621,
+              "changed": 154391,
+              "rawSum": 109865.35432622941,
+              "filteredSum": 108950.57170140743,
+              "squaredChange": 18.696757058987487,
+              "maxChange": 2.0625
+            },
+            "255": {
+              "pixels": 1634656,
+              "changed": 1610513,
+              "rawSum": 2533833.6694477308,
+              "filteredSum": 2465015.152542174,
+              "squaredChange": 1659.9318031602363,
+              "maxChange": 1.2734375
+            }
+          },
+          "sha256": "ded794d46819a9d054f46d24c141c1c867895c2dbc95637f7bac59c6c21f091f",
+          "memory": {
+            "enabled": true,
+            "width": 1920,
+            "height": 1080,
+            "compactKernel": true,
+            "specularSpatial": true,
+            "transmissionSpatial": true,
+            "finalizeSpecularEarly": false,
+            "specular": {
+              "passes": 2,
+              "maximumBlend": 0.8,
+              "rangeSigma": 0.15
+            },
+            "textureBytes": 49766400,
+            "uniformBytes": 1536,
+            "additionalBytes": 49767936,
+            "maximumAdditionalBytes": 201326592,
+            "passes": 5,
+            "strength": 2,
+            "minimumBlend": 0,
+            "demodulateAlbedo": true,
+            "diagnosticStagingBytes": 262192,
+            "diagnosticStagingIncludedInFixtureTotal": true
+          },
+          "protectedChanges": 0
+        }
+      },
+      "timing": {
+        "glass": {
+          "baseline": "previous",
+          "candidate": "glass",
+          "pairs": 6,
+          "baselineGpuMedianMs": 5.963776,
+          "candidateGpuMedianMs": 6.1603840000000005,
+          "baselineJobMedianMs": 7.200000047683716,
+          "candidateJobMedianMs": 7.199999928474426,
+          "pairedMeanImprovement": -0.02219648049544955,
+          "lower95Improvement": -0.10812527967074093,
+          "baselineCv": 0.04264684927781152,
+          "requiredImprovement": 0.08529369855562303,
+          "numericalGate": false
+        },
+        "early": {
+          "baseline": "glass",
+          "candidate": "early",
+          "pairs": 6,
+          "baselineGpuMedianMs": 6.619136,
+          "candidateGpuMedianMs": 6.71744,
+          "baselineJobMedianMs": 7.699999928474426,
+          "candidateJobMedianMs": 7.799999952316284,
+          "pairedMeanImprovement": -0.023322428383115063,
+          "lower95Improvement": -0.15200100504474642,
+          "baselineCv": 0.06604630322068857,
+          "requiredImprovement": 0.13209260644137713,
+          "numericalGate": false
+        },
+        "overall": {
+          "baseline": "previous",
+          "candidate": "early",
+          "pairs": 6,
+          "baselineGpuMedianMs": 7.53664,
+          "candidateGpuMedianMs": 7.733248,
+          "baselineJobMedianMs": 8.75,
+          "candidateJobMedianMs": 8.949999928474426,
+          "pairedMeanImprovement": -0.019473323285974176,
+          "lower95Improvement": -0.0781920570585695,
+          "baselineCv": 0.049801116741830784,
+          "requiredImprovement": 0.09960223348366157,
+          "numericalGate": false
+        },
+        "five": {
+          "baseline": "glass",
+          "candidate": "five",
+          "pairs": 6,
+          "baselineGpuMedianMs": 8.454144,
+          "candidateGpuMedianMs": 7.077888,
+          "baselineJobMedianMs": 10.050000071525574,
+          "candidateJobMedianMs": 8.450000047683716,
+          "pairedMeanImprovement": 0.14793804593935855,
+          "lower95Improvement": 0.021537285011765717,
+          "baselineCv": 0.08478320141243333,
+          "requiredImprovement": 0.16956640282486665,
+          "numericalGate": false
+        }
+      },
+      "fiveSpecularExact": {
+        "passed": true,
+        "differences": 0
+      },
+      "monitoredQuiet": true,
+      "workloadMonitor": {
+        "samples": 56,
+        "maximumGapMs": 1067,
+        "first": 1798043912127,
+        "last": 1798043969403
+      },
+      "timingScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+      "peakFilterBytes": 240546048,
+      "renderJob": 12096.299999952316,
+      "scope": "Static native full-room 1-SPP reconstruction. Monitored known workloads and coordinated local chats; not proof of machine-wide exclusivity. No converged-scene, motion, FPS or 80-percent-fidelity claim.",
+      "archiveName": "renderer-glass-five-1080p-2026-12-23"
+    }
+  ],
+  "fullSceneMatchedQualityQualified": false,
+  "frameRateClaim": false,
+  "productionActivated": false
+}

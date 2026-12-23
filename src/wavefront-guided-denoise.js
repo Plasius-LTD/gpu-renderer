@@ -9,6 +9,7 @@ export function resolveGuidedDenoise(options={}) {
   if(![width,height,cap].every(n=>Number.isSafeInteger(n)&&n>0))throw new RangeError('Invalid guided denoise dimensions/allocation cap.');
   const selected=name=>(options['renderer.denoise.'+name+'.enabled']??flags?.['renderer.denoise.'+name+'.enabled']??flags?.enabled?.['renderer.denoise.'+name+'.enabled']??flags?.flags?.['renderer.denoise.'+name+'.enabled']??flags?.renderer?.denoise?.[name]?.enabled??false)===true;
   const compactKernel=selected('compactKernel'),specularSpatial=selected('specularSpatial');
+  const transmissionSpatial=specularSpatial&&selected('transmissionSpatial'),finalizeSpecularEarly=specularSpatial&&selected('finalizeSpecularEarly');
   const specular=Object.freeze({passes:options.guidedSpatialDenoise?.specular?.passes??2,maximumBlend:options.guidedSpatialDenoise?.specular?.maximumBlend??0.8,rangeSigma:options.guidedSpatialDenoise?.specular?.rangeSigma??0.15});
   if(specularSpatial&&(!Number.isInteger(specular.passes)||specular.passes<1||specular.passes>3||!Number.isFinite(specular.maximumBlend)||specular.maximumBlend<0||specular.maximumBlend>1||!Number.isFinite(specular.rangeSigma)||specular.rangeSigma<=0||specular.rangeSigma>1))throw new RangeError('Invalid specular reconstruction controls.');
   const passes=options.guidedSpatialDenoise?.passes??3;
@@ -19,7 +20,7 @@ export function resolveGuidedDenoise(options={}) {
   if(!Number.isSafeInteger(additionalBytes)||additionalBytes>cap)throw new RangeError('Guided denoise allocation exceeds cap.');
   const strength=options.guidedSpatialDenoise?.strength??2,minimumBlend=options.guidedSpatialDenoise?.minimumBlend??0;
   if(!Number.isFinite(strength)||strength<0||!Number.isFinite(minimumBlend)||minimumBlend<0||minimumBlend>1)throw new RangeError('Invalid guided denoise strength/blend.');
-  return Object.freeze({enabled:true,width,height,compactKernel,specularSpatial,specular,textureBytes,uniformBytes,additionalBytes,maximumAdditionalBytes:cap,passes,strength,minimumBlend,demodulateAlbedo});
+  return Object.freeze({enabled:true,width,height,compactKernel,specularSpatial,transmissionSpatial,finalizeSpecularEarly,specular,textureBytes,uniformBytes,additionalBytes,maximumAdditionalBytes:cap,passes,strength,minimumBlend,demodulateAlbedo});
 }
 
 // Internal coordinator API. Own only added resources; caller owns raw radiance,

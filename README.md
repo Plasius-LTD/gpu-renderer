@@ -1768,7 +1768,7 @@ Disable the new flag to restore the prior transport. See
 Experimental denoise cost/surface controls (#218):
 `renderer.denoise.compactKernel.enabled` selects a nine-tap kernel, permitting
 up to six configured passes. `renderer.denoise.specularSpatial.enabled` enables
-bounded local glossy/transmission reconstruction with an optional four-byte
+bounded local glossy reconstruction with an optional four-byte
 surface-identity guide. Both default off and require the existing guided parent.
 `guidedSpatialDenoise.specular` accepts `passes` (1–3, default 2), `maximumBlend`
 (0–1, default 0.8), and `rangeSigma` (>0–1, default 0.15). Reflection/transmission
@@ -1776,8 +1776,24 @@ are not divided by diffuse albedo. Primary guides cannot identify reflected scen
 surfaces; this is experimental spatial filtering, not separated-lobe or temporal
 reconstruction. See the [qualification contract](docs/design/specular-denoise-cost.md).
 
-The local room fixture offers independent **compact**, **glass and gloss**, and
-**combined** experimental presets in the existing denoise selector. Each runs
+Canonical transmissive hits require the additional default-off
+`renderer.denoise.transmissionSpatial.enabled` flag. The earlier specular
+experiment admitted only ordinary hit type 0 and did not filter the room glass
+(canonical hit type 3); its synthetic fixture missed that distinction. Retained
+evidence is unchanged. Alpha coverage, emission, missed/rejected hits and invalid
+counts remain protected. No transport or material estimator changes are made.
+
+`renderer.denoise.finalizeSpecularEarly.enabled` independently skips redundant
+later specular copies when local/final ping-pong parity and explicit rounding
+allow exact equivalence. Unsupported configurations retain the copy path.
+Both children require guided/specular parents and add no allocated texture.
+Disable either child to restore its prior behavior; disable the guided parent
+for raw rendering. The existing host feature-flag snapshot is the evaluator.
+See [qualification and limitations](docs/design/glass-denoise-qualification.md).
+
+The local room fixture offers **compact**, legacy **gloss**, **glass + gloss**,
+**glass + gloss, lighter smoothing**, and **glass + gloss, early finish** presets
+in the existing denoise selector. Each runs
 physical analytic preflight for the selected mechanisms. Raw reference, standard
 and stronger low-SPP presets retain their existing selections. These experiments
 do not enable remote flags or change the transport sampler.
@@ -1785,3 +1801,10 @@ do not enable remote flags or change the transport sampler.
 Native 1080p/4K results, retained failures, allocation trade-offs and remaining
 glass noise are recorded in the [specular denoise screen](docs/evidence/specular-denoise-2026-12-23.md).
 Its timing results are provisional because of concurrent local model activity.
+
+The [canonical glass correction and cost screen](docs/evidence/glass-denoise-2026-12-23.md)
+supersedes its native glass interpretation. Five compact passes preserve glass/gloss
+HDR and save about 14% filter time in the measured 4K pairs, but leave more diffuse
+wall mottling; 1080p variance also fails the performance gate. Six-pass glass stays
+the conservative local preset. Early finalization preserves HDR but is slower on
+this device. These results establish neither full-scene matched quality nor FPS.

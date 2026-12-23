@@ -5,6 +5,14 @@ Story [#2249](https://github.com/Plasius-LTD/plasius-ltd-site/issues/2249),
 Feature [#2114](https://github.com/Plasius-LTD/plasius-ltd-site/issues/2114).
 Status: experimental; no production activation or qualified frame-rate claim.
 
+Correction from the subsequent canonical-hit audit: the synthetic glass in this
+screen used ordinary hit type 0. Native transmission emits type 3, which this
+version did not admit. The retained 4K guide contains zero transmission-class
+pixels; all 59,714 glass pixels stayed protected. Therefore the synthetic error
+reduction below does **not** establish native glass denoising. The original
+receipts, images, hashes and timing observations are preserved unchanged. See
+[canonical glass qualification](glass-denoise-2026-12-23.md) for the correction.
+
 The compact filter is a promising cost reduction. The bounded glass/glossy
 filter passes the analytic reflection-edge tests, but substantial high-contrast
 1-SPP grain remains in the room. Do not describe the glass as fully denoised or
