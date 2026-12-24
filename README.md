@@ -1808,3 +1808,9 @@ HDR and save about 14% filter time in the measured 4K pairs, but leave more diff
 wall mottling; 1080p variance also fails the performance gate. Six-pass glass stays
 the conservative local preset. Early finalization preserves HDR but is slower on
 this device. These results establish neither full-scene matched quality nor FPS.
+
+The [denoiser alternatives investigation](docs/evidence/denoise-alternatives-2026-12-24.md)
+compares temporal/native library architectures and five measured spatial candidates
+at native 1080p/4K. None meets the 4K sub-5-ms target at matched quality. Experimental
+shader transformers remain in test fixtures; no production selector or default
+changes. See the [requirements](docs/denoise-alternatives-investigation.md).
