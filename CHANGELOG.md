@@ -11,6 +11,12 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+- Investigate real-time denoiser alternatives and retain native 1080p/4K paired
+  cost/quality evidence (#218). Add fixture-only arithmetic/separable candidates
+  and regression-tested comparison metrics. Reject faster configurations that
+  fail diffuse-quality requirements; document temporal and optical guidance gaps
+  without changing production rendering or claiming a sub-5-ms 4K solution.
+
 - Add explicit canonical transmission eligibility and exact early specular
   finalization behind separate default-off denoise flags (#218). Correct the
   physical probe to execute production hit classification, protect unsupported

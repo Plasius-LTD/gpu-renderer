@@ -1,0 +1,2848 @@
+{
+  "1080p": {
+    "resolution": "1080p",
+    "executedAt": "2026-12-24T08:23:51.144Z",
+    "settings": {
+      "width": 1920,
+      "height": 1080,
+      "maxDepth": 20,
+      "maximumSpp": 32,
+      "sampler": "fixed-pattern",
+      "denoise": false,
+      "requestedSpp": 1,
+      "maximumInterfaces": 2048
+    },
+    "adapter": {
+      "vendor": "apple",
+      "architecture": "metal-3",
+      "isFallbackAdapter": false
+    },
+    "rawHdrSha256": "32f87f69cd02f7a9024bc2ed95b091264bc434f0a7826cb7c211d3ef31eb14c3",
+    "referenceHdrSha256": "1ae31298c65a9ad747bb547dd56c04dbd5d2ecca01661272cd47a39e4eefdc6c",
+    "controls": {
+      "raw": true,
+      "strong": true,
+      "correctedSixPass": true,
+      "rawUnchanged": true,
+      "completeSamples": 2073600
+    },
+    "resolveOnlyGpuMedianMs": 0.16383999999999999,
+    "resolveOnly": [
+      {
+        "filtered": false,
+        "jobMs": 1.0999999046325684,
+        "gpuMs": 0.196608,
+        "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+        "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+      },
+      {
+        "filtered": false,
+        "jobMs": 1.0999999046325684,
+        "gpuMs": 0.131072,
+        "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+        "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+      },
+      {
+        "filtered": false,
+        "jobMs": 0.7999999523162842,
+        "gpuMs": 0.131072,
+        "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+        "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+      },
+      {
+        "filtered": false,
+        "jobMs": 1,
+        "gpuMs": 0.131072,
+        "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+        "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+      },
+      {
+        "filtered": false,
+        "jobMs": 1.2999999523162842,
+        "gpuMs": 0.196608,
+        "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+        "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+      },
+      {
+        "filtered": false,
+        "jobMs": 1.5999999046325684,
+        "gpuMs": 0.196608,
+        "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+        "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+      }
+    ],
+    "candidates": {
+      "arithmetic-six": {
+        "analytic": {
+          "name": "arithmetic-six",
+          "method": "arithmetic",
+          "passes": 6,
+          "diffuse": {
+            "passed": true,
+            "constantError": 0,
+            "protectedError": 0.0019373893737792969,
+            "invalid": 0,
+            "rmseRatio": 0.014386181974658694,
+            "edgeError": 0.001953125,
+            "inputRmse": 0.11661207195678461,
+            "outputRmse": 0.0016776024876122972,
+            "scope": "synthetic-correctness-not-performance-or-room-convergence",
+            "cloth": {
+              "passed": true,
+              "textureRelativeError": 0.0037027745519386097,
+              "normalRelativeError": 0.0006296462005919522,
+              "constantError": 0,
+              "protectedError": 0.0007506608963012695,
+              "guideFailures": 0,
+              "invalid": 0,
+              "rmseRatio": 0.011061149550993552,
+              "scope": "synthetic-cloth-correctness-not-native-performance-or-convergence"
+            },
+            "adapter": {
+              "vendor": "apple",
+              "architecture": "metal-3"
+            }
+          },
+          "specular": {
+            "passed": true,
+            "rmseRatio": 0.24894591191364643,
+            "edgeError": 9.766221046447754e-05,
+            "detailError": 4.883110523223877e-05,
+            "identityError": 0.0001952648162841797,
+            "protectedError": 0,
+            "invalid": 0,
+            "guideFailures": 0,
+            "scope": "analytic-specular-not-converged-scene-or-motion"
+          },
+          "diffuseRatio": 0.9767438482630465,
+          "legacyRatio": 0.7053646745332979,
+          "admitted": true
+        },
+        "timing": {
+          "pairs": 6,
+          "baselineGpuMedianMs": 4.521984,
+          "candidateGpuMedianMs": 4.456448,
+          "baselineJobMedianMs": 5.300000071525574,
+          "candidateJobMedianMs": 5.300000071525574,
+          "pairedMeanImprovement": 0.01435472739820561,
+          "lower95Improvement": 0.0009450612592425515,
+          "baselineCv": 0.0074480448965527045,
+          "requiredImprovement": 0.05,
+          "timingGate": false,
+          "allCandidateObservationsBelow5ms": true,
+          "candidateGpuMinMs": 4.456448,
+          "candidateGpuMaxMs": 4.521984,
+          "observations": [
+            {
+              "comparison": "arithmetic-six",
+              "analyticAdmitted": true,
+              "pair": 0,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 5.699999809265137,
+              "gpuMs": 4.521984,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "arithmetic-six",
+              "analyticAdmitted": true,
+              "pair": 0,
+              "name": "arithmetic-six",
+              "filtered": true,
+              "jobMs": 5.200000047683716,
+              "gpuMs": 4.456448,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "arithmetic-six",
+              "analyticAdmitted": true,
+              "pair": 1,
+              "name": "arithmetic-six",
+              "filtered": true,
+              "jobMs": 5.5,
+              "gpuMs": 4.521984,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "arithmetic-six",
+              "analyticAdmitted": true,
+              "pair": 1,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 5.200000047683716,
+              "gpuMs": 4.521984,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "arithmetic-six",
+              "analyticAdmitted": true,
+              "pair": 2,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 5.400000095367432,
+              "gpuMs": 4.58752,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "arithmetic-six",
+              "analyticAdmitted": true,
+              "pair": 2,
+              "name": "arithmetic-six",
+              "filtered": true,
+              "jobMs": 5.299999952316284,
+              "gpuMs": 4.456448,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "arithmetic-six",
+              "analyticAdmitted": true,
+              "pair": 3,
+              "name": "arithmetic-six",
+              "filtered": true,
+              "jobMs": 5.300000190734863,
+              "gpuMs": 4.456448,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "arithmetic-six",
+              "analyticAdmitted": true,
+              "pair": 3,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 5.299999952316284,
+              "gpuMs": 4.58752,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "arithmetic-six",
+              "analyticAdmitted": true,
+              "pair": 4,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 5.1000001430511475,
+              "gpuMs": 4.521984,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "arithmetic-six",
+              "analyticAdmitted": true,
+              "pair": 4,
+              "name": "arithmetic-six",
+              "filtered": true,
+              "jobMs": 5.400000095367432,
+              "gpuMs": 4.456448,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "arithmetic-six",
+              "analyticAdmitted": true,
+              "pair": 5,
+              "name": "arithmetic-six",
+              "filtered": true,
+              "jobMs": 5,
+              "gpuMs": 4.521984,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "arithmetic-six",
+              "analyticAdmitted": true,
+              "pair": 5,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 5.300000190734863,
+              "gpuMs": 4.521984,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            }
+          ]
+        },
+        "image": {
+          "changedPixels": 919,
+          "invalid": 0,
+          "protectedChanges": 0,
+          "validityChanges": 0,
+          "classes": {
+            "32": {
+              "pixels": 14931,
+              "changedPixels": 22,
+              "squaredChange": 8.425377018284053e-07,
+              "maxChange": 0.00048828125,
+              "rawSum": 17353.218379630434,
+              "filteredSum": 17281.901199817657,
+              "rmseFromControl": 4.3370017440183574e-06
+            },
+            "64": {
+              "pixels": 265392,
+              "changedPixels": 387,
+              "squaredChange": 4.181902017563743e-06,
+              "maxChange": 0.00048828125,
+              "rawSum": 113135.13695409425,
+              "filteredSum": 112908.6265425086,
+              "rmseFromControl": 2.291829923308911e-06
+            },
+            "128": {
+              "pixels": 158621,
+              "changedPixels": 364,
+              "squaredChange": 1.5658211850677617e-05,
+              "maxChange": 0.00048828125,
+              "rawSum": 109865.35432622941,
+              "filteredSum": 108971.83771884441,
+              "rmseFromControl": 5.736276977968871e-06
+            },
+            "255": {
+              "pixels": 1634656,
+              "changedPixels": 146,
+              "squaredChange": 8.86642374098301e-06,
+              "maxChange": 0.00048828125,
+              "rawSum": 2533833.6694477308,
+              "filteredSum": 2465654.855953157,
+              "rmseFromControl": 1.3446226658967489e-06
+            }
+          },
+          "scope": "difference-from-filter-control-not-converged-truth"
+        },
+        "hdrSha256": "e16c4a42e110e13079f441229888f9e4b56b2f9f443cf34e8e98ab3dff927be1",
+        "memory": {
+          "enabled": true,
+          "width": 1920,
+          "height": 1080,
+          "compactKernel": true,
+          "specularSpatial": true,
+          "transmissionSpatial": true,
+          "finalizeSpecularEarly": false,
+          "specular": {
+            "passes": 2,
+            "maximumBlend": 0.8,
+            "rangeSigma": 0.15
+          },
+          "textureBytes": 49766400,
+          "uniformBytes": 1792,
+          "additionalBytes": 49768192,
+          "maximumAdditionalBytes": 201326592,
+          "passes": 6,
+          "strength": 2,
+          "minimumBlend": 0,
+          "demodulateAlbedo": true,
+          "diagnosticStagingBytes": 262192,
+          "diagnosticStagingIncludedInFixtureTotal": true
+        },
+        "qualified": false,
+        "qualification": "Analytic and static cost screen only; converged full-scene and motion fidelity remain unqualified."
+      },
+      "separable-six": {
+        "analytic": {
+          "name": "separable-six",
+          "method": "separable",
+          "passes": 6,
+          "diffuse": {
+            "passed": true,
+            "constantError": 0,
+            "protectedError": 0.0019373893737792969,
+            "invalid": 0,
+            "rmseRatio": 0.03683552945366499,
+            "edgeError": 0.015625,
+            "inputRmse": 0.11661207195678461,
+            "outputRmse": 0.004295467411217041,
+            "scope": "synthetic-correctness-not-performance-or-room-convergence",
+            "cloth": {
+              "passed": true,
+              "textureRelativeError": 0.0006296661869257621,
+              "normalRelativeError": 0.0006296462005919522,
+              "constantError": 0,
+              "protectedError": 0.0007506608963012695,
+              "guideFailures": 0,
+              "invalid": 0,
+              "rmseRatio": 0.05964768760869601,
+              "scope": "synthetic-cloth-correctness-not-native-performance-or-convergence"
+            },
+            "adapter": {
+              "vendor": "apple",
+              "architecture": "metal-3"
+            }
+          },
+          "specular": {
+            "passed": true,
+            "rmseRatio": 0.24894591191364643,
+            "edgeError": 9.766221046447754e-05,
+            "detailError": 4.883110523223877e-05,
+            "identityError": 0.0001952648162841797,
+            "protectedError": 0,
+            "invalid": 0,
+            "guideFailures": 0,
+            "scope": "analytic-specular-not-converged-scene-or-motion"
+          },
+          "diffuseRatio": 2.500932968508007,
+          "legacyRatio": 1.806072055123058,
+          "admitted": false
+        },
+        "timing": {
+          "pairs": 6,
+          "baselineGpuMedianMs": 6.291456,
+          "candidateGpuMedianMs": 3.506176,
+          "baselineJobMedianMs": 7.299999952316284,
+          "candidateJobMedianMs": 4.449999928474426,
+          "pairedMeanImprovement": 0.4270505580252886,
+          "lower95Improvement": 0.37846996856684273,
+          "baselineCv": 0.03906081131124178,
+          "requiredImprovement": 0.07812162262248357,
+          "timingGate": true,
+          "allCandidateObservationsBelow5ms": true,
+          "candidateGpuMinMs": 3.473408,
+          "candidateGpuMaxMs": 3.93216,
+          "observations": [
+            {
+              "comparison": "separable-six",
+              "analyticAdmitted": false,
+              "pair": 0,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 7.5,
+              "gpuMs": 6.356992,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "separable-six",
+              "analyticAdmitted": false,
+              "pair": 0,
+              "name": "separable-six",
+              "filtered": true,
+              "jobMs": 4.6000001430511475,
+              "gpuMs": 3.538944,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "separable-six",
+              "analyticAdmitted": false,
+              "pair": 1,
+              "name": "separable-six",
+              "filtered": true,
+              "jobMs": 4.5,
+              "gpuMs": 3.538944,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "separable-six",
+              "analyticAdmitted": false,
+              "pair": 1,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 7.3999998569488525,
+              "gpuMs": 6.22592,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "separable-six",
+              "analyticAdmitted": false,
+              "pair": 2,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 6.8999998569488525,
+              "gpuMs": 5.963776,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "separable-six",
+              "analyticAdmitted": false,
+              "pair": 2,
+              "name": "separable-six",
+              "filtered": true,
+              "jobMs": 5.200000047683716,
+              "gpuMs": 3.93216,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "separable-six",
+              "analyticAdmitted": false,
+              "pair": 3,
+              "name": "separable-six",
+              "filtered": true,
+              "jobMs": 4.299999952316284,
+              "gpuMs": 3.473408,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "separable-six",
+              "analyticAdmitted": false,
+              "pair": 3,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 6.799999952316284,
+              "gpuMs": 5.963776,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "separable-six",
+              "analyticAdmitted": false,
+              "pair": 4,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 7.200000047683716,
+              "gpuMs": 6.422528,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "separable-six",
+              "analyticAdmitted": false,
+              "pair": 4,
+              "name": "separable-six",
+              "filtered": true,
+              "jobMs": 4.299999952316284,
+              "gpuMs": 3.473408,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "separable-six",
+              "analyticAdmitted": false,
+              "pair": 5,
+              "name": "separable-six",
+              "filtered": true,
+              "jobMs": 4.3999998569488525,
+              "gpuMs": 3.473408,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "separable-six",
+              "analyticAdmitted": false,
+              "pair": 5,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 7.400000095367432,
+              "gpuMs": 6.5536,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            }
+          ]
+        },
+        "image": {
+          "changedPixels": 1791454,
+          "invalid": 0,
+          "protectedChanges": 0,
+          "validityChanges": 0,
+          "classes": {
+            "32": {
+              "pixels": 14931,
+              "changedPixels": 0,
+              "squaredChange": 0,
+              "maxChange": 0,
+              "rawSum": 17353.218379630434,
+              "filteredSum": 17281.902094364166,
+              "rmseFromControl": 0
+            },
+            "64": {
+              "pixels": 265392,
+              "changedPixels": 0,
+              "squaredChange": 0,
+              "maxChange": 0,
+              "rawSum": 113135.13695409425,
+              "filteredSum": 112908.62718093395,
+              "rmseFromControl": 0
+            },
+            "128": {
+              "pixels": 158621,
+              "changedPixels": 158612,
+              "squaredChange": 1283.9720745153293,
+              "maxChange": 15.22265625,
+              "rawSum": 109865.35432622941,
+              "filteredSum": 109600.15595304966,
+              "rmseFromControl": 0.05194417105407293
+            },
+            "255": {
+              "pixels": 1634656,
+              "changedPixels": 1632842,
+              "squaredChange": 30559.74318123185,
+              "maxChange": 10.0009765625,
+              "rawSum": 2533833.6694477308,
+              "filteredSum": 2510239.166317284,
+              "rmseFromControl": 0.07894071147731292
+            }
+          },
+          "scope": "difference-from-filter-control-not-converged-truth"
+        },
+        "hdrSha256": "463fea059bbf428bccc632d7248d03ee633e6121cfa3ecdd01c6697e9f3bb3f4",
+        "memory": {
+          "enabled": true,
+          "width": 1920,
+          "height": 1080,
+          "compactKernel": true,
+          "specularSpatial": true,
+          "transmissionSpatial": true,
+          "finalizeSpecularEarly": false,
+          "specular": {
+            "passes": 2,
+            "maximumBlend": 0.8,
+            "rangeSigma": 0.15
+          },
+          "textureBytes": 49766400,
+          "uniformBytes": 1792,
+          "additionalBytes": 49768192,
+          "maximumAdditionalBytes": 201326592,
+          "passes": 6,
+          "strength": 2,
+          "minimumBlend": 0,
+          "demodulateAlbedo": true,
+          "diagnosticStagingBytes": 262192,
+          "diagnosticStagingIncludedInFixtureTotal": true
+        },
+        "qualified": false,
+        "qualification": "Analytic and static cost screen only; converged full-scene and motion fidelity remain unqualified."
+      },
+      "combined-six": {
+        "analytic": {
+          "name": "combined-six",
+          "method": "combined",
+          "passes": 6,
+          "diffuse": {
+            "passed": true,
+            "constantError": 0,
+            "protectedError": 0.0019373893737792969,
+            "invalid": 0,
+            "rmseRatio": 0.03683552945366499,
+            "edgeError": 0.015625,
+            "inputRmse": 0.11661207195678461,
+            "outputRmse": 0.004295467411217041,
+            "scope": "synthetic-correctness-not-performance-or-room-convergence",
+            "cloth": {
+              "passed": true,
+              "textureRelativeError": 0.0006296661869257621,
+              "normalRelativeError": 0.0006296462005919522,
+              "constantError": 0,
+              "protectedError": 0.0007506608963012695,
+              "guideFailures": 0,
+              "invalid": 0,
+              "rmseRatio": 0.05964768760869601,
+              "scope": "synthetic-cloth-correctness-not-native-performance-or-convergence"
+            },
+            "adapter": {
+              "vendor": "apple",
+              "architecture": "metal-3"
+            }
+          },
+          "specular": {
+            "passed": true,
+            "rmseRatio": 0.24894591191364643,
+            "edgeError": 9.766221046447754e-05,
+            "detailError": 4.883110523223877e-05,
+            "identityError": 0.0001952648162841797,
+            "protectedError": 0,
+            "invalid": 0,
+            "guideFailures": 0,
+            "scope": "analytic-specular-not-converged-scene-or-motion"
+          },
+          "diffuseRatio": 2.500932968508007,
+          "legacyRatio": 1.806072055123058,
+          "admitted": false
+        },
+        "timing": {
+          "pairs": 6,
+          "baselineGpuMedianMs": 6.029312,
+          "candidateGpuMedianMs": 3.473408,
+          "baselineJobMedianMs": 6.899999976158142,
+          "candidateJobMedianMs": 4.5,
+          "pairedMeanImprovement": 0.41712885202351807,
+          "lower95Improvement": 0.37743235530509583,
+          "baselineCv": 0.03080551236121117,
+          "requiredImprovement": 0.06161102472242234,
+          "timingGate": true,
+          "allCandidateObservationsBelow5ms": true,
+          "candidateGpuMinMs": 3.407872,
+          "candidateGpuMaxMs": 3.801088,
+          "observations": [
+            {
+              "comparison": "combined-six",
+              "analyticAdmitted": false,
+              "pair": 0,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 6.900000095367432,
+              "gpuMs": 6.029312,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "combined-six",
+              "analyticAdmitted": false,
+              "pair": 0,
+              "name": "combined-six",
+              "filtered": true,
+              "jobMs": 4.8999998569488525,
+              "gpuMs": 3.735552,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "combined-six",
+              "analyticAdmitted": false,
+              "pair": 1,
+              "name": "combined-six",
+              "filtered": true,
+              "jobMs": 4.599999904632568,
+              "gpuMs": 3.407872,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "combined-six",
+              "analyticAdmitted": false,
+              "pair": 1,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 6.8999998569488525,
+              "gpuMs": 5.963776,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "combined-six",
+              "analyticAdmitted": false,
+              "pair": 2,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 7.299999952316284,
+              "gpuMs": 6.356992,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "combined-six",
+              "analyticAdmitted": false,
+              "pair": 2,
+              "name": "combined-six",
+              "filtered": true,
+              "jobMs": 4.200000047683716,
+              "gpuMs": 3.473408,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "combined-six",
+              "analyticAdmitted": false,
+              "pair": 3,
+              "name": "combined-six",
+              "filtered": true,
+              "jobMs": 4.3999998569488525,
+              "gpuMs": 3.473408,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "combined-six",
+              "analyticAdmitted": false,
+              "pair": 3,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 7.599999904632568,
+              "gpuMs": 6.356992,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "combined-six",
+              "analyticAdmitted": false,
+              "pair": 4,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 6.799999952316284,
+              "gpuMs": 5.963776,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "combined-six",
+              "analyticAdmitted": false,
+              "pair": 4,
+              "name": "combined-six",
+              "filtered": true,
+              "jobMs": 5,
+              "gpuMs": 3.801088,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "combined-six",
+              "analyticAdmitted": false,
+              "pair": 5,
+              "name": "combined-six",
+              "filtered": true,
+              "jobMs": 4.400000095367432,
+              "gpuMs": 3.473408,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "combined-six",
+              "analyticAdmitted": false,
+              "pair": 5,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 6.800000190734863,
+              "gpuMs": 6.029312,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            }
+          ]
+        },
+        "image": {
+          "changedPixels": 1791863,
+          "invalid": 0,
+          "protectedChanges": 0,
+          "validityChanges": 0,
+          "classes": {
+            "32": {
+              "pixels": 14931,
+              "changedPixels": 22,
+              "squaredChange": 8.425377018284053e-07,
+              "maxChange": 0.00048828125,
+              "rawSum": 17353.218379630434,
+              "filteredSum": 17281.901199817657,
+              "rmseFromControl": 4.3370017440183574e-06
+            },
+            "64": {
+              "pixels": 265392,
+              "changedPixels": 387,
+              "squaredChange": 4.181902017563743e-06,
+              "maxChange": 0.00048828125,
+              "rawSum": 113135.13695409425,
+              "filteredSum": 112908.6265425086,
+              "rmseFromControl": 2.291829923308911e-06
+            },
+            "128": {
+              "pixels": 158621,
+              "changedPixels": 158612,
+              "squaredChange": 1283.974121495131,
+              "maxChange": 15.22265625,
+              "rawSum": 109865.35432622941,
+              "filteredSum": 109600.16720592976,
+              "rmseFromControl": 0.05194421246020188
+            },
+            "255": {
+              "pixels": 1634656,
+              "changedPixels": 1632842,
+              "squaredChange": 30559.742318287736,
+              "maxChange": 10.0009765625,
+              "rawSum": 2533833.6694477308,
+              "filteredSum": 2510239.167286217,
+              "rmseFromControl": 0.07894071036275148
+            }
+          },
+          "scope": "difference-from-filter-control-not-converged-truth"
+        },
+        "hdrSha256": "97b6166bac42b5c93ad4168430ffa0979e1873e1e4561d2d9ac2fc210fd5eafa",
+        "memory": {
+          "enabled": true,
+          "width": 1920,
+          "height": 1080,
+          "compactKernel": true,
+          "specularSpatial": true,
+          "transmissionSpatial": true,
+          "finalizeSpecularEarly": false,
+          "specular": {
+            "passes": 2,
+            "maximumBlend": 0.8,
+            "rangeSigma": 0.15
+          },
+          "textureBytes": 49766400,
+          "uniformBytes": 1792,
+          "additionalBytes": 49768192,
+          "maximumAdditionalBytes": 201326592,
+          "passes": 6,
+          "strength": 2,
+          "minimumBlend": 0,
+          "demodulateAlbedo": true,
+          "diagnosticStagingBytes": 262192,
+          "diagnosticStagingIncludedInFixtureTotal": true
+        },
+        "qualified": false,
+        "qualification": "Analytic and static cost screen only; converged full-scene and motion fidelity remain unqualified."
+      },
+      "separable-four": {
+        "analytic": {
+          "name": "separable-four",
+          "method": "combined",
+          "passes": 4,
+          "diffuse": {
+            "passed": true,
+            "constantError": 0,
+            "protectedError": 0.0019373893737792969,
+            "invalid": 0,
+            "rmseRatio": 0.067602462193357,
+            "edgeError": 0.032958984375,
+            "inputRmse": 0.11661207195678461,
+            "outputRmse": 0.007883263185747556,
+            "scope": "synthetic-correctness-not-performance-or-room-convergence",
+            "cloth": {
+              "passed": true,
+              "textureRelativeError": 0.0006296661869257621,
+              "normalRelativeError": 0.0006296462005919522,
+              "constantError": 0,
+              "protectedError": 0.0007506608963012695,
+              "guideFailures": 0,
+              "invalid": 0,
+              "rmseRatio": 0.10512771065558862,
+              "scope": "synthetic-cloth-correctness-not-native-performance-or-convergence"
+            },
+            "adapter": {
+              "vendor": "apple",
+              "architecture": "metal-3"
+            }
+          },
+          "specular": {
+            "passed": true,
+            "rmseRatio": 0.24894591191364643,
+            "edgeError": 9.766221046447754e-05,
+            "detailError": 4.883110523223877e-05,
+            "identityError": 0.0001952648162841797,
+            "protectedError": 0,
+            "invalid": 0,
+            "guideFailures": 0,
+            "scope": "analytic-specular-not-converged-scene-or-motion"
+          },
+          "diffuseRatio": 4.589841084389811,
+          "legacyRatio": 3.3145965223200315,
+          "admitted": false
+        },
+        "timing": {
+          "pairs": 6,
+          "baselineGpuMedianMs": 6.06208,
+          "candidateGpuMedianMs": 2.555904,
+          "baselineJobMedianMs": 7.050000071525574,
+          "candidateJobMedianMs": 3.5,
+          "pairedMeanImprovement": 0.5736304444409445,
+          "lower95Improvement": 0.5359678599115312,
+          "baselineCv": 0.03430747977999381,
+          "requiredImprovement": 0.06861495955998761,
+          "timingGate": true,
+          "allCandidateObservationsBelow5ms": true,
+          "candidateGpuMinMs": 2.490368,
+          "candidateGpuMaxMs": 2.818048,
+          "observations": [
+            {
+              "comparison": "separable-four",
+              "analyticAdmitted": false,
+              "pair": 0,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 7.6000001430511475,
+              "gpuMs": 6.356992,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "separable-four",
+              "analyticAdmitted": false,
+              "pair": 0,
+              "name": "separable-four",
+              "filtered": true,
+              "jobMs": 3.5,
+              "gpuMs": 2.555904,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "separable-four",
+              "analyticAdmitted": false,
+              "pair": 1,
+              "name": "separable-four",
+              "filtered": true,
+              "jobMs": 3.1000001430511475,
+              "gpuMs": 2.490368,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "separable-four",
+              "analyticAdmitted": false,
+              "pair": 1,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 7.5,
+              "gpuMs": 6.488064,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "separable-four",
+              "analyticAdmitted": false,
+              "pair": 2,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 7,
+              "gpuMs": 6.094848,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "separable-four",
+              "analyticAdmitted": false,
+              "pair": 2,
+              "name": "separable-four",
+              "filtered": true,
+              "jobMs": 3.5,
+              "gpuMs": 2.555904,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "separable-four",
+              "analyticAdmitted": false,
+              "pair": 3,
+              "name": "separable-four",
+              "filtered": true,
+              "jobMs": 4,
+              "gpuMs": 2.818048,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "separable-four",
+              "analyticAdmitted": false,
+              "pair": 3,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 7.1000001430511475,
+              "gpuMs": 6.029312,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "separable-four",
+              "analyticAdmitted": false,
+              "pair": 4,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 6.799999952316284,
+              "gpuMs": 5.963776,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "separable-four",
+              "analyticAdmitted": false,
+              "pair": 4,
+              "name": "separable-four",
+              "filtered": true,
+              "jobMs": 3.799999952316284,
+              "gpuMs": 2.818048,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "separable-four",
+              "analyticAdmitted": false,
+              "pair": 5,
+              "name": "separable-four",
+              "filtered": true,
+              "jobMs": 3.299999952316284,
+              "gpuMs": 2.490368,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "separable-four",
+              "analyticAdmitted": false,
+              "pair": 5,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 6.8999998569488525,
+              "gpuMs": 6.029312,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            }
+          ]
+        },
+        "image": {
+          "changedPixels": 1791941,
+          "invalid": 0,
+          "protectedChanges": 0,
+          "validityChanges": 0,
+          "classes": {
+            "32": {
+              "pixels": 14931,
+              "changedPixels": 22,
+              "squaredChange": 8.425377018284053e-07,
+              "maxChange": 0.00048828125,
+              "rawSum": 17353.218379630434,
+              "filteredSum": 17281.901199817657,
+              "rmseFromControl": 4.3370017440183574e-06
+            },
+            "64": {
+              "pixels": 265392,
+              "changedPixels": 387,
+              "squaredChange": 4.181902017563743e-06,
+              "maxChange": 0.00048828125,
+              "rawSum": 113135.13695409425,
+              "filteredSum": 112908.6265425086,
+              "rmseFromControl": 2.291829923308911e-06
+            },
+            "128": {
+              "pixels": 158621,
+              "changedPixels": 158613,
+              "squaredChange": 2485.4907625696933,
+              "maxChange": 19.56640625,
+              "rawSum": 109865.35432622941,
+              "filteredSum": 109597.2546594739,
+              "rmseFromControl": 0.07227117366397905
+            },
+            "255": {
+              "pixels": 1634656,
+              "changedPixels": 1632919,
+              "squaredChange": 89618.11566813051,
+              "maxChange": 17.59375,
+              "rawSum": 2533833.6694477308,
+              "filteredSum": 2511628.9552564025,
+              "rmseFromControl": 0.1351836256878248
+            }
+          },
+          "scope": "difference-from-filter-control-not-converged-truth"
+        },
+        "hdrSha256": "3804ecffd5c7bf7e1bf160240574be053a14cc98241f7d15e8ab2186561011a1",
+        "memory": {
+          "enabled": true,
+          "width": 1920,
+          "height": 1080,
+          "compactKernel": true,
+          "specularSpatial": true,
+          "transmissionSpatial": true,
+          "finalizeSpecularEarly": false,
+          "specular": {
+            "passes": 2,
+            "maximumBlend": 0.8,
+            "rangeSigma": 0.15
+          },
+          "textureBytes": 49766400,
+          "uniformBytes": 1280,
+          "additionalBytes": 49767680,
+          "maximumAdditionalBytes": 201326592,
+          "passes": 4,
+          "strength": 2,
+          "minimumBlend": 0,
+          "demodulateAlbedo": true,
+          "diagnosticStagingBytes": 262192,
+          "diagnosticStagingIncludedInFixtureTotal": true
+        },
+        "qualified": false,
+        "qualification": "Analytic and static cost screen only; converged full-scene and motion fidelity remain unqualified."
+      },
+      "compact-two": {
+        "analytic": {
+          "name": "compact-two",
+          "method": "reference",
+          "passes": 2,
+          "diffuse": {
+            "passed": true,
+            "constantError": 0,
+            "protectedError": 0.0019373893737792969,
+            "invalid": 0,
+            "rmseRatio": 0.05994398580995033,
+            "edgeError": 0.021484375,
+            "inputRmse": 0.11661207195678461,
+            "outputRmse": 0.006990192386646403,
+            "scope": "synthetic-correctness-not-performance-or-room-convergence",
+            "cloth": {
+              "passed": true,
+              "textureRelativeError": 0.0006296661869257621,
+              "normalRelativeError": 0.0006296462005919522,
+              "constantError": 0,
+              "protectedError": 0.0007506608963012695,
+              "guideFailures": 0,
+              "invalid": 0,
+              "rmseRatio": 0.137628634309863,
+              "scope": "synthetic-cloth-correctness-not-native-performance-or-convergence"
+            },
+            "adapter": {
+              "vendor": "apple",
+              "architecture": "metal-3"
+            }
+          },
+          "specular": {
+            "passed": true,
+            "rmseRatio": 0.248934397411906,
+            "edgeError": 9.766221046447754e-05,
+            "detailError": 4.883110523223877e-05,
+            "identityError": 0.0001952648162841797,
+            "protectedError": 0,
+            "invalid": 0,
+            "guideFailures": 0,
+            "scope": "analytic-specular-not-converged-scene-or-motion"
+          },
+          "diffuseRatio": 4.069872012141388,
+          "legacyRatio": 2.939096010014664,
+          "admitted": false
+        },
+        "timing": {
+          "pairs": 6,
+          "baselineGpuMedianMs": 6.06208,
+          "candidateGpuMedianMs": 2.359296,
+          "baselineJobMedianMs": 7.100000023841858,
+          "candidateJobMedianMs": 3.399999976158142,
+          "pairedMeanImprovement": 0.6031186035945716,
+          "lower95Improvement": 0.5686311159291041,
+          "baselineCv": 0.02411706145162019,
+          "requiredImprovement": 0.05,
+          "timingGate": true,
+          "allCandidateObservationsBelow5ms": true,
+          "candidateGpuMinMs": 2.29376,
+          "candidateGpuMaxMs": 2.752512,
+          "observations": [
+            {
+              "comparison": "compact-two",
+              "analyticAdmitted": false,
+              "pair": 0,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 7.299999952316284,
+              "gpuMs": 6.22592,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "compact-two",
+              "analyticAdmitted": false,
+              "pair": 0,
+              "name": "compact-two",
+              "filtered": true,
+              "jobMs": 3.5,
+              "gpuMs": 2.359296,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "compact-two",
+              "analyticAdmitted": false,
+              "pair": 1,
+              "name": "compact-two",
+              "filtered": true,
+              "jobMs": 3.5,
+              "gpuMs": 2.424832,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "compact-two",
+              "analyticAdmitted": false,
+              "pair": 1,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 6.8999998569488525,
+              "gpuMs": 5.963776,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "compact-two",
+              "analyticAdmitted": false,
+              "pair": 2,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 7.200000047683716,
+              "gpuMs": 6.094848,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "compact-two",
+              "analyticAdmitted": false,
+              "pair": 2,
+              "name": "compact-two",
+              "filtered": true,
+              "jobMs": 3.1000001430511475,
+              "gpuMs": 2.359296,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "compact-two",
+              "analyticAdmitted": false,
+              "pair": 3,
+              "name": "compact-two",
+              "filtered": true,
+              "jobMs": 3.0999999046325684,
+              "gpuMs": 2.29376,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "compact-two",
+              "analyticAdmitted": false,
+              "pair": 3,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 7.400000095367432,
+              "gpuMs": 6.356992,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "compact-two",
+              "analyticAdmitted": false,
+              "pair": 4,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 7,
+              "gpuMs": 6.029312,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "compact-two",
+              "analyticAdmitted": false,
+              "pair": 4,
+              "name": "compact-two",
+              "filtered": true,
+              "jobMs": 3.299999952316284,
+              "gpuMs": 2.359296,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "compact-two",
+              "analyticAdmitted": false,
+              "pair": 5,
+              "name": "compact-two",
+              "filtered": true,
+              "jobMs": 3.8000001907348633,
+              "gpuMs": 2.752512,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "compact-two",
+              "analyticAdmitted": false,
+              "pair": 5,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 7,
+              "gpuMs": 6.029312,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            }
+          ]
+        },
+        "image": {
+          "changedPixels": 1899649,
+          "invalid": 0,
+          "protectedChanges": 0,
+          "validityChanges": 0,
+          "classes": {
+            "32": {
+              "pixels": 14931,
+              "changedPixels": 6838,
+              "squaredChange": 0.0009101582471942038,
+              "maxChange": 0.0009765625,
+              "rawSum": 17353.218379630434,
+              "filteredSum": 17281.874982476234,
+              "rmseFromControl": 0.00014254545653777904
+            },
+            "64": {
+              "pixels": 265392,
+              "changedPixels": 106374,
+              "squaredChange": 0.002337782717361847,
+              "maxChange": 0.001953125,
+              "rawSum": 113135.13695409425,
+              "filteredSum": 112908.62554740906,
+              "rmseFromControl": 5.418730236288685e-05
+            },
+            "128": {
+              "pixels": 158621,
+              "changedPixels": 158556,
+              "squaredChange": 1577.7008200132354,
+              "maxChange": 13.30078125,
+              "rawSum": 109865.35432622941,
+              "filteredSum": 108976.9033665657,
+              "rmseFromControl": 0.05757995969260407
+            },
+            "255": {
+              "pixels": 1634656,
+              "changedPixels": 1627881,
+              "squaredChange": 71536.49859120851,
+              "maxChange": 13.2734375,
+              "rawSum": 2533833.6694477308,
+              "filteredSum": 2470085.3775360584,
+              "rmseFromControl": 0.12077860965852404
+            }
+          },
+          "scope": "difference-from-filter-control-not-converged-truth"
+        },
+        "hdrSha256": "503521ad43bcc09ba1032548cebf837d459e57b05d42aefd84b2d51cee11b697",
+        "memory": {
+          "enabled": true,
+          "width": 1920,
+          "height": 1080,
+          "compactKernel": true,
+          "specularSpatial": true,
+          "transmissionSpatial": true,
+          "finalizeSpecularEarly": false,
+          "specular": {
+            "passes": 2,
+            "maximumBlend": 0.8,
+            "rangeSigma": 0.15
+          },
+          "textureBytes": 49766400,
+          "uniformBytes": 768,
+          "additionalBytes": 49767168,
+          "maximumAdditionalBytes": 201326592,
+          "passes": 2,
+          "strength": 2,
+          "minimumBlend": 0,
+          "demodulateAlbedo": true,
+          "diagnosticStagingBytes": 262192,
+          "diagnosticStagingIncludedInFixtureTotal": true
+        },
+        "qualified": false,
+        "qualification": "Analytic and static cost screen only; converged full-scene and motion fidelity remain unqualified."
+      }
+    },
+    "workload": {
+      "samples": 65,
+      "maximumGapMs": 1065,
+      "knownCompetitionDetected": false,
+      "ownedGpuReleased": true
+    },
+    "scope": "Native full-room spatial denoiser screening, not total frame time or converged/motion qualification",
+    "archive": "output/playwright/renderer-denoise-alternatives-1080p-2026-12-23"
+  },
+  "4k": {
+    "resolution": "4k",
+    "executedAt": "2026-12-24T08:26:24.776Z",
+    "settings": {
+      "width": 3840,
+      "height": 2160,
+      "maxDepth": 20,
+      "maximumSpp": 32,
+      "sampler": "fixed-pattern",
+      "denoise": false,
+      "requestedSpp": 1,
+      "maximumInterfaces": 2048
+    },
+    "adapter": {
+      "vendor": "apple",
+      "architecture": "metal-3",
+      "isFallbackAdapter": false
+    },
+    "rawHdrSha256": "cb611caa69d0f4354172be94be66cddc8e1f0977b0683ef8c248e6c86575b5a1",
+    "referenceHdrSha256": "0fce0fbc533d81c6802f2a0dca09466b677ff4724e0f686e1f50c208a3dc7a84",
+    "controls": {
+      "raw": true,
+      "strong": true,
+      "correctedSixPass": true,
+      "rawUnchanged": true,
+      "completeSamples": 8294400
+    },
+    "resolveOnlyGpuMedianMs": 0.753664,
+    "resolveOnly": [
+      {
+        "filtered": false,
+        "jobMs": 1.3999998569488525,
+        "gpuMs": 0.65536,
+        "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+        "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+      },
+      {
+        "filtered": false,
+        "jobMs": 1.5999999046325684,
+        "gpuMs": 0.589824,
+        "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+        "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+      },
+      {
+        "filtered": false,
+        "jobMs": 2,
+        "gpuMs": 0.65536,
+        "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+        "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+      },
+      {
+        "filtered": false,
+        "jobMs": 1.9000000953674316,
+        "gpuMs": 0.851968,
+        "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+        "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+      },
+      {
+        "filtered": false,
+        "jobMs": 2,
+        "gpuMs": 0.917504,
+        "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+        "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+      },
+      {
+        "filtered": false,
+        "jobMs": 2,
+        "gpuMs": 0.851968,
+        "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+        "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+      }
+    ],
+    "candidates": {
+      "arithmetic-six": {
+        "analytic": {
+          "name": "arithmetic-six",
+          "method": "arithmetic",
+          "passes": 6,
+          "diffuse": {
+            "passed": true,
+            "constantError": 0,
+            "protectedError": 0.0019373893737792969,
+            "invalid": 0,
+            "rmseRatio": 0.014386181974658694,
+            "edgeError": 0.001953125,
+            "inputRmse": 0.11661207195678461,
+            "outputRmse": 0.0016776024876122972,
+            "scope": "synthetic-correctness-not-performance-or-room-convergence",
+            "cloth": {
+              "passed": true,
+              "textureRelativeError": 0.0037027745519386097,
+              "normalRelativeError": 0.0006296462005919522,
+              "constantError": 0,
+              "protectedError": 0.0007506608963012695,
+              "guideFailures": 0,
+              "invalid": 0,
+              "rmseRatio": 0.011061149550993552,
+              "scope": "synthetic-cloth-correctness-not-native-performance-or-convergence"
+            },
+            "adapter": {
+              "vendor": "apple",
+              "architecture": "metal-3"
+            }
+          },
+          "specular": {
+            "passed": true,
+            "rmseRatio": 0.24894591191364643,
+            "edgeError": 9.766221046447754e-05,
+            "detailError": 4.883110523223877e-05,
+            "identityError": 0.0001952648162841797,
+            "protectedError": 0,
+            "invalid": 0,
+            "guideFailures": 0,
+            "scope": "analytic-specular-not-converged-scene-or-motion"
+          },
+          "diffuseRatio": 0.9767438482630465,
+          "legacyRatio": 0.7053646745332979,
+          "admitted": true
+        },
+        "timing": {
+          "pairs": 6,
+          "baselineGpuMedianMs": 18.186239999999998,
+          "candidateGpuMedianMs": 18.087936,
+          "baselineJobMedianMs": 19.25,
+          "candidateJobMedianMs": 19.299999952316284,
+          "pairedMeanImprovement": 0.004179481504685852,
+          "lower95Improvement": -0.0023343955529452447,
+          "baselineCv": 0.006199405246677295,
+          "requiredImprovement": 0.05,
+          "timingGate": false,
+          "allCandidateObservationsBelow5ms": false,
+          "candidateGpuMinMs": 18.0224,
+          "candidateGpuMaxMs": 18.284544,
+          "observations": [
+            {
+              "comparison": "arithmetic-six",
+              "analyticAdmitted": true,
+              "pair": 0,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 19.199999809265137,
+              "gpuMs": 18.153472,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "arithmetic-six",
+              "analyticAdmitted": true,
+              "pair": 0,
+              "name": "arithmetic-six",
+              "filtered": true,
+              "jobMs": 19.299999952316284,
+              "gpuMs": 18.087936,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "arithmetic-six",
+              "analyticAdmitted": true,
+              "pair": 1,
+              "name": "arithmetic-six",
+              "filtered": true,
+              "jobMs": 19,
+              "gpuMs": 18.087936,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "arithmetic-six",
+              "analyticAdmitted": true,
+              "pair": 1,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 19.100000143051147,
+              "gpuMs": 18.153472,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "arithmetic-six",
+              "analyticAdmitted": true,
+              "pair": 2,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 19.299999952316284,
+              "gpuMs": 18.219008,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "arithmetic-six",
+              "analyticAdmitted": true,
+              "pair": 2,
+              "name": "arithmetic-six",
+              "filtered": true,
+              "jobMs": 19.299999952316284,
+              "gpuMs": 18.0224,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "arithmetic-six",
+              "analyticAdmitted": true,
+              "pair": 3,
+              "name": "arithmetic-six",
+              "filtered": true,
+              "jobMs": 19.100000143051147,
+              "gpuMs": 18.087936,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "arithmetic-six",
+              "analyticAdmitted": true,
+              "pair": 3,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 19.200000047683716,
+              "gpuMs": 18.219008,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "arithmetic-six",
+              "analyticAdmitted": true,
+              "pair": 4,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 19.399999856948853,
+              "gpuMs": 18.087936,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "arithmetic-six",
+              "analyticAdmitted": true,
+              "pair": 4,
+              "name": "arithmetic-six",
+              "filtered": true,
+              "jobMs": 19.40000009536743,
+              "gpuMs": 18.219008,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "arithmetic-six",
+              "analyticAdmitted": true,
+              "pair": 5,
+              "name": "arithmetic-six",
+              "filtered": true,
+              "jobMs": 19.90000009536743,
+              "gpuMs": 18.284544,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "arithmetic-six",
+              "analyticAdmitted": true,
+              "pair": 5,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 20,
+              "gpuMs": 18.415616,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            }
+          ]
+        },
+        "image": {
+          "changedPixels": 3946,
+          "invalid": 0,
+          "protectedChanges": 0,
+          "validityChanges": 0,
+          "classes": {
+            "32": {
+              "pixels": 59714,
+              "changedPixels": 70,
+              "squaredChange": 4.565729625483073e-06,
+              "maxChange": 0.00048828125,
+              "rawSum": 70537.18258607289,
+              "filteredSum": 70228.34265714884,
+              "rmseFromControl": 5.048430543799921e-06
+            },
+            "64": {
+              "pixels": 1061614,
+              "changedPixels": 1823,
+              "squaredChange": 1.6430653417387475e-05,
+              "maxChange": 0.0009765625,
+              "rawSum": 453994.14013646473,
+              "filteredSum": 452665.0992602706,
+              "rmseFromControl": 2.271346915530236e-06
+            },
+            "128": {
+              "pixels": 634512,
+              "changedPixels": 1302,
+              "squaredChange": 6.379429578373674e-05,
+              "maxChange": 0.00048828125,
+              "rawSum": 438278.5426239735,
+              "filteredSum": 434408.96711832285,
+              "rmseFromControl": 5.789091001451714e-06
+            },
+            "255": {
+              "pixels": 6538560,
+              "changedPixels": 751,
+              "squaredChange": 4.591152537614107e-05,
+              "maxChange": 0.0009765625,
+              "rawSum": 10143677.636846453,
+              "filteredSum": 9858815.117110372,
+              "rmseFromControl": 1.5298863755949477e-06
+            }
+          },
+          "scope": "difference-from-filter-control-not-converged-truth"
+        },
+        "hdrSha256": "8c10b72e0afc55eabdd8a13baf4d0edd698683441fdd3a056edd0deffc350188",
+        "memory": {
+          "enabled": true,
+          "width": 3840,
+          "height": 2160,
+          "compactKernel": true,
+          "specularSpatial": true,
+          "transmissionSpatial": true,
+          "finalizeSpecularEarly": false,
+          "specular": {
+            "passes": 2,
+            "maximumBlend": 0.8,
+            "rangeSigma": 0.15
+          },
+          "textureBytes": 199065600,
+          "uniformBytes": 1792,
+          "additionalBytes": 199067392,
+          "maximumAdditionalBytes": 201326592,
+          "passes": 6,
+          "strength": 2,
+          "minimumBlend": 0,
+          "demodulateAlbedo": true,
+          "diagnosticStagingBytes": 262192,
+          "diagnosticStagingIncludedInFixtureTotal": true
+        },
+        "qualified": false,
+        "qualification": "Analytic and static cost screen only; converged full-scene and motion fidelity remain unqualified."
+      },
+      "separable-six": {
+        "analytic": {
+          "name": "separable-six",
+          "method": "separable",
+          "passes": 6,
+          "diffuse": {
+            "passed": true,
+            "constantError": 0,
+            "protectedError": 0.0019373893737792969,
+            "invalid": 0,
+            "rmseRatio": 0.03683552945366499,
+            "edgeError": 0.015625,
+            "inputRmse": 0.11661207195678461,
+            "outputRmse": 0.004295467411217041,
+            "scope": "synthetic-correctness-not-performance-or-room-convergence",
+            "cloth": {
+              "passed": true,
+              "textureRelativeError": 0.0006296661869257621,
+              "normalRelativeError": 0.0006296462005919522,
+              "constantError": 0,
+              "protectedError": 0.0007506608963012695,
+              "guideFailures": 0,
+              "invalid": 0,
+              "rmseRatio": 0.05964768760869601,
+              "scope": "synthetic-cloth-correctness-not-native-performance-or-convergence"
+            },
+            "adapter": {
+              "vendor": "apple",
+              "architecture": "metal-3"
+            }
+          },
+          "specular": {
+            "passed": true,
+            "rmseRatio": 0.24894591191364643,
+            "edgeError": 9.766221046447754e-05,
+            "detailError": 4.883110523223877e-05,
+            "identityError": 0.0001952648162841797,
+            "protectedError": 0,
+            "invalid": 0,
+            "guideFailures": 0,
+            "scope": "analytic-specular-not-converged-scene-or-motion"
+          },
+          "diffuseRatio": 2.500932968508007,
+          "legacyRatio": 1.806072055123058,
+          "admitted": false
+        },
+        "timing": {
+          "pairs": 6,
+          "baselineGpuMedianMs": 18.251776,
+          "candidateGpuMedianMs": 10.911743999999999,
+          "baselineJobMedianMs": 19.350000023841858,
+          "candidateJobMedianMs": 12.300000071525574,
+          "pairedMeanImprovement": 0.4031003855214883,
+          "lower95Improvement": 0.40006382793746964,
+          "baselineCv": 0.006284174897877379,
+          "requiredImprovement": 0.05,
+          "timingGate": true,
+          "allCandidateObservationsBelow5ms": false,
+          "candidateGpuMinMs": 10.81344,
+          "candidateGpuMaxMs": 10.944512,
+          "observations": [
+            {
+              "comparison": "separable-six",
+              "analyticAdmitted": false,
+              "pair": 0,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 19.300000190734863,
+              "gpuMs": 18.219008,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "separable-six",
+              "analyticAdmitted": false,
+              "pair": 0,
+              "name": "separable-six",
+              "filtered": true,
+              "jobMs": 12.100000143051147,
+              "gpuMs": 10.878976,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "separable-six",
+              "analyticAdmitted": false,
+              "pair": 1,
+              "name": "separable-six",
+              "filtered": true,
+              "jobMs": 12.599999904632568,
+              "gpuMs": 10.944512,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "separable-six",
+              "analyticAdmitted": false,
+              "pair": 1,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 19.700000047683716,
+              "gpuMs": 18.415616,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "separable-six",
+              "analyticAdmitted": false,
+              "pair": 2,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 19.5,
+              "gpuMs": 18.284544,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "separable-six",
+              "analyticAdmitted": false,
+              "pair": 2,
+              "name": "separable-six",
+              "filtered": true,
+              "jobMs": 12.200000047683716,
+              "gpuMs": 10.944512,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "separable-six",
+              "analyticAdmitted": false,
+              "pair": 3,
+              "name": "separable-six",
+              "filtered": true,
+              "jobMs": 13.099999904632568,
+              "gpuMs": 10.878976,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "separable-six",
+              "analyticAdmitted": false,
+              "pair": 3,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 19.200000047683716,
+              "gpuMs": 18.087936,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "separable-six",
+              "analyticAdmitted": false,
+              "pair": 4,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 19.399999856948853,
+              "gpuMs": 18.35008,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "separable-six",
+              "analyticAdmitted": false,
+              "pair": 4,
+              "name": "separable-six",
+              "filtered": true,
+              "jobMs": 12.400000095367432,
+              "gpuMs": 10.944512,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "separable-six",
+              "analyticAdmitted": false,
+              "pair": 5,
+              "name": "separable-six",
+              "filtered": true,
+              "jobMs": 11.799999952316284,
+              "gpuMs": 10.81344,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "separable-six",
+              "analyticAdmitted": false,
+              "pair": 5,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 19.100000143051147,
+              "gpuMs": 18.219008,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            }
+          ]
+        },
+        "image": {
+          "changedPixels": 7171611,
+          "invalid": 0,
+          "protectedChanges": 0,
+          "validityChanges": 0,
+          "classes": {
+            "32": {
+              "pixels": 59714,
+              "changedPixels": 0,
+              "squaredChange": 0,
+              "maxChange": 0,
+              "rawSum": 70537.18258607289,
+              "filteredSum": 70228.34529525042,
+              "rmseFromControl": 0
+            },
+            "64": {
+              "pixels": 1061614,
+              "changedPixels": 0,
+              "squaredChange": 0,
+              "maxChange": 0,
+              "rawSum": 453994.14013646473,
+              "filteredSum": 452665.0968928933,
+              "rmseFromControl": 0
+            },
+            "128": {
+              "pixels": 634512,
+              "changedPixels": 634471,
+              "squaredChange": 2741.1239557199897,
+              "maxChange": 11.75,
+              "rawSum": 438278.5426239735,
+              "filteredSum": 437053.4672718048,
+              "rmseFromControl": 0.03794755422437082
+            },
+            "255": {
+              "pixels": 6538560,
+              "changedPixels": 6537140,
+              "squaredChange": 107195.90559277919,
+              "maxChange": 20.421875,
+              "rawSum": 10143677.636846453,
+              "filteredSum": 10044102.53891331,
+              "rmseFromControl": 0.07392433301129957
+            }
+          },
+          "scope": "difference-from-filter-control-not-converged-truth"
+        },
+        "hdrSha256": "61f875ac197e077b12e2af53cabd78f0a4cf552413174281f2f5937fb3287349",
+        "memory": {
+          "enabled": true,
+          "width": 3840,
+          "height": 2160,
+          "compactKernel": true,
+          "specularSpatial": true,
+          "transmissionSpatial": true,
+          "finalizeSpecularEarly": false,
+          "specular": {
+            "passes": 2,
+            "maximumBlend": 0.8,
+            "rangeSigma": 0.15
+          },
+          "textureBytes": 199065600,
+          "uniformBytes": 1792,
+          "additionalBytes": 199067392,
+          "maximumAdditionalBytes": 201326592,
+          "passes": 6,
+          "strength": 2,
+          "minimumBlend": 0,
+          "demodulateAlbedo": true,
+          "diagnosticStagingBytes": 262192,
+          "diagnosticStagingIncludedInFixtureTotal": true
+        },
+        "qualified": false,
+        "qualification": "Analytic and static cost screen only; converged full-scene and motion fidelity remain unqualified."
+      },
+      "combined-six": {
+        "analytic": {
+          "name": "combined-six",
+          "method": "combined",
+          "passes": 6,
+          "diffuse": {
+            "passed": true,
+            "constantError": 0,
+            "protectedError": 0.0019373893737792969,
+            "invalid": 0,
+            "rmseRatio": 0.03683552945366499,
+            "edgeError": 0.015625,
+            "inputRmse": 0.11661207195678461,
+            "outputRmse": 0.004295467411217041,
+            "scope": "synthetic-correctness-not-performance-or-room-convergence",
+            "cloth": {
+              "passed": true,
+              "textureRelativeError": 0.0006296661869257621,
+              "normalRelativeError": 0.0006296462005919522,
+              "constantError": 0,
+              "protectedError": 0.0007506608963012695,
+              "guideFailures": 0,
+              "invalid": 0,
+              "rmseRatio": 0.05964768760869601,
+              "scope": "synthetic-cloth-correctness-not-native-performance-or-convergence"
+            },
+            "adapter": {
+              "vendor": "apple",
+              "architecture": "metal-3"
+            }
+          },
+          "specular": {
+            "passed": true,
+            "rmseRatio": 0.24894591191364643,
+            "edgeError": 9.766221046447754e-05,
+            "detailError": 4.883110523223877e-05,
+            "identityError": 0.0001952648162841797,
+            "protectedError": 0,
+            "invalid": 0,
+            "guideFailures": 0,
+            "scope": "analytic-specular-not-converged-scene-or-motion"
+          },
+          "diffuseRatio": 2.500932968508007,
+          "legacyRatio": 1.806072055123058,
+          "admitted": false
+        },
+        "timing": {
+          "pairs": 6,
+          "baselineGpuMedianMs": 18.317312,
+          "candidateGpuMedianMs": 11.010048,
+          "baselineJobMedianMs": 19.25000011920929,
+          "candidateJobMedianMs": 12,
+          "pairedMeanImprovement": 0.40043457779955577,
+          "lower95Improvement": 0.3924597489124288,
+          "baselineCv": 0.009505316823540829,
+          "requiredImprovement": 0.05,
+          "timingGate": true,
+          "allCandidateObservationsBelow5ms": false,
+          "candidateGpuMinMs": 10.878976,
+          "candidateGpuMaxMs": 11.14112,
+          "observations": [
+            {
+              "comparison": "combined-six",
+              "analyticAdmitted": false,
+              "pair": 0,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 19.200000047683716,
+              "gpuMs": 18.35008,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "combined-six",
+              "analyticAdmitted": false,
+              "pair": 0,
+              "name": "combined-six",
+              "filtered": true,
+              "jobMs": 11.899999856948853,
+              "gpuMs": 11.010048,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "combined-six",
+              "analyticAdmitted": false,
+              "pair": 1,
+              "name": "combined-six",
+              "filtered": true,
+              "jobMs": 12,
+              "gpuMs": 11.010048,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "combined-six",
+              "analyticAdmitted": false,
+              "pair": 1,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 19.800000190734863,
+              "gpuMs": 18.415616,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "combined-six",
+              "analyticAdmitted": false,
+              "pair": 2,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 20,
+              "gpuMs": 18.612224,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "combined-six",
+              "analyticAdmitted": false,
+              "pair": 2,
+              "name": "combined-six",
+              "filtered": true,
+              "jobMs": 12.5,
+              "gpuMs": 11.010048,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "combined-six",
+              "analyticAdmitted": false,
+              "pair": 3,
+              "name": "combined-six",
+              "filtered": true,
+              "jobMs": 12.600000143051147,
+              "gpuMs": 11.14112,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "combined-six",
+              "analyticAdmitted": false,
+              "pair": 3,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 19.200000047683716,
+              "gpuMs": 18.153472,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "combined-six",
+              "analyticAdmitted": false,
+              "pair": 4,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 19.300000190734863,
+              "gpuMs": 18.284544,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "combined-six",
+              "analyticAdmitted": false,
+              "pair": 4,
+              "name": "combined-six",
+              "filtered": true,
+              "jobMs": 12,
+              "gpuMs": 10.878976,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "combined-six",
+              "analyticAdmitted": false,
+              "pair": 5,
+              "name": "combined-six",
+              "filtered": true,
+              "jobMs": 11.799999952316284,
+              "gpuMs": 10.878976,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "combined-six",
+              "analyticAdmitted": false,
+              "pair": 5,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 19.100000143051147,
+              "gpuMs": 18.153472,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            }
+          ]
+        },
+        "image": {
+          "changedPixels": 7173504,
+          "invalid": 0,
+          "protectedChanges": 0,
+          "validityChanges": 0,
+          "classes": {
+            "32": {
+              "pixels": 59714,
+              "changedPixels": 70,
+              "squaredChange": 4.565729625483073e-06,
+              "maxChange": 0.00048828125,
+              "rawSum": 70537.18258607289,
+              "filteredSum": 70228.34265714884,
+              "rmseFromControl": 5.048430543799921e-06
+            },
+            "64": {
+              "pixels": 1061614,
+              "changedPixels": 1823,
+              "squaredChange": 1.6430653417387475e-05,
+              "maxChange": 0.0009765625,
+              "rawSum": 453994.14013646473,
+              "filteredSum": 452665.0992602706,
+              "rmseFromControl": 2.271346915530236e-06
+            },
+            "128": {
+              "pixels": 634512,
+              "changedPixels": 634471,
+              "squaredChange": 2741.122139600694,
+              "maxChange": 11.75,
+              "rawSum": 438278.5426239735,
+              "filteredSum": 437053.47040081024,
+              "rmseFromControl": 0.037947541653378415
+            },
+            "255": {
+              "pixels": 6538560,
+              "changedPixels": 6537140,
+              "squaredChange": 107195.901940114,
+              "maxChange": 20.421875,
+              "rawSum": 10143677.636846453,
+              "filteredSum": 10044102.541782975,
+              "rmseFromControl": 0.07392433175182592
+            }
+          },
+          "scope": "difference-from-filter-control-not-converged-truth"
+        },
+        "hdrSha256": "925f9c3c97a955c7a79220fbcc1f1af6b7a8e36e062ac24c7602535e4455b57e",
+        "memory": {
+          "enabled": true,
+          "width": 3840,
+          "height": 2160,
+          "compactKernel": true,
+          "specularSpatial": true,
+          "transmissionSpatial": true,
+          "finalizeSpecularEarly": false,
+          "specular": {
+            "passes": 2,
+            "maximumBlend": 0.8,
+            "rangeSigma": 0.15
+          },
+          "textureBytes": 199065600,
+          "uniformBytes": 1792,
+          "additionalBytes": 199067392,
+          "maximumAdditionalBytes": 201326592,
+          "passes": 6,
+          "strength": 2,
+          "minimumBlend": 0,
+          "demodulateAlbedo": true,
+          "diagnosticStagingBytes": 262192,
+          "diagnosticStagingIncludedInFixtureTotal": true
+        },
+        "qualified": false,
+        "qualification": "Analytic and static cost screen only; converged full-scene and motion fidelity remain unqualified."
+      },
+      "separable-four": {
+        "analytic": {
+          "name": "separable-four",
+          "method": "combined",
+          "passes": 4,
+          "diffuse": {
+            "passed": true,
+            "constantError": 0,
+            "protectedError": 0.0019373893737792969,
+            "invalid": 0,
+            "rmseRatio": 0.067602462193357,
+            "edgeError": 0.032958984375,
+            "inputRmse": 0.11661207195678461,
+            "outputRmse": 0.007883263185747556,
+            "scope": "synthetic-correctness-not-performance-or-room-convergence",
+            "cloth": {
+              "passed": true,
+              "textureRelativeError": 0.0006296661869257621,
+              "normalRelativeError": 0.0006296462005919522,
+              "constantError": 0,
+              "protectedError": 0.0007506608963012695,
+              "guideFailures": 0,
+              "invalid": 0,
+              "rmseRatio": 0.10512771065558862,
+              "scope": "synthetic-cloth-correctness-not-native-performance-or-convergence"
+            },
+            "adapter": {
+              "vendor": "apple",
+              "architecture": "metal-3"
+            }
+          },
+          "specular": {
+            "passed": true,
+            "rmseRatio": 0.24894591191364643,
+            "edgeError": 9.766221046447754e-05,
+            "detailError": 4.883110523223877e-05,
+            "identityError": 0.0001952648162841797,
+            "protectedError": 0,
+            "invalid": 0,
+            "guideFailures": 0,
+            "scope": "analytic-specular-not-converged-scene-or-motion"
+          },
+          "diffuseRatio": 4.589841084389811,
+          "legacyRatio": 3.3145965223200315,
+          "admitted": false
+        },
+        "timing": {
+          "pairs": 6,
+          "baselineGpuMedianMs": 18.317312,
+          "candidateGpuMedianMs": 7.929856,
+          "baselineJobMedianMs": 19.299999952316284,
+          "candidateJobMedianMs": 8.75,
+          "pairedMeanImprovement": 0.5674917615167666,
+          "lower95Improvement": 0.5625719649241986,
+          "baselineCv": 0.01138080099328318,
+          "requiredImprovement": 0.05,
+          "timingGate": true,
+          "allCandidateObservationsBelow5ms": false,
+          "candidateGpuMinMs": 7.86432,
+          "candidateGpuMaxMs": 8.060928,
+          "observations": [
+            {
+              "comparison": "separable-four",
+              "analyticAdmitted": false,
+              "pair": 0,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 19.299999952316284,
+              "gpuMs": 18.284544,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "separable-four",
+              "analyticAdmitted": false,
+              "pair": 0,
+              "name": "separable-four",
+              "filtered": true,
+              "jobMs": 8.700000047683716,
+              "gpuMs": 7.86432,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "separable-four",
+              "analyticAdmitted": false,
+              "pair": 1,
+              "name": "separable-four",
+              "filtered": true,
+              "jobMs": 8.700000047683716,
+              "gpuMs": 7.86432,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "separable-four",
+              "analyticAdmitted": false,
+              "pair": 1,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 19.09999990463257,
+              "gpuMs": 18.219008,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "separable-four",
+              "analyticAdmitted": false,
+              "pair": 2,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 19.200000047683716,
+              "gpuMs": 18.35008,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "separable-four",
+              "analyticAdmitted": false,
+              "pair": 2,
+              "name": "separable-four",
+              "filtered": true,
+              "jobMs": 8.700000047683716,
+              "gpuMs": 8.060928,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "separable-four",
+              "analyticAdmitted": false,
+              "pair": 3,
+              "name": "separable-four",
+              "filtered": true,
+              "jobMs": 8.799999952316284,
+              "gpuMs": 7.995392,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "separable-four",
+              "analyticAdmitted": false,
+              "pair": 3,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 20.300000190734863,
+              "gpuMs": 18.743296,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "separable-four",
+              "analyticAdmitted": false,
+              "pair": 4,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 19.799999952316284,
+              "gpuMs": 18.415616,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "separable-four",
+              "analyticAdmitted": false,
+              "pair": 4,
+              "name": "separable-four",
+              "filtered": true,
+              "jobMs": 8.899999856948853,
+              "gpuMs": 7.929856,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "separable-four",
+              "analyticAdmitted": false,
+              "pair": 5,
+              "name": "separable-four",
+              "filtered": true,
+              "jobMs": 8.799999952316284,
+              "gpuMs": 7.929856,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "separable-four",
+              "analyticAdmitted": false,
+              "pair": 5,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 19.299999952316284,
+              "gpuMs": 18.153472,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            }
+          ]
+        },
+        "image": {
+          "changedPixels": 7173606,
+          "invalid": 0,
+          "protectedChanges": 0,
+          "validityChanges": 0,
+          "classes": {
+            "32": {
+              "pixels": 59714,
+              "changedPixels": 70,
+              "squaredChange": 4.565729625483073e-06,
+              "maxChange": 0.00048828125,
+              "rawSum": 70537.18258607289,
+              "filteredSum": 70228.34265714884,
+              "rmseFromControl": 5.048430543799921e-06
+            },
+            "64": {
+              "pixels": 1061614,
+              "changedPixels": 1823,
+              "squaredChange": 1.6430653417387475e-05,
+              "maxChange": 0.0009765625,
+              "rawSum": 453994.14013646473,
+              "filteredSum": 452665.0992602706,
+              "rmseFromControl": 2.271346915530236e-06
+            },
+            "128": {
+              "pixels": 634512,
+              "changedPixels": 634473,
+              "squaredChange": 6498.725700381875,
+              "maxChange": 16.09375,
+              "rawSum": 438278.5426239735,
+              "filteredSum": 437049.6332256794,
+              "rmseFromControl": 0.058429686472626655
+            },
+            "255": {
+              "pixels": 6538560,
+              "changedPixels": 6537240,
+              "squaredChange": 339985.1926717151,
+              "maxChange": 20.578125,
+              "rawSum": 10143677.636846453,
+              "filteredSum": 10049935.206026912,
+              "rmseFromControl": 0.13165225955379878
+            }
+          },
+          "scope": "difference-from-filter-control-not-converged-truth"
+        },
+        "hdrSha256": "559d9d99f911f0c4a8622ee5080616ab95a85660dbb23d51b0cd75f1ddc5e5bf",
+        "memory": {
+          "enabled": true,
+          "width": 3840,
+          "height": 2160,
+          "compactKernel": true,
+          "specularSpatial": true,
+          "transmissionSpatial": true,
+          "finalizeSpecularEarly": false,
+          "specular": {
+            "passes": 2,
+            "maximumBlend": 0.8,
+            "rangeSigma": 0.15
+          },
+          "textureBytes": 199065600,
+          "uniformBytes": 1280,
+          "additionalBytes": 199066880,
+          "maximumAdditionalBytes": 201326592,
+          "passes": 4,
+          "strength": 2,
+          "minimumBlend": 0,
+          "demodulateAlbedo": true,
+          "diagnosticStagingBytes": 262192,
+          "diagnosticStagingIncludedInFixtureTotal": true
+        },
+        "qualified": false,
+        "qualification": "Analytic and static cost screen only; converged full-scene and motion fidelity remain unqualified."
+      },
+      "compact-two": {
+        "analytic": {
+          "name": "compact-two",
+          "method": "reference",
+          "passes": 2,
+          "diffuse": {
+            "passed": true,
+            "constantError": 0,
+            "protectedError": 0.0019373893737792969,
+            "invalid": 0,
+            "rmseRatio": 0.05994398580995033,
+            "edgeError": 0.021484375,
+            "inputRmse": 0.11661207195678461,
+            "outputRmse": 0.006990192386646403,
+            "scope": "synthetic-correctness-not-performance-or-room-convergence",
+            "cloth": {
+              "passed": true,
+              "textureRelativeError": 0.0006296661869257621,
+              "normalRelativeError": 0.0006296462005919522,
+              "constantError": 0,
+              "protectedError": 0.0007506608963012695,
+              "guideFailures": 0,
+              "invalid": 0,
+              "rmseRatio": 0.137628634309863,
+              "scope": "synthetic-cloth-correctness-not-native-performance-or-convergence"
+            },
+            "adapter": {
+              "vendor": "apple",
+              "architecture": "metal-3"
+            }
+          },
+          "specular": {
+            "passed": true,
+            "rmseRatio": 0.248934397411906,
+            "edgeError": 9.766221046447754e-05,
+            "detailError": 4.883110523223877e-05,
+            "identityError": 0.0001952648162841797,
+            "protectedError": 0,
+            "invalid": 0,
+            "guideFailures": 0,
+            "scope": "analytic-specular-not-converged-scene-or-motion"
+          },
+          "diffuseRatio": 4.069872012141388,
+          "legacyRatio": 2.939096010014664,
+          "admitted": false
+        },
+        "timing": {
+          "pairs": 6,
+          "baselineGpuMedianMs": 18.317312,
+          "candidateGpuMedianMs": 7.307264,
+          "baselineJobMedianMs": 19.350000023841858,
+          "candidateJobMedianMs": 8.25000011920929,
+          "pairedMeanImprovement": 0.6015426503219132,
+          "lower95Improvement": 0.5980109232947667,
+          "baselineCv": 0.007294490002332252,
+          "requiredImprovement": 0.05,
+          "timingGate": true,
+          "allCandidateObservationsBelow5ms": false,
+          "candidateGpuMinMs": 7.20896,
+          "candidateGpuMaxMs": 7.405568,
+          "observations": [
+            {
+              "comparison": "compact-two",
+              "analyticAdmitted": false,
+              "pair": 0,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 19.200000047683716,
+              "gpuMs": 18.284544,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "compact-two",
+              "analyticAdmitted": false,
+              "pair": 0,
+              "name": "compact-two",
+              "filtered": true,
+              "jobMs": 8.100000143051147,
+              "gpuMs": 7.274496,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "compact-two",
+              "analyticAdmitted": false,
+              "pair": 1,
+              "name": "compact-two",
+              "filtered": true,
+              "jobMs": 8,
+              "gpuMs": 7.274496,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "compact-two",
+              "analyticAdmitted": false,
+              "pair": 1,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 19.200000047683716,
+              "gpuMs": 18.35008,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "compact-two",
+              "analyticAdmitted": false,
+              "pair": 2,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 19.5,
+              "gpuMs": 18.415616,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "compact-two",
+              "analyticAdmitted": false,
+              "pair": 2,
+              "name": "compact-two",
+              "filtered": true,
+              "jobMs": 8.5,
+              "gpuMs": 7.340032,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "compact-two",
+              "analyticAdmitted": false,
+              "pair": 3,
+              "name": "compact-two",
+              "filtered": true,
+              "jobMs": 8.899999856948853,
+              "gpuMs": 7.340032,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "compact-two",
+              "analyticAdmitted": false,
+              "pair": 3,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 19.90000009536743,
+              "gpuMs": 18.546688,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "compact-two",
+              "analyticAdmitted": false,
+              "pair": 4,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 19.600000143051147,
+              "gpuMs": 18.284544,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "compact-two",
+              "analyticAdmitted": false,
+              "pair": 4,
+              "name": "compact-two",
+              "filtered": true,
+              "jobMs": 8.400000095367432,
+              "gpuMs": 7.405568,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "compact-two",
+              "analyticAdmitted": false,
+              "pair": 5,
+              "name": "compact-two",
+              "filtered": true,
+              "jobMs": 8.099999904632568,
+              "gpuMs": 7.20896,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            },
+            {
+              "comparison": "compact-two",
+              "analyticAdmitted": false,
+              "pair": 5,
+              "name": "glass",
+              "filtered": true,
+              "jobMs": 19.200000047683716,
+              "gpuMs": 18.153472,
+              "gpuScope": "filter-and-tone-map-excludes-presentation-and-guide-capture",
+              "jobScope": "encoding-submission-GPU-completion-includes-presentation-excludes-readback"
+            }
+          ]
+        },
+        "image": {
+          "changedPixels": 7650773,
+          "invalid": 0,
+          "protectedChanges": 0,
+          "validityChanges": 0,
+          "classes": {
+            "32": {
+              "pixels": 59714,
+              "changedPixels": 27226,
+              "squaredChange": 0.0038123354633725626,
+              "maxChange": 0.001953125,
+              "rawSum": 70537.18258607289,
+              "filteredSum": 70228.45046526194,
+              "rmseFromControl": 0.00014588036634162878
+            },
+            "64": {
+              "pixels": 1061614,
+              "changedPixels": 469970,
+              "squaredChange": 0.010901084081634593,
+              "maxChange": 0.001953125,
+              "rawSum": 453994.14013646473,
+              "filteredSum": 452664.95134985447,
+              "rmseFromControl": 5.850471913871191e-05
+            },
+            "128": {
+              "pixels": 634512,
+              "changedPixels": 634423,
+              "squaredChange": 4578.851584420599,
+              "maxChange": 11.25,
+              "rawSum": 438278.5426239735,
+              "filteredSum": 434384.87517398596,
+              "rmseFromControl": 0.049045338477458844
+            },
+            "255": {
+              "pixels": 6538560,
+              "changedPixels": 6519154,
+              "squaredChange": 277832.80245935894,
+              "maxChange": 21.9765625,
+              "rawSum": 10143677.636846453,
+              "filteredSum": 9879674.830224574,
+              "rmseFromControl": 0.11901181425839157
+            }
+          },
+          "scope": "difference-from-filter-control-not-converged-truth"
+        },
+        "hdrSha256": "7e388f87c80d965dad6b9a62e6e71082bb1e9fa2f54a963187d4d44dba79c06a",
+        "memory": {
+          "enabled": true,
+          "width": 3840,
+          "height": 2160,
+          "compactKernel": true,
+          "specularSpatial": true,
+          "transmissionSpatial": true,
+          "finalizeSpecularEarly": false,
+          "specular": {
+            "passes": 2,
+            "maximumBlend": 0.8,
+            "rangeSigma": 0.15
+          },
+          "textureBytes": 199065600,
+          "uniformBytes": 768,
+          "additionalBytes": 199066368,
+          "maximumAdditionalBytes": 201326592,
+          "passes": 2,
+          "strength": 2,
+          "minimumBlend": 0,
+          "demodulateAlbedo": true,
+          "diagnosticStagingBytes": 262192,
+          "diagnosticStagingIncludedInFixtureTotal": true
+        },
+        "qualified": false,
+        "qualification": "Analytic and static cost screen only; converged full-scene and motion fidelity remain unqualified."
+      }
+    },
+    "workload": {
+      "samples": 132,
+      "maximumGapMs": 1205,
+      "knownCompetitionDetected": false,
+      "ownedGpuReleased": true
+    },
+    "scope": "Native full-room spatial denoiser screening, not total frame time or converged/motion qualification",
+    "archive": "output/playwright/renderer-denoise-alternatives-4k-2026-12-24"
+  }
+}
