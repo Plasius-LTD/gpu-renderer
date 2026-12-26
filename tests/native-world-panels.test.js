@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createNativeSceneRenderer } from "../src/native-scene-renderer.js";
-import { worldPanelGpu } from "./helpers/world-panel-gpu.cjs";
+import { worldPanelGpu } from "../fixtures/native-world-panels/gpu-fixture.cjs";
 
 const panel = (overrides = {}) => ({ id: "caption", anchor: [0, 0, 0], size: [2, 1], anchorUv: [.5, 1], opacity: 1, depth: "scene", imageRevision: 0, image: { width: 1, height: 1, data: new Uint8Array([200, 100, 50, 128]) }, ...overrides });
 const frame = (worldPanels) => ({ vertices: new Float32Array(), camera: { eye: [0, 0, 3], target: [0, 0, 0], fov: 54 }, water: false, ...(worldPanels === undefined ? {} : { worldPanels }) });

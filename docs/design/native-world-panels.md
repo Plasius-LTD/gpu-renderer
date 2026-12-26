@@ -36,3 +36,8 @@ snapshot, with its own suitable deadline and caption-expiry policy. No speech
 checker, glyph layout, worker transport, accessible DOM or input engine is
 duplicated here. Reuse the owning public packages for those capabilities. This
 path makes no model-transport, phone, frame-rate or hosting-cost claim.
+
+The self-contained [installed consumer fixture](../../fixtures/native-world-panels/README.md)
+includes its GPU helper, both module runners and strict type configuration.
+Copy that committed fixture into an isolated archive-install directory; no
+private qualification helper or repository-source alias is required.
