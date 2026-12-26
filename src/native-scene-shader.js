@@ -1,7 +1,7 @@
 // Raster lighting intentionally differs from the wavefront path tracer. It makes
 // no claim of global illumination or ray tracing. All colours remain linear until
 // presentation; the generated harbour materials use continuous world-space detail.
-export const nativeSceneShader = /* wgsl */ `
+export const nativeFrameWgsl = /* wgsl */ `
 struct Frame {
   eye: vec4f, right: vec4f, up: vec4f, forward: vec4f,
   settings: vec4f, sun: vec4f,
@@ -9,6 +9,17 @@ struct Frame {
   viewport: vec4f, wakes: array<vec4f, 4>, info: vec4f,
 };
 @group(0) @binding(0) var<uniform> frame: Frame;
+`;
+export const nativeProjectWgsl = /* wgsl */ `
+fn project(p: vec3f) -> vec4f {
+  let d = p - frame.eye.xyz;
+  let z = dot(d, frame.forward.xyz);
+  return vec4f(dot(d, frame.right.xyz) / (frame.settings.x * frame.settings.y),
+    dot(d, frame.up.xyz) / frame.settings.x, (z - 0.08) * 500.0 / 499.92, z);
+}
+`;
+export const nativeSceneShader = /* wgsl */ `
+${nativeFrameWgsl}
 @group(1) @binding(0) var shadowMap: texture_depth_2d;
 @group(1) @binding(1) var shadowSampler: sampler_comparison;
 @group(3) @binding(0) var reflectionMap: texture_2d<f32>;
@@ -24,12 +35,7 @@ struct Surface {
   @location(0) world: vec3f, @location(1) normal: vec3f,
   @location(2) colour: vec3f, @location(3) material: vec3f, @location(4) uv: vec2f,
 };
-fn project(p: vec3f) -> vec4f {
-  let d = p - frame.eye.xyz;
-  let z = dot(d, frame.forward.xyz);
-  return vec4f(dot(d, frame.right.xyz) / (frame.settings.x * frame.settings.y),
-    dot(d, frame.up.xyz) / frame.settings.x, (z - 0.08) * 500.0 / 499.92, z);
-}
+${nativeProjectWgsl}
 fn lightProject(p: vec3f) -> vec4f {
   let d = p - frame.lightOrigin.xyz;
   return vec4f(dot(d, frame.lightRight.xyz) / 34.0,

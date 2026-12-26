@@ -10,3 +10,4 @@
 - [TDR 0009: Frame viewport qualification](tdr-0009-frame-viewport-qualification.md)
 
 - [TDR 0010: Native raster completion verification](tdr-0010-native-raster-completion.md)
+- [TDR 0011: Native world-panel qualification](tdr-0011-native-world-panels.md)

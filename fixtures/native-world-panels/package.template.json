@@ -1,0 +1,1 @@
+{"name":"independent-native-world-panel-consumer","private":true,"type":"module","dependencies":{"@plasius/gpu-renderer":"file:./adapter.tgz"},"devDependencies":{"esbuild":"0.28.2","playwright-core":"1.66.1"}}

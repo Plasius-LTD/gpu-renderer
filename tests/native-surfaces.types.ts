@@ -2,6 +2,7 @@ import {
   createNativeSceneRenderer,
   type NativeSceneFrame,
   type NativeSurfaceMaterial,
+  type NativeWorldPanel,
 } from "../src/index.js";
 declare const canvas: HTMLCanvasElement;
 const material: NativeSurfaceMaterial = {
@@ -40,3 +41,19 @@ frame.surfaces = [{ firstVertex: 0, vertexCount: 3 }];
 
 import { validateNativeSurfaceMaterials } from '../src/index.js';
 validateNativeSurfaceMaterials([material]);
+
+const worldPanel: NativeWorldPanel = {
+  id: 'caption', anchor: [0, 2, 0], size: [1, .5], anchorUv: [.5, 1],
+  opacity: .8, depth: 'scene', imageRevision: 0,
+  image: { width: 3, height: 5, data: new Uint8ClampedArray(60) },
+};
+const withPanels = await createNativeSceneRenderer({ canvas, worldPanels: true });
+const panelFrame: NativeSceneFrame = { vertices: new Float32Array(), camera: frame.camera, worldPanels: [worldPanel] };
+const panelSnapshot = await withPanels.renderAsync(panelFrame);
+const activePanels: number | undefined = panelSnapshot.worldPanels?.active;
+void activePanels;
+// @ts-expect-error world panels have physical anchors, not screen labels.
+const badDepth: NativeWorldPanel = { ...worldPanel, depth: 'screen' };
+// @ts-expect-error constructor admission is an explicit boolean.
+void createNativeSceneRenderer({ canvas, worldPanels: 'yes' });
+void badDepth;

@@ -1711,6 +1711,21 @@ export interface NativeSceneFrame {
   water?: boolean;
   waterLevel?: number;
   wakes?: [number, number, number][];
+  /** Complete active world-panel snapshot; omitted clears enabled panels. */
+  worldPanels?: readonly NativeWorldPanel[];
+}
+export interface NativeWorldPanel {
+  readonly id: string;
+  readonly anchor: readonly [number, number, number];
+  readonly size: readonly [number, number];
+  /** Normalized image point attached to anchor; defaults to the centre. */
+  readonly anchorUv?: readonly [number, number];
+  readonly opacity?: number;
+  readonly depth?: "scene" | "overlay";
+  /** Monotonic while this id remains active; unchanged revisions reuse pixels. */
+  readonly imageRevision: number;
+  /** Straight-alpha display-colour RGBA8, integer dimensions1..1024, <=16 MiB total. */
+  readonly image: NativeSurfaceImage;
 }
 export interface NativeSceneSnapshot {
   backend: "webgpu-raster";
@@ -1721,6 +1736,7 @@ export interface NativeSceneSnapshot {
   samples: number;
   width: number;
   height: number;
+  worldPanels?: { active: number; textureBytes: number; uploads: number };
 }
 export function createNativeSceneRenderer(options: {
   canvas: HTMLCanvasElement;
@@ -1728,6 +1744,8 @@ export function createNativeSceneRenderer(options: {
   maxVertices?: number;
   /** At most 16 materials, 64 MiB decoded RGBA8 total; maps are power-of-two, up to 2048. */
   materials?: NativeSurfaceMaterial[];
+  /** Explicit opt-in to the lazily initialized native world-panel pass. */
+  worldPanels?: boolean;
   onUnavailable?: (message: string) => void;
 }): Promise<{
   render(frame: NativeSceneFrame): NativeSceneSnapshot;
