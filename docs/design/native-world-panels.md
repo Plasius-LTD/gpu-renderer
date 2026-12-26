@@ -41,3 +41,7 @@ The self-contained [installed consumer fixture](../../fixtures/native-world-pane
 includes its GPU helper, both module runners and strict type configuration.
 Copy that committed fixture into an isolated archive-install directory; no
 private qualification helper or repository-source alias is required.
+
+Capture panel-array length once, validate that snapshot against the16-panel
+ceiling and dense own keys, then use it for projection allocation. A producer
+proxy cannot change the count between admission and allocation.
