@@ -183,6 +183,24 @@ All factories are exported from `@plasius/gpu-renderer`. Keep the import and GPU
 initialization inside the route that needs them. The host owns loading/error UI,
 visibility policy, accessible controls, and disposal when leaving the view.
 
+### Native world panels (unreleased source)
+
+The optional constructor `worldPanels: true` enables a lazily initialized native
+interface pass. Submit a complete `worldPanels` array with each scene frame for
+physical camera-facing captions, identity tags, panels and icons. The path uses
+the scene camera/depth and true alpha; explicit overlay-depth icons retain world
+size/placement while drawing over scenery. Existing default frames are unchanged.
+This source API is pending release/registry qualification and is absent in0.2.70.
+
+Images use decoded straight-alpha display RGBA8, up to16 active panels/16 MiB,
+with integer dimensions1..1024. Changed revisions update textures; unchanged
+ones reuse them. Omitted panels release prior images. The host owns approved
+text, fonts/layout, full accessibility, caption playback/expiry, visibility,
+picking and theme. No model-unlit interpretation or capability is introduced.
+See the [design](docs/design/native-world-panels.md) and
+[ADR0056](docs/adrs/adr-0056-native-world-panels.md). Native browser pixels are
+qualified separately from phone/frame-pacing and hosted-game admission.
+
 ## Progressive rendering
 
 Set `progressive: true` when creating the wavefront renderer. Its creation-time

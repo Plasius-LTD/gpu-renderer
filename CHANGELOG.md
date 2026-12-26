@@ -11,6 +11,11 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+- Add opt-in native world panels with physical camera-facing anchors, true alpha,
+  scene/overlay depth, bounded changing textures and lifecycle disposal (#326).
+- Resolve only the existing development minimatch copy to compatible11.0.10,
+  retaining cross-caller cache isolation and build/coverage glob controls (#326).
+
 - Strengthen tokenless publication with a pinned npm client, an immediate current-main check and isolated OIDC publishing configuration.
 - Resolve the existing development process launcher to compatible patched versions and verify batch-argument boundaries.
 

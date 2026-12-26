@@ -151,6 +151,7 @@ function frameUniforms(frame, width, height, reflected = false) {
 
 /** Native raster surfaces. The caller owns simulation, animation and scheduling. */
 export async function createNativeSceneRenderer(options = {}) {
+  if (options.worldPanels !== undefined && typeof options.worldPanels !== "boolean") throw new TypeError("Invalid native world panels option.");
   const maxVertices = options.maxVertices ?? 300_000;
   const materials = options.materials ?? [];
   validateNativeMaterials(materials);
@@ -163,6 +164,7 @@ export async function createNativeSceneRenderer(options = {}) {
     throw new Error("maxVertices must be an integer between 3 and 600000.");
   }
   let base;
+  let worldPanelPass;
   let destroyed = false;
   let available = true;
   let targets = null;
@@ -195,6 +197,7 @@ export async function createNativeSceneRenderer(options = {}) {
         cleanupError ??= error;
       }
     };
+    attempt(() => worldPanelPass?.destroy());
     attempt(() => base?.destroy());
     for (const resource of owned) attempt(() => resource.destroy());
     owned.clear();
@@ -212,6 +215,7 @@ export async function createNativeSceneRenderer(options = {}) {
     device.lost?.then(() => {
       const notify = !destroyed;
       available = false;
+      try { worldPanelPass?.destroy(); } catch { /* Lost-device cleanup cannot expose producer errors. */ }
       pendingCompletion?.(new Error("WebGPU device was lost."));
       if (notify) {
         try {
@@ -482,6 +486,11 @@ export async function createNativeSceneRenderer(options = {}) {
       [uniformLayout],
     );
 
+    if (options.worldPanels === true) {
+      const { createNativeWorldPanels } = await import("./native-world-panels.js");
+      worldPanelPass = await createNativeWorldPanels({ device, format, uniformLayout, own, release });
+    }
+
     function ensureTargets() {
       const limit = Math.min(device.limits.maxTextureDimension2D, 3840);
       const requestedWidth = Math.max(1, Number(base.canvas.width) || 1);
@@ -640,6 +649,7 @@ export async function createNativeSceneRenderer(options = {}) {
         pass.draw(3);
       }
       drawGeometry(pass, surfacePipeline, mainGroup);
+      worldPanelPass?.draw(pass, mainGroup);
       pass.end();
     }
 
@@ -657,8 +667,17 @@ export async function createNativeSceneRenderer(options = {}) {
       samples: 4,
       width: targets?.width ?? 0,
       height: targets?.height ?? 0,
+      ...(worldPanelPass ? { worldPanels: worldPanelPass.snapshot() } : {}),
     });
-    const submit = (validatedFrame) => {
+    const prepare = (input) => {
+      const validatedFrame = validateFrame(input, maxVertices, materialCount);
+      if (!worldPanelPass && validatedFrame.worldPanels !== undefined && (!Array.isArray(validatedFrame.worldPanels) || validatedFrame.worldPanels.length)) throw new Error("World panels are not enabled.");
+      const panels = worldPanelPass?.prepare(validatedFrame.worldPanels, validatedFrame.camera);
+      if (panels) validatedFrame.camera = panels.camera;
+      delete validatedFrame.worldPanels;
+      return { validatedFrame, panels };
+    };
+    const submit = (validatedFrame, panels) => {
       pendingFrame = validatedFrame;
       const data = pendingFrame.vertices;
       ensureTargets();
@@ -703,6 +722,7 @@ export async function createNativeSceneRenderer(options = {}) {
           true,
         ),
       );
+      if (panels) worldPanelPass.commit(panels);
       base.renderOnce(pendingFrame.time * 1000);
       submittedFrames++;
       return getSnapshot();
@@ -718,7 +738,10 @@ export async function createNativeSceneRenderer(options = {}) {
     return {
       render(input) {
         assertReady();
-        return submit(validateFrame(input, maxVertices, materialCount));
+        const { validatedFrame, panels } = prepare(input);
+        if (!worldPanelPass) return submit(validatedFrame, panels);
+        try { return submit(validatedFrame, panels); }
+        catch { terminate();throw new Error("Native world panel rendering failed."); }
       },
       async renderAsync(input, { signal, timeoutMs = 5000 } = {}) {
         if (!Number.isInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 60000)
@@ -737,10 +760,10 @@ export async function createNativeSceneRenderer(options = {}) {
         if (typeof device.queue.onSubmittedWorkDone !== "function")
           throw new Error("Native GPU completion is unavailable.");
         assertReady();
-        const validatedFrame = validateFrame(input, maxVertices, materialCount);
+        const { validatedFrame, panels } = prepare(input);
         let snapshot;
         try {
-          snapshot = submit(validatedFrame);
+          snapshot = submit(validatedFrame, panels);
         } catch {
           terminate();
           throw new Error("Native GPU submission failed.");
