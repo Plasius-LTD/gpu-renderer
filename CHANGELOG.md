@@ -11,6 +11,20 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+- **Added**
+  - (placeholder)
+
+- **Changed**
+  - (placeholder)
+
+- **Fixed**
+  - (placeholder)
+
+- **Security**
+  - (placeholder)
+
+## [0.3.0] - 2026-12-26
+
 - Capture native world-panel snapshot cardinality once before allocation so changing producer metadata cannot alter the validated count.
 
 - Add opt-in native world panels with physical camera-facing anchors, true alpha,
@@ -1588,3 +1602,4 @@ All notable changes to this project will be documented in this file.
 [0.2.68]: https://github.com/Plasius-LTD/gpu-renderer/releases/tag/v0.2.68
 [0.2.69]: https://github.com/Plasius-LTD/gpu-renderer/releases/tag/v0.2.69
 [0.2.70]: https://github.com/Plasius-LTD/gpu-renderer/releases/tag/v0.2.70
+[0.3.0]: https://github.com/Plasius-LTD/gpu-renderer/releases/tag/v0.3.0
