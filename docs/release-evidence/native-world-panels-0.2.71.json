@@ -1,0 +1,185 @@
+{
+  "package": "@plasius/gpu-renderer",
+  "version": "0.2.71",
+  "source": "85727594ac7619b5a08bd98ca3867edea6dc9c1f",
+  "mainCi": 51918363030,
+  "publishRun": 51918533064,
+  "productionDeploymentIds": [
+    8858402631
+  ],
+  "artifacts": [
+    {
+      "id": 17900298105,
+      "name": "plasius-gpu-renderer-0.2.71.tgz",
+      "digest": "sha256:811f17c3dd4e8b57f81709e28a13132ba891cad3406f5819636b5ef0776451fa"
+    },
+    {
+      "id": 17900990815,
+      "name": "sbom.cdx.json",
+      "digest": "sha256:b111356b1e3aabb281adfa5d22166511516910965a5ddf954efd70b8b389cb96"
+    }
+  ],
+  "archiveSha256": "811f17c3dd4e8b57f81709e28a13132ba891cad3406f5819636b5ef0776451fa",
+  "packedFiles": 78,
+  "registryBytesMatchPipeline": true,
+  "integrity": "sha512-7ZRECSkfszBh9JzTTxAnMRMJVpNtwiK1dXdyoNQebyAuhTuRz6kHEmwl9m7Ha6Opb9auYkM3uVlrXDhXvSH/Cg==",
+  "sbomComponents": 13,
+  "signedSourceWorkflowProvenance": "passed by npm audit signatures plus decoded source/ref/subject checks",
+  "consumers": {
+    "archive": {
+      "cases": 10,
+      "installedBytesMatchArchive": true,
+      "strictEsmCjsTypes": "passed",
+      "auditVulnerabilities": 0,
+      "chromium": {
+        "browser": "chromium",
+        "checks": [
+          "true half-alpha composite",
+          "transparent pixels preserve the world",
+          "opacity multiplies alpha once",
+          "physical size changes with distance",
+          "billboards face the same scene camera",
+          "camera changes reuse the image revision",
+          "bottom anchor extends upward in world space",
+          "world labels obey scene depth",
+          "overlay icons retain world placement over scenery",
+          "omitted snapshot removes prior speech pixels",
+          "removed images release active byte accounting",
+          "repeated speech updates retain bounded active resources",
+          "GPU validation remains clean"
+        ],
+        "passed": 13,
+        "adapter": {
+          "vendor": "apple",
+          "architecture": "metal-3",
+          "fallback": false
+        },
+        "backend": "webgpu-raster",
+        "readbackOnlyInstrumentation": true,
+        "fixtureOnly": true,
+        "framePacingQualified": false,
+        "phoneQualified": false,
+        "externalRequests": 0,
+        "bundledBytes": 224609
+      },
+      "webkit": {
+        "browser": "webkit",
+        "checks": [
+          "true half-alpha composite",
+          "transparent pixels preserve the world",
+          "opacity multiplies alpha once",
+          "physical size changes with distance",
+          "billboards face the same scene camera",
+          "camera changes reuse the image revision",
+          "bottom anchor extends upward in world space",
+          "world labels obey scene depth",
+          "overlay icons retain world placement over scenery",
+          "omitted snapshot removes prior speech pixels",
+          "removed images release active byte accounting",
+          "repeated speech updates retain bounded active resources",
+          "GPU validation remains clean"
+        ],
+        "passed": 13,
+        "adapter": {
+          "vendor": "apple",
+          "architecture": "apple",
+          "fallback": false
+        },
+        "backend": "webgpu-raster",
+        "readbackOnlyInstrumentation": true,
+        "fixtureOnly": true,
+        "framePacingQualified": false,
+        "phoneQualified": false,
+        "externalRequests": 0,
+        "bundledBytes": 224609
+      }
+    },
+    "registry": {
+      "cases": 10,
+      "installedBytesMatchArchive": true,
+      "strictEsmCjsTypes": "passed",
+      "auditVulnerabilities": 0,
+      "chromium": {
+        "browser": "chromium",
+        "checks": [
+          "true half-alpha composite",
+          "transparent pixels preserve the world",
+          "opacity multiplies alpha once",
+          "physical size changes with distance",
+          "billboards face the same scene camera",
+          "camera changes reuse the image revision",
+          "bottom anchor extends upward in world space",
+          "world labels obey scene depth",
+          "overlay icons retain world placement over scenery",
+          "omitted snapshot removes prior speech pixels",
+          "removed images release active byte accounting",
+          "repeated speech updates retain bounded active resources",
+          "GPU validation remains clean"
+        ],
+        "passed": 13,
+        "adapter": {
+          "vendor": "apple",
+          "architecture": "metal-3",
+          "fallback": false
+        },
+        "backend": "webgpu-raster",
+        "readbackOnlyInstrumentation": true,
+        "fixtureOnly": true,
+        "framePacingQualified": false,
+        "phoneQualified": false,
+        "externalRequests": 0,
+        "bundledBytes": 224609
+      },
+      "webkit": {
+        "browser": "webkit",
+        "checks": [
+          "true half-alpha composite",
+          "transparent pixels preserve the world",
+          "opacity multiplies alpha once",
+          "physical size changes with distance",
+          "billboards face the same scene camera",
+          "camera changes reuse the image revision",
+          "bottom anchor extends upward in world space",
+          "world labels obey scene depth",
+          "overlay icons retain world placement over scenery",
+          "omitted snapshot removes prior speech pixels",
+          "removed images release active byte accounting",
+          "repeated speech updates retain bounded active resources",
+          "GPU validation remains clean"
+        ],
+        "passed": 13,
+        "adapter": {
+          "vendor": "apple",
+          "architecture": "apple",
+          "fallback": false
+        },
+        "backend": "webgpu-raster",
+        "readbackOnlyInstrumentation": true,
+        "fixtureOnly": true,
+        "framePacingQualified": false,
+        "phoneQualified": false,
+        "externalRequests": 0,
+        "bundledBytes": 224609
+      }
+    }
+  },
+  "adopted": false,
+  "liveGameAdmitted": false,
+  "zeroThreeArtifact": {
+    "id": 17900985776,
+    "digest": "sha256:fb6919ef94ff03922c9fe74118c8399457ae752fe89f2a8e51aff2a13babc107",
+    "status": "pass",
+    "allChecks": {
+      "source": true,
+      "manifests": true,
+      "locks": true,
+      "declarations": true,
+      "bundles": true,
+      "active-docs": true,
+      "installed": true,
+      "tarball": true,
+      "sbom": true
+    }
+  },
+  "tagDereferencesReleaseSource": true
+}

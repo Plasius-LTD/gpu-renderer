@@ -1,8 +1,8 @@
 # Native world-panel rendering
 
 See [ADR0056](../adrs/adr-0056-native-world-panels.md) for the boundary, inherited
-disabled host rollout and release obligations. This optional path is source
-work pending a qualified release; version0.2.70 does not contain it.
+disabled host rollout and release obligations. This optional path is published and independently qualified in0.2.71;
+version0.2.70 does not contain it.
 
 Each panel contains a neutral ID, world anchor/size, normalized image anchor UV,
 opacity/depth mode, image revision and decoded straight-alpha display RGBA8.
@@ -45,3 +45,31 @@ private qualification helper or repository-source alias is required.
 Capture panel-array length once, validate that snapshot against the16-panel
 ceiling and dense own keys, then use it for projection allocation. A producer
 proxy cannot change the count between admission and allocation.
+
+
+## Published qualification (26 December 2026)
+
+Normal main/cd.yml/production published0.2.71 at
+85727594ac7619b5a08bd98ca3867edea6dc9c1f after exact-main CI51918363030;
+CD51918533064 succeeded. The owner-authenticated current publisher readback
+matched Plasius-LTD/gpu-renderer → cd.yml → production before dispatch.
+The sealed78-file archive, SBOM and zero-Three evidence were independently
+downloaded and digest-checked. Anonymous registry bytes equal the archive;
+tag/source, integrity, signed provenance and npm signature verification pass.
+Fresh archive and registry installs each pass10 ESM/CJS consumers, strict
+NodeNext .mts/.cts declarations with skipLibCheck:false and audit0. Each also
+passes13 native Chromium and13 native WebKit pixel/depth/alpha/camera/update/
+removal checks on nonfallback Apple GPUs, with zero external requests.
+
+The initial generated0.3.0 preparation failed the unchanged clean type-consumer
+gate because the published gpu-shared optional peer remains in0.2.x. Its PR329
+was closed unmerged and its CD cancelled; it was never published. The additive
+pre1.0 API instead shipped through a fresh normal patch preparation/PR330. No
+peer range, test, quality threshold or workflow was relaxed. All temporary
+reviewed locked-ref runner admissions were removed before unlock/deletion;
+unrelated group settings and main admission were preserved.
+
+See [sanitized evidence](../release-evidence/native-world-panels-0.2.71.json).
+These functional package checks do not qualify physical iPhone rendering/audio,
+frame pacing, application adoption, hosted gameplay or zero incremental cost.
+The consuming family's remote rollout remains disabled.

@@ -11,6 +11,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+- Record the independently verified0.2.71 world-panel publication, actual
+  installed consumers/native GPU checks and remaining host/mobile gates.
+
 - **Added**
   - (placeholder)
 
