@@ -183,14 +183,15 @@ All factories are exported from `@plasius/gpu-renderer`. Keep the import and GPU
 initialization inside the route that needs them. The host owns loading/error UI,
 visibility policy, accessible controls, and disposal when leaving the view.
 
-### Native world panels (unreleased source)
+### Native world panels (0.2.71)
 
 The optional constructor `worldPanels: true` enables a lazily initialized native
 interface pass. Submit a complete `worldPanels` array with each scene frame for
 physical camera-facing captions, identity tags, panels and icons. The path uses
 the scene camera/depth and true alpha; explicit overlay-depth icons retain world
 size/placement while drawing over scenery. Existing default frames are unchanged.
-This source API is pending release/registry qualification and is absent in0.2.70.
+Available in the independently qualified `@plasius/gpu-renderer@0.2.71` registry
+release. Version0.2.70 does not contain this API.
 
 Images use decoded straight-alpha display RGBA8, up to16 active panels/16 MiB,
 with integer dimensions1..1024. Changed revisions update textures; unchanged
@@ -371,3 +372,6 @@ Hosts can call `stop()` immediately after mounting when reduced motion is reques
 ## Tokenless publication
 
 Releases use this repository’s main `cd.yml` workflow and protected production environment with npm Trusted Publishing. The publishing job pins the reviewed npm client, rechecks current main immediately before publication, and isolates empty npm configuration. See the [release guard design](docs/design/tokenless-release-guards.md).
+
+World-panel release qualification and its host limitations are recorded in
+[the0.2.71 evidence](docs/release-evidence/native-world-panels-0.2.71.json).

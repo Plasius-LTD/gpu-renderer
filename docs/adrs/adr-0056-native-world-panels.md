@@ -1,6 +1,6 @@
 # ADR 0056: Bounded native world-interface panels
 
-- Status: Accepted for implementation; publication/adoption pending.
+- Status: Accepted; published and qualified in0.2.71. Host adoption remains separate.
 - Task: gpu-renderer#326; site Story2661 / Feature2637 / Epic2636.
 - Host rollout: registered `hearthward.family-playtest.enabled`, disabled.
 
@@ -67,3 +67,31 @@ Preserve weekly dependency/release ownership. The only dependency prerequisite
 here is compatible minimatch11.0.10 in the existing development range, with a
 first-failing cache-isolation test and full audit0. Required README publisher
 verification and approved main/cd.yml/production publication precede adoption.
+
+
+## Published qualification (26 December 2026)
+
+Normal main/cd.yml/production published0.2.71 at
+85727594ac7619b5a08bd98ca3867edea6dc9c1f after exact-main CI51918363030;
+CD51918533064 succeeded. The owner-authenticated current publisher readback
+matched Plasius-LTD/gpu-renderer → cd.yml → production before dispatch.
+The sealed78-file archive, SBOM and zero-Three evidence were independently
+downloaded and digest-checked. Anonymous registry bytes equal the archive;
+tag/source, integrity, signed provenance and npm signature verification pass.
+Fresh archive and registry installs each pass10 ESM/CJS consumers, strict
+NodeNext .mts/.cts declarations with skipLibCheck:false and audit0. Each also
+passes13 native Chromium and13 native WebKit pixel/depth/alpha/camera/update/
+removal checks on nonfallback Apple GPUs, with zero external requests.
+
+The initial generated0.3.0 preparation failed the unchanged clean type-consumer
+gate because the published gpu-shared optional peer remains in0.2.x. Its PR329
+was closed unmerged and its CD cancelled; it was never published. The additive
+pre1.0 API instead shipped through a fresh normal patch preparation/PR330. No
+peer range, test, quality threshold or workflow was relaxed. All temporary
+reviewed locked-ref runner admissions were removed before unlock/deletion;
+unrelated group settings and main admission were preserved.
+
+See [sanitized evidence](../release-evidence/native-world-panels-0.2.71.json).
+These functional package checks do not qualify physical iPhone rendering/audio,
+frame pacing, application adoption, hosted gameplay or zero incremental cost.
+The consuming family's remote rollout remains disabled.
