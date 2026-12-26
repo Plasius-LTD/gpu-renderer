@@ -11,6 +11,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+- Capture native world-panel snapshot cardinality once before allocation so changing producer metadata cannot alter the validated count.
+
 - Add opt-in native world panels with physical camera-facing anchors, true alpha,
   scene/overlay depth, bounded changing textures and lifecycle disposal (#326).
 - Resolve only the existing development minimatch copy to compatible11.0.10,

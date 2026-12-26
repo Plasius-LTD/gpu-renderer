@@ -31,4 +31,10 @@ module.exports = function qualify(api, format) {
     assert(Array.isArray(api.createDefaultWavefrontSceneObjects()));api.validateNativeSurfaceMaterials([]);
     const f = worldPanelGpu(), renderer = await api.createNativeSceneRenderer(f);try { assert.equal(renderer.render(frame(undefined)).worldPanels, undefined); } finally { renderer.destroy(); }
   });
+  test(format + ' captures native panel snapshot cardinality once', async () => {
+    const f = worldPanelGpu(), renderer = await api.createNativeSceneRenderer({ ...f, worldPanels: true });let reads = 0;
+    const values = new Proxy([panel()], { get(target, key, receiver) { if (key === 'length') { reads++;return 1; }return Reflect.get(target, key, receiver); } });
+    try { assert.equal(renderer.render(frame(values)).worldPanels.active, 1);assert.equal(reads, 1); } finally { renderer.destroy(); }
+  });
+
 };

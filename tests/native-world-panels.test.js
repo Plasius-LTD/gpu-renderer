@@ -128,3 +128,10 @@ test("explicit null panel options are invalid rather than becoming defaults", as
   const f = worldPanelGpu(), renderer = await createNativeSceneRenderer({ ...f, worldPanels: true });
   for (const field of ['opacity', 'depth', 'anchorUv']) { const before = f.calls.length;assert.throws(() => renderer.render(frame([panel({ [field]: null })])), /Invalid native world panels/);assert.equal(f.calls.length, before); }renderer.destroy();
 });
+
+test('captures the panel array count once before allocating its frame projection', async () => {
+  const f = worldPanelGpu(), renderer = await createNativeSceneRenderer({ ...f, worldPanels: true });let reads = 0;
+  const input = new Proxy([panel()], { get(target, key, receiver) { if (key === 'length') { reads++;return 1; }return Reflect.get(target, key, receiver); } });
+  try { assert.equal(renderer.render(frame(input)).worldPanels.active, 1);assert.equal(reads, 1); }
+  finally { renderer.destroy(); }
+});

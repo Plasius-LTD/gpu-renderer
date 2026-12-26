@@ -58,13 +58,14 @@ export async function createNativeWorldPanels({ device, format, uniformLayout, o
         try {
           if (destroyed) throw invalid();
           const values = input === undefined ? [] : input;
-          if (!Array.isArray(values) || values.length > LIMIT || Reflect.ownKeys(values).length !== values.length + 1) throw invalid();
+          const count = Array.isArray(values) ? values.length : NaN;
+          if (!Number.isInteger(count) || count < 0 || count > LIMIT || Reflect.ownKeys(values).length !== count + 1) throw invalid();
           const eye = vector(camera.eye, 3, -1000000, 1000000), target = vector(camera.target, 3, -1000000, 1000000), fov = camera.fov ?? 54;
           if (!number(fov, 10, 120)) throw invalid();
           const forward = target.map((value, index) => value - eye[index]), length = Math.hypot(...forward);
           if (length < .001) throw invalid();
           let total = 0;const ids = new Set();
-          const entries = Array.from({ length: values.length }, (_, index) => {
+          const entries = Array.from({ length: count }, (_, index) => {
             const d = Object.getOwnPropertyDescriptor(values, String(index));if (!d || !("value" in d)) throw invalid();
             const p = record(d.value, ["id", "anchor", "size", "anchorUv", "opacity", "depth", "imageRevision", "image"], ["id", "anchor", "size", "imageRevision", "image"]);
             if (typeof p.id !== "string" || !/^[A-Za-z0-9_.-]{1,64}$/u.test(p.id) || ids.has(p.id) || !Number.isSafeInteger(p.imageRevision) || p.imageRevision < 0) throw invalid();ids.add(p.id);
