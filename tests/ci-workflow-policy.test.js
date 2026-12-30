@@ -7,6 +7,7 @@ const read = (path) =>
   readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 
 const ciWorkflow = read(".github/workflows/ci.yml");
+const metadataWorkflow = read(".github/workflows/ci-release-030-metadata.yml");
 const cdWorkflow = read(".github/workflows/cd.yml");
 const releasePrepareWorkflow = read(".github/workflows/release-prepare.yml");
 const npmConfig = read(".npmrc");
@@ -20,7 +21,7 @@ function assertApprovedRunners(workflow, expected) {
 
 
 test("CI validates trusted repository pushes on explicit self-hosted runners", () => {
-  assert.match(ciWorkflow, /push:\s*\n\s+branches: \["\*\*"\]/u);
+  assert.match(ciWorkflow, /push:\s*\n\s+branches: \["\*\*", "!release\/v0\.3\.0-\*"\]/u);
   assert.doesNotMatch(ciWorkflow, /^\s*(?:pull_request|pull_request_target):/mu);
   assert.doesNotMatch(ciWorkflow, /ubuntu-latest|fromJSON|inputs\./u);
   assertApprovedRunners(ciWorkflow, 3);
@@ -184,4 +185,25 @@ test("release prerelease identity selection remains syntactically executable", (
   )?.[1];
   assert.ok(embeddedScript, "expected the embedded prerelease identity script");
   assert.doesNotThrow(() => new Script(embeddedScript));
+});
+
+test("the one-version hosted metadata route retains every mandatory ordinary CI check", () => {
+  assert.match(metadataWorkflow, /push:\s*\n\s+branches: \["release\/v0\.3\.0-\*"\]/u);
+  assert.doesNotMatch(metadataWorkflow, /^\s*(?:pull_request|pull_request_target|workflow_dispatch|workflow_call):/mu);
+  assert.equal((metadataWorkflow.match(/^ {4}runs-on: ubuntu-24\.04$/gmu) ?? []).length, 3);
+  assert.doesNotMatch(metadataWorkflow, /secrets\.|id-token:|environment: production|fromJSON|inputs\.|cache:.*npm|continue-on-error/u);
+  assert.equal((metadataWorkflow.match(/persist-credentials: false/gu) ?? []).length, 3);
+  assert.equal((metadataWorkflow.match(/needs: trusted_head/gu) ?? []).length, 2);
+  assert.match(metadataWorkflow, /git show refs\/remotes\/origin\/main:scripts\/guard-release-030-metadata\.cjs/u);
+  assert.match(metadataWorkflow, /name: Trusted head admission/u);
+  const ordinary = ciWorkflow.slice(ciWorkflow.indexOf("\n  build-test:"));
+  const metadata = metadataWorkflow.slice(metadataWorkflow.indexOf("\n  build-test:"));
+  const exactRef = "$" + "{{ github.sha }}";
+  const normalized = ordinary
+    .replace(approvedRunner, "    runs-on: ubuntu-24.04")
+    .replace("      - uses: actions/checkout@v5\n\n", "      - uses: actions/checkout@v5\n        with:\n          ref: " + exactRef + "\n          persist-credentials: false\n\n")
+    .replace("      - name: Checkout repository\n        uses: actions/checkout@v5\n", "      - name: Checkout repository\n        uses: actions/checkout@v5\n        with:\n          ref: " + exactRef + "\n          persist-credentials: false\n")
+    .replace("npm ci --no-fund --no-audit --legacy-peer-deps", "npm ci --no-fund --no-audit")
+    .replace(/      - name: Install Codecov CLI[\s\S]*?(?=  # BEGIN PLASIUS PUBLIC ARTIFACT INTEGRITY JOB)/u, "");
+  assert.equal(metadata, normalized, "hosted metadata preserves lint/types/audit/build/tests/coverage/Zero-Three/artifact checks; only optional secret uploader removed and strict install strengthened");
 });

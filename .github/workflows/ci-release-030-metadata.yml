@@ -1,0 +1,165 @@
+name: Renderer 0.3.0 metadata CI
+
+on:
+  push:
+    branches: ["release/v0.3.0-*"]
+permissions:
+  actions: read
+  contents: read
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  trusted_head:
+    name: Trusted head admission
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout immutable release head
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Enforce exact metadata-only release admission from protected main
+        run: |
+          set -euo pipefail
+          git fetch origin refs/heads/main:refs/remotes/origin/main --no-tags
+          git show refs/remotes/origin/main:scripts/guard-release-030-metadata.cjs > "${RUNNER_TEMP}/guard-release-030-metadata.cjs"
+          node "${RUNNER_TEMP}/guard-release-030-metadata.cjs"
+
+  build-test:
+    needs: trusted_head
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: '.nvmrc'
+          package-manager-cache: false
+
+      - name: Enforce permanent Zero-Three install admission
+        run: npm run zero-three:source
+
+      - name: Install deps
+        run: npm ci --no-fund --no-audit
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Security audit (runtime deps)
+        run: npm run audit:npm
+
+      - name: Build
+        run: npm run build --if-present
+
+      - name: Install verified jq for workflow regression tests
+        run: |
+          set -euo pipefail
+          JQ_DIR="$(mktemp -d "${RUNNER_TEMP}/jq-tests.XXXXXX")"
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-linux-amd64 \
+            --output "${JQ_DIR}/jq"
+          printf '%s  %s\n' b1c22172dd303f3be49e935aa56aa48a8b7a46e0bc838b4997d3bb451495870f "${JQ_DIR}/jq" | sha256sum --check --strict -
+          chmod 700 "${JQ_DIR}/jq"
+          "${JQ_DIR}/jq" --version
+          echo "${JQ_DIR}" >> "$GITHUB_PATH"
+
+      - name: Test with coverage
+        run: |
+          set -euo pipefail
+
+          if node -e "const s=(require('./package.json').scripts||{})['test:coverage']||''; process.exit(s.includes('vitest') ? 0 : 1)"; then
+            npm run test:coverage -- --coverage.reporter=lcov --coverage.reporter=text-summary
+          elif node -e "const s=(require('./package.json').scripts||{})['test:coverage']||''; process.exit(s ? 0 : 1)"; then
+            npm run test:coverage
+          elif node -e "const s=(require('./package.json').scripts||{}).test||''; process.exit(s.includes('vitest') ? 0 : 1)"; then
+            npm run test -- --coverage --coverage.reporter=lcov --coverage.reporter=text-summary
+          else
+            npm run test -- --coverage
+          fi
+
+      - name: Enforce permanent Zero-Three package evidence
+        run: npm run zero-three
+
+      - name: Retain Zero-Three package evidence
+        uses: actions/upload-artifact@v7
+        with:
+          name: zero-three-evidence-${{ github.sha }}
+          path: release-artifacts/zero-three-evidence.json
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Locate coverage report
+        run: |
+          set -euo pipefail
+          LCOV_FILE="$(find coverage -type f -name lcov.info | head -n 1 || true)"
+          if [ -z "$LCOV_FILE" ]; then
+            echo "No lcov.info found under coverage/."
+            exit 1
+          fi
+          echo "Using coverage report: $LCOV_FILE"
+          echo "LCOV_FILE=$LCOV_FILE" >> "$GITHUB_ENV"
+
+      - name: Enforce line coverage >= 80%
+        run: |
+          set -euo pipefail
+          if [ -z "${LCOV_FILE:-}" ] || [ ! -f "$LCOV_FILE" ]; then
+            echo "Missing coverage report: ${LCOV_FILE:-unset}"
+            exit 1
+          fi
+
+          read -r LF LH <<EOF
+          $(awk -F: '/^LF:/{lf+=$2} /^LH:/{lh+=$2} END{printf "%d %d\n", lf+0, lh+0}' "$LCOV_FILE")
+          EOF
+
+          if [ "$LF" -le 0 ]; then
+            echo "Invalid coverage totals (LF=$LF, LH=$LH)"
+            exit 1
+          fi
+
+          PCT=$(awk -v lh="$LH" -v lf="$LF" 'BEGIN{printf "%.2f", (lh/lf)*100}')
+          echo "Line coverage: ${PCT}% (${LH}/${LF})"
+
+          awk -v pct="$PCT" 'BEGIN{exit(pct >= 80 ? 0 : 1)}' || {
+            echo "Coverage gate failed: ${PCT}% < 80%"
+            exit 1
+          }
+
+  # BEGIN PLASIUS PUBLIC ARTIFACT INTEGRITY JOB
+  public_artifact_integrity:
+    name: Public artifact integrity
+    needs: trusted_head
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Enforce permanent Zero-Three source policy
+        run: npm run zero-three:source
+      - name: Verify permanent Zero-Three negative fixtures
+        run: npm run zero-three:test
+      - name: Verify public artifact integrity
+        run: node ./scripts/verify-public-artifacts.cjs '--package-dir' '.'
+  # END PLASIUS PUBLIC ARTIFACT INTEGRITY JOB
