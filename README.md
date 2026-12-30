@@ -319,13 +319,19 @@ The development guide also describes the source layout. See
 ## Release integrity
 
 CI keeps the administrative contributor registry outside Git and npm package
-artifacts using exact, case-normalised path checks. CI runs only for pushes to
-repository-owned branches in `Public CI - Quarantined` with literal
+artifacts using exact, case-normalised path checks. Ordinary CI runs only for
+pushes to repository-owned branches in `Public CI - Quarantined` with literal
 `[self-hosted, Linux, X64]` labels. The explicit group prevents the Default
 group from accepting matching jobs. See [ADR-0051](docs/adrs/adr-0051-select-quarantine-runner-group.md).
 External fork pull requests trigger no CI execution; a maintainer must review
 and move a contribution to a repository-owned branch to produce required checks.
-Before branch CI starts, an authorised maintainer reviews the exact commit and
+For renderer 0.3.0 release metadata only, the owner approved a temporary
+standard-hosted, no-secrets push workflow. Its trusted head guard admits only
+the exact release-app-created ref, single current protected-main parent and
+version/changelog metadata diff; all mandatory CI checks remain. No other
+source or release takes this route. See [ADR-0058](docs/adrs/adr-0058-one-release-metadata-hosted-exception.md).
+
+Before ordinary quarantined branch CI starts, an authorised maintainer reviews the exact commit and
 locks its repository branch as read-only, enforcing the lock for administrators
 and disabling force pushes, deletion, and fork syncing. After reading back the
 lock and commit SHA, admit only that branch's fully qualified workflow ref for
