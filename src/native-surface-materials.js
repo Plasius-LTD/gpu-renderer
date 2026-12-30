@@ -10,6 +10,17 @@ const defaults = {
 const dimension = (n) =>
   Number.isInteger(n) && n >= 1 && n <= 2048 && (n & (n - 1)) === 0;
 
+// Read scalar alpha fields once and validate the captured values before any
+// asynchronous device acquisition; native opaque layout remains independent.
+export function validateNativeAlpha(material) {
+  const mode = material.alphaMode, factor = material.opacity;
+  const alphaMode = mode === undefined ? "opaque" : mode;
+  const opacity = factor === undefined ? 1 : factor;
+  if (alphaMode !== "opaque" && alphaMode !== "blend") throw new Error("material alphaMode must be opaque or blend.");
+  if (!Number.isFinite(opacity) || opacity < 0 || opacity > 1 || (alphaMode !== "blend" && opacity !== 1)) throw new Error("material opacity must be 0–1 and requires blend alphaMode.");
+  return {alphaMode,opacity};
+}
+
 export function validateNativeMaterials(materials) {
   if (!Array.isArray(materials) || materials.length > 16)
     throw new Error("materials must contain at most 16 entries.");
@@ -24,6 +35,7 @@ export function validateNativeMaterials(materials) {
     ) {
       throw new Error("material normalScale must be between 0 and 4.");
     }
+    validateNativeAlpha(material);
     for (const key of ["clearcoat", "clearcoatRoughness"]) {
       const value = material[key] ?? 0;
       if (!Number.isFinite(value) || value < 0 || value > 1) {

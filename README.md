@@ -202,6 +202,23 @@ See the [design](docs/design/native-world-panels.md) and
 [ADR0056](docs/adrs/adr-0056-native-world-panels.md). Native browser pixels are
 qualified separately from phone/frame-pacing and hosted-game admission.
 
+### Native translucent mesh surfaces (unreleased)
+
+Native surfaces can opt in to ordinary source-over alpha using
+`NativeSurfaceMaterial.alphaMode: "blend"` and `opacity: 0..1`. Texture alpha
+multiplies opacity; the default material still renders opaque exactly as before.
+The native renderer depth-tests sorted blend triangles after opaque scenery,
+does not write transparent depth or opaque shadow depth, and also blends into
+the water reflection target when enabled. Default blend budget: 32,768
+triangles per frame, configurable through `maxTransparentTriangles`.
+
+This is raster alpha, not wavefront transmission, refraction, volumetric
+scattering or an order-independent solution for intersecting/cyclic
+triangles. Existing callers, vertex layout and opaque materials are unchanged.
+See [ADR0057](docs/adrs/adr-0057-native-translucent-surfaces.md) and
+[independent physical consumer fixture](fixtures/native-translucent-surfaces/README.md).
+The candidate is not published; host admission and final performance are separate.
+
 ## Progressive rendering
 
 Set `progressive: true` when creating the wavefront renderer. Its creation-time

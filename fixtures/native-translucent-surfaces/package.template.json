@@ -1,0 +1,1 @@
+{"name":"independent-native-translucent-surface-consumer","private":true,"type":"module","dependencies":{"@plasius/gpu-renderer":"file:./adapter.tgz","@plasius/gpu-renderer-legacy":"npm:@plasius/gpu-renderer@0.2.71"},"devDependencies":{"esbuild":"0.28.2","playwright-core":"1.66.1"}}

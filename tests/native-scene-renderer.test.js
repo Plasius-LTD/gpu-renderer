@@ -69,6 +69,8 @@ function gpuFixture() {
             calls.push(["bind", index, group]);
           },
           setVertexBuffer() {},
+          setIndexBuffer(buffer, format) { calls.push(["index", d.label, buffer.descriptor.label, format]); },
+          drawIndexed(n, instances, first) { calls.push(["draw-indexed", d.label, n, instances, first]); },
           draw(n, instances, first) {
             calls.push(["draw", n, instances, first]);
           },
@@ -685,4 +687,59 @@ test("coating maps are bound in main and reflected draws and released on teardow
     f.calls.filter((c) => c[0] === "texture").length,
     f.calls.filter((c) => c[0] === "destroy" && c[1] === "texture").length,
   );
+});
+
+function alphaGeometry(){
+ const triangle=(z)=>{const copy=new Float32Array(vertices);for(let i=0;i<3;i++)copy[i*12+2]=z;return [...copy];};
+ return {...frame(),vertices:new Float32Array([...triangle(3),...triangle(1),...triangle(0),...triangle(-1)]),texcoords:new Float32Array(24),surfaces:[
+  {firstVertex:0,vertexCount:3,materialIndex:1},
+  {firstVertex:3,vertexCount:3,materialIndex:0},
+  {firstVertex:6,vertexCount:3,materialIndex:2},
+  {firstVertex:9,vertexCount:3,materialIndex:1}
+ ],camera:{eye:[0,0,8],target:[0,0,0]},water:false};
+}
+test("native translucent ranges draw ordered indices after opaque depth and exclude blend from opaque shadow", async()=>{
+ const f=gpuFixture();
+ const renderer=await createNativeSceneRenderer({...f,materials:[{}, {alphaMode:"blend",opacity:.5}, {alphaMode:"blend"}]});
+ const snapshot=renderer.render(alphaGeometry());
+ const blend=f.calls.find(c=>c[0]==="pipeline"&&c[1].label==="native.surface-blend")[1];
+ assert.equal(blend.depthStencil.depthWriteEnabled,false);
+ assert.deepEqual(blend.fragment.targets[0].blend.color,{operation:"add",srcFactor:"src-alpha",dstFactor:"one-minus-src-alpha"});
+ assert.deepEqual(f.calls.find(c=>c[0]==="write"&&c[1]==="native.blend-indices")[3],[9,10,11,6,7,8,0,1,2]);
+ assert.equal(snapshot.translucency.triangles,3);
+ assert.equal(f.calls.filter(c=>c[0]==="draw-indexed"&&c[1]==="native.scene").length,3);
+ assert.equal(f.calls.filter(c=>c[0]==="draw-indexed"&&c[1]==="native.reflection").length,0);
+ const shadowUse=f.calls.findIndex(c=>c[0]==="use"&&c[1]==="native.shadow");
+ assert.deepEqual(f.calls[shadowUse+2],["draw",3,1,3]);
+ renderer.render({...alphaGeometry(),camera:{eye:[0,0,-8],target:[0,0,0]},water:true});
+ const writes=f.calls.filter(c=>c[0]==="write"&&c[1]==="native.blend-indices");
+ assert.deepEqual(writes.at(-1)[3],[0,1,2,6,7,8,9,10,11]);
+ assert(f.calls.some(c=>c[0]==="draw-indexed"&&c[1]==="native.reflection"));
+ renderer.destroy();
+});
+test("opaque callers allocate no blend pipeline/index resources and overflow rejects before writes",async()=>{
+ const f=gpuFixture(),renderer=await createNativeSceneRenderer(f);
+ renderer.render(frame());
+ assert.equal(renderer.getSnapshot().translucency,undefined);
+ assert(!f.calls.some(c=>c[0]==="pipeline"&&c[1].label.includes("blend")));
+ renderer.destroy();
+ const g=gpuFixture(),limited=await createNativeSceneRenderer({...g,materials:[{}, {alphaMode:"blend"}, {alphaMode:"blend"}],maxTransparentTriangles:2});
+ const before=g.calls.length;
+ assert.throws(()=>limited.render(alphaGeometry()),/transparent triangle budget/i);
+ assert.equal(g.calls.length,before);
+ limited.destroy();
+});
+
+test("translucent alpha and range metadata are captured before device wait and index submission",async()=>{
+ const f=gpuFixture(), material={alphaMode:"blend",opacity:.4};
+ const request=f.navigator.gpu.requestAdapter;
+ f.navigator.gpu.requestAdapter=async()=>{material.opacity=2;return request();};
+ const renderer=await createNativeSceneRenderer({...f,materials:[{}, material, {alphaMode:"blend"}]});
+ const parameter=f.calls.find(c=>c[0]==="write"&&c[1]==="native.blend-parameters");
+ assert(Math.abs(parameter[3][0]-.4)<1e-6);
+ const input=alphaGeometry();let reads=0;
+ Object.defineProperty(input.surfaces[0],"vertexCount",{get(){return ++reads===1?3:3000000;}});
+ assert.equal(renderer.render(input).translucency.triangles,3);
+ assert.equal(reads,1);
+ renderer.destroy();
 });

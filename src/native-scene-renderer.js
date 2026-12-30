@@ -1,7 +1,9 @@
 import { createGpuRenderer } from "./renderer-webgpu-runtime.js";
+import { planNativeTranslucency } from "./native-translucent-surfaces.js";
 import { nativeSceneShader } from "./native-scene-shader.js";
 import {
   validateNativeMaterials,
+  validateNativeAlpha,
   createNativeMaterialTextures,
 } from "./native-surface-materials.js";
 
@@ -21,8 +23,9 @@ const unit = (a) => {
 const finiteVector = (a) =>
   Array.isArray(a) && a.length === 3 && a.every(Number.isFinite);
 
-function validateFrame(frame, maxVertices, materialCount) {
-  const { vertices, camera, time = 0 } = frame ?? {};
+function validateFrame(frame, maxVertices, materialCount, captureBlendRanges = false) {
+  const { vertices, camera: inputCamera, time = 0, texcoords, surfaces } = frame ?? {};
+  const camera = captureBlendRanges && inputCamera ? {eye:Array.isArray(inputCamera.eye)?[...inputCamera.eye]:inputCamera.eye,target:Array.isArray(inputCamera.target)?[...inputCamera.target]:inputCamera.target,fov:inputCamera.fov} : inputCamera;
   if (
     !(vertices instanceof Float32Array) ||
     vertices.length % (STRIDE * 3) !== 0 ||
@@ -62,47 +65,52 @@ function validateFrame(frame, maxVertices, materialCount) {
   }
   const count = vertices.length / STRIDE;
   if (
-    frame.texcoords !== undefined &&
-    (!(frame.texcoords instanceof Float32Array) ||
-      frame.texcoords.length !== count * 2 ||
-      !frame.texcoords.every(Number.isFinite))
+    texcoords !== undefined &&
+    (!(texcoords instanceof Float32Array) ||
+      texcoords.length !== count * 2 ||
+      !texcoords.every(Number.isFinite))
   ) {
     throw new Error(
       "texcoords must contain two finite coordinates per vertex.",
     );
   }
-  if (frame.surfaces !== undefined) {
+  const capturedRanges = captureBlendRanges ? [] : null;
+  if (surfaces !== undefined) {
+    const surfaceCount = surfaces?.length;
     if (
-      !Array.isArray(frame.surfaces) ||
-      frame.surfaces.length > 256 ||
-      !frame.texcoords
+      !Array.isArray(surfaces) ||
+      !Number.isInteger(surfaceCount) || surfaceCount < 0 || surfaceCount > 256 ||
+      !texcoords
     ) {
       throw new Error(
         "surfaces require texcoords and at most 256 contiguous draw ranges.",
       );
     }
     let end = 0;
-    for (const range of frame.surfaces) {
+    for (let i=0;i<surfaceCount;i++) {
+      const range=surfaces[i];
+      if (!range) throw new Error("surface ranges must cover triangles in order and reference a valid material.");
+      const {firstVertex,vertexCount,materialIndex} = range;
       if (
-        !range ||
-        range.firstVertex !== end ||
-        !Number.isInteger(range.vertexCount) ||
-        range.vertexCount <= 0 ||
-        range.vertexCount % 3 !== 0 ||
-        !Number.isInteger(range.materialIndex) ||
-        range.materialIndex < 0 ||
-        range.materialIndex >= materialCount
+        firstVertex !== end ||
+        !Number.isInteger(vertexCount) ||
+        vertexCount <= 0 ||
+        vertexCount % 3 !== 0 ||
+        !Number.isInteger(materialIndex) ||
+        materialIndex < 0 ||
+        materialIndex >= materialCount
       ) {
         throw new Error(
           "surface ranges must cover triangles in order and reference a valid material.",
         );
       }
-      end += range.vertexCount;
+      end += vertexCount;
+      if (capturedRanges) capturedRanges.push({firstVertex,vertexCount,materialIndex});
     }
     if (end !== count)
       throw new Error("surface ranges must cover every vertex exactly once.");
   }
-  return { ...frame, time };
+  return { ...frame, vertices, camera, time, texcoords, surfaces: capturedRanges && surfaces !== undefined ? capturedRanges : surfaces };
 }
 
 function frameUniforms(frame, width, height, reflected = false) {
@@ -156,6 +164,12 @@ export async function createNativeSceneRenderer(options = {}) {
   const materials = options.materials ?? [];
   validateNativeMaterials(materials);
   const materialCount = materials.length;
+  const alphaMaterials = materials.map(validateNativeAlpha);
+  const blendModes = alphaMaterials.map((material) => material.alphaMode === "blend");
+  const hasBlendMaterials = blendModes.some(Boolean);
+  const maxTransparentTriangles = options.maxTransparentTriangles === undefined ? 32768 : options.maxTransparentTriangles;
+  if (!Number.isInteger(maxTransparentTriangles) || maxTransparentTriangles < 1 || maxTransparentTriangles > 200000)
+    throw new RangeError("maxTransparentTriangles must be an integer between 1 and 200000.");
   if (
     !Number.isInteger(maxVertices) ||
     maxVertices < 3 ||
@@ -171,6 +185,8 @@ export async function createNativeSceneRenderer(options = {}) {
   let vertexBuffer = null;
   let uvBuffer = null;
   let vertexCapacity = 0;
+  let blendIndexBuffer = null, reflectionIndexBuffer = null, blendCapacity = 0, reflectionCapacity = 0;
+  let pendingBlend = null;
   let pendingFrame = null;
   let pendingCompletion = null;
   let submittedFrames = 0;
@@ -189,6 +205,7 @@ export async function createNativeSceneRenderer(options = {}) {
     destroyed = true;
     pendingCompletion?.(new Error("Native scene renderer was destroyed."));
     pendingFrame = null;
+    pendingBlend = null;
     let cleanupError;
     const attempt = (cleanup) => {
       try {
@@ -261,8 +278,7 @@ export async function createNativeSceneRenderer(options = {}) {
         { binding: 1, visibility: 2, sampler: { type: "filtering" } },
       ],
     });
-    const materialLayout = device.createBindGroupLayout({
-      entries: [
+    const materialLayoutEntries = [
         ...[0, 1, 2, 5].map((binding) => ({
           binding,
           visibility: 2,
@@ -274,8 +290,10 @@ export async function createNativeSceneRenderer(options = {}) {
           visibility: 2,
           buffer: { type: "uniform", minBindingSize: 16 },
         },
-      ],
-    });
+      ];
+    const materialLayout = device.createBindGroupLayout({entries: materialLayoutEntries});
+    const blendMaterialLayout = hasBlendMaterials ? device.createBindGroupLayout({entries:[...materialLayoutEntries,{binding:6,visibility:2,buffer:{type:"uniform",minBindingSize:16}}]}) : null;
+    const blendGroups = [];
     const materialSampler = device.createSampler({
       addressModeU: "repeat",
       addressModeV: "repeat",
@@ -288,7 +306,7 @@ export async function createNativeSceneRenderer(options = {}) {
       device,
       materials,
       own,
-    ).map((material) => {
+    ).map((material, index) => {
       const params = own(
         device.createBuffer({
           size: 16,
@@ -306,17 +324,20 @@ export async function createNativeSceneRenderer(options = {}) {
           material.clearcoatRoughness,
         ]),
       );
-      return device.createBindGroup({
-        layout: materialLayout,
-        entries: [
+      const entries = [
           { binding: 0, resource: material.baseColor },
           { binding: 1, resource: material.normal },
           { binding: 2, resource: material.orm },
           { binding: 3, resource: materialSampler },
           { binding: 4, resource: { buffer: params } },
           { binding: 5, resource: material.clearcoatMap },
-        ],
-      });
+        ];
+      if (index > 0 && blendModes[index - 1]) {
+        const opacity = own(device.createBuffer({size:16,usage:0x48,label:"native.blend-parameters"}));
+        device.queue.writeBuffer(opacity,0,new Float32Array([alphaMaterials[index - 1].opacity,0,0,0]));
+        blendGroups[index] = device.createBindGroup({layout:blendMaterialLayout,entries:[...entries,{binding:6,resource:{buffer:opacity}}]});
+      }
+      return device.createBindGroup({layout:materialLayout,entries});
     });
     const uniformBuffer = own(
       device.createBuffer({
@@ -382,6 +403,7 @@ export async function createNativeSceneRenderer(options = {}) {
       samples,
       layouts,
       geometry = false,
+      blend = false,
     ) =>
       createPipeline({
         label: `native.${label}`,
@@ -422,14 +444,17 @@ export async function createNativeSceneRenderer(options = {}) {
               fragment: {
                 module,
                 entryPoint: fragment,
-                targets: [{ format: colourFormat }],
+                targets: [{ format: colourFormat, ...(blend ? {blend:{
+                  color:{operation:"add",srcFactor:"src-alpha",dstFactor:"one-minus-src-alpha"},
+                  alpha:{operation:"add",srcFactor:"one",dstFactor:"one-minus-src-alpha"},
+                }} : {}) }],
               },
             }
           : {}),
         primitive: { topology: "triangle-list", cullMode: "none" },
         depthStencil: {
           format: "depth32float",
-          depthWriteEnabled: label !== "sky" && label !== "reflection-sky",
+          depthWriteEnabled: !blend && label !== "sky" && label !== "reflection-sky",
           depthCompare: "less-equal",
         },
         multisample: { count: samples },
@@ -486,6 +511,8 @@ export async function createNativeSceneRenderer(options = {}) {
       [uniformLayout],
     );
 
+    const blendPipeline = hasBlendMaterials ? await pipeline("surface-blend","surfaceVertex","surfaceBlendFragment",format,4,[uniformLayout,shadowLayout,blendMaterialLayout],true,true) : null;
+    const reflectedBlendPipeline = hasBlendMaterials ? await pipeline("reflection-blend","surfaceVertex","reflectionBlendSurface","rgba16float",1,[uniformLayout,shadowLayout,blendMaterialLayout],true,true) : null;
     if (options.worldPanels === true) {
       const { createNativeWorldPanels } = await import("./native-world-panels.js");
       worldPanelPass = await createNativeWorldPanels({ device, format, uniformLayout, own, release });
@@ -586,11 +613,12 @@ export async function createNativeSceneRenderer(options = {}) {
         if (vertexCount > 0) {
           pass.setVertexBuffer(0, vertexBuffer);
           if (p === shadowPipeline) {
-            pass.draw(vertexCount);
+            if (pendingBlend) { for (const range of pendingBlend.opaque) pass.draw(range.vertexCount,1,range.firstVertex); }
+            else pass.draw(vertexCount);
           } else {
             pass.setVertexBuffer(1, uvBuffer);
             if (pendingFrame.surfaces) {
-              for (const range of pendingFrame.surfaces) {
+              for (const range of pendingBlend?.opaque ?? pendingFrame.surfaces) {
                 pass.setBindGroup(2, materialGroups[range.materialIndex + 1]);
                 pass.draw(range.vertexCount, 1, range.firstVertex);
               }
@@ -599,6 +627,19 @@ export async function createNativeSceneRenderer(options = {}) {
               pass.draw(vertexCount);
             }
           }
+        }
+      };
+      const drawBlend = (pass, p, uniforms, plan, buffer) => {
+        if (!plan) return;
+        pass.setPipeline(p);
+        pass.setBindGroup(0,uniforms);
+        pass.setBindGroup(1,shadowGroup);
+        pass.setVertexBuffer(0,vertexBuffer);
+        pass.setVertexBuffer(1,uvBuffer);
+        pass.setIndexBuffer(buffer,"uint32");
+        for (const range of plan.ranges) {
+          pass.setBindGroup(2,blendGroups[range.materialIndex+1]);
+          pass.drawIndexed(range.indexCount,1,range.firstIndex);
         }
       };
       const shadowPass = encoder.beginRenderPass({
@@ -624,6 +665,7 @@ export async function createNativeSceneRenderer(options = {}) {
       reflectedPass.setBindGroup(0, reflectedGroup);
       reflectedPass.draw(3);
       drawGeometry(reflectedPass, reflectedSurfacePipeline, reflectedGroup);
+      drawBlend(reflectedPass,reflectedBlendPipeline,reflectedGroup,pendingBlend?.reflection,reflectionIndexBuffer);
       reflectedPass.end();
       const pass = encoder.beginRenderPass({
         label: "native.scene",
@@ -649,6 +691,7 @@ export async function createNativeSceneRenderer(options = {}) {
         pass.draw(3);
       }
       drawGeometry(pass, surfacePipeline, mainGroup);
+      drawBlend(pass,blendPipeline,mainGroup,pendingBlend?.main,blendIndexBuffer);
       worldPanelPass?.draw(pass, mainGroup);
       pass.end();
     }
@@ -667,18 +710,21 @@ export async function createNativeSceneRenderer(options = {}) {
       samples: 4,
       width: targets?.width ?? 0,
       height: targets?.height ?? 0,
+      ...(pendingBlend ? {translucency:{triangles:pendingBlend.count,drawCalls:pendingBlend.main.ranges.length,reflectionDrawCalls:pendingBlend.reflection?.ranges.length??0,indexBytes:pendingBlend.main.indices.byteLength+(pendingBlend.reflection?.indices.byteLength??0)}} : {}),
       ...(worldPanelPass ? { worldPanels: worldPanelPass.snapshot() } : {}),
     });
     const prepare = (input) => {
-      const validatedFrame = validateFrame(input, maxVertices, materialCount);
+      const validatedFrame = validateFrame(input, maxVertices, materialCount, hasBlendMaterials);
       if (!worldPanelPass && validatedFrame.worldPanels !== undefined && (!Array.isArray(validatedFrame.worldPanels) || validatedFrame.worldPanels.length)) throw new Error("World panels are not enabled.");
+      const blend = hasBlendMaterials ? planNativeTranslucency(validatedFrame,blendModes,maxTransparentTriangles) : null;
       const panels = worldPanelPass?.prepare(validatedFrame.worldPanels, validatedFrame.camera);
       if (panels) validatedFrame.camera = panels.camera;
       delete validatedFrame.worldPanels;
-      return { validatedFrame, panels };
+      return { validatedFrame, panels, blend };
     };
-    const submit = (validatedFrame, panels) => {
+    const submit = (validatedFrame, panels, blend) => {
       pendingFrame = validatedFrame;
+      pendingBlend = blend;
       const data = pendingFrame.vertices;
       ensureTargets();
       if (data.byteLength > vertexCapacity) {
@@ -705,6 +751,20 @@ export async function createNativeSceneRenderer(options = {}) {
       }
       if (pendingFrame.texcoords?.byteLength)
         device.queue.writeBuffer(uvBuffer, 0, pendingFrame.texcoords);
+      const uploadBlendIndices = (plan, reflected) => {
+        if (!plan) return;
+        let buffer = reflected ? reflectionIndexBuffer : blendIndexBuffer;
+        let capacity = reflected ? reflectionCapacity : blendCapacity;
+        if (plan.indices.byteLength > capacity) {
+          if (buffer) release(buffer);
+          capacity = Math.min(maxTransparentTriangles*12, Math.max(12,2**Math.ceil(Math.log2(plan.indices.byteLength))));
+          buffer = own(device.createBuffer({label:reflected?"native.reflection-blend-indices":"native.blend-indices",size:capacity,usage:0x18}));
+          if (reflected) { reflectionIndexBuffer=buffer;reflectionCapacity=capacity; }
+          else { blendIndexBuffer=buffer;blendCapacity=capacity; }
+        }
+        device.queue.writeBuffer(buffer,0,plan.indices);
+      };
+      if (pendingBlend) { uploadBlendIndices(pendingBlend.main,false);uploadBlendIndices(pendingBlend.reflection,true); }
       vertexCount = data.length / STRIDE;
       if (data.byteLength) device.queue.writeBuffer(vertexBuffer, 0, data);
       device.queue.writeBuffer(
@@ -738,10 +798,10 @@ export async function createNativeSceneRenderer(options = {}) {
     return {
       render(input) {
         assertReady();
-        const { validatedFrame, panels } = prepare(input);
-        if (!worldPanelPass) return submit(validatedFrame, panels);
-        try { return submit(validatedFrame, panels); }
-        catch { terminate();throw new Error("Native world panel rendering failed."); }
+        const { validatedFrame, panels, blend } = prepare(input);
+        if (!worldPanelPass && !blend) return submit(validatedFrame, panels, blend);
+        try { return submit(validatedFrame, panels, blend); }
+        catch { terminate();throw new Error(blend ? "Native translucent rendering failed." : "Native world panel rendering failed."); }
       },
       async renderAsync(input, { signal, timeoutMs = 5000 } = {}) {
         if (!Number.isInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 60000)
@@ -760,10 +820,10 @@ export async function createNativeSceneRenderer(options = {}) {
         if (typeof device.queue.onSubmittedWorkDone !== "function")
           throw new Error("Native GPU completion is unavailable.");
         assertReady();
-        const { validatedFrame, panels } = prepare(input);
+        const { validatedFrame, panels, blend } = prepare(input);
         let snapshot;
         try {
-          snapshot = submit(validatedFrame, panels);
+          snapshot = submit(validatedFrame, panels, blend);
         } catch {
           terminate();
           throw new Error("Native GPU submission failed.");
