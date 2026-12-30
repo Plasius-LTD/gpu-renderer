@@ -204,6 +204,11 @@ qualified separately from phone/frame-pacing and hosted-game admission.
 
 ### Native translucent mesh surfaces (unreleased)
 
+The 0.3 renderer requires `@plasius/gpu-shared` 1.11.3 or later within
+the compatible 1.x range. Its optional renderer peer admits both the qualified
+0.2 and 0.3 API families; normal strict npm resolution must succeed without
+forcing peer installation.
+
 Native surfaces can opt in to ordinary source-over alpha using
 `NativeSurfaceMaterial.alphaMode: "blend"` and `opacity: 0..1`. Texture alpha
 multiplies opacity; the default material still renders opaque exactly as before.

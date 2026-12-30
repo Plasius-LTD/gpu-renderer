@@ -55,3 +55,13 @@ reverse camera, front opaque depth, water reflection and the public 0.2.71
 opaque reference. Timing is bounded queue completion, not presented FPS. Final
 consumer adoption and physical Mac mini game performance require separate
 published package and host qualification; do not present candidate as released.
+
+## Release compatibility
+
+Generated 0.3.0 metadata exposed an existing strict-consumer peer mismatch
+with published gpu-shared 1.11.2. The compatibility fix belongs to gpu-shared
+(#227) and was published as 1.11.3, preserving its optional renderer 0.2 peer
+while admitting qualified 0.3. Renderer declares this minimum and locks the
+resolved published graph; do not bypass strict peer installation. Existing
+clean type consumer and independent packed ESM/CJS/types/physical optics
+check the actual 0.3 metadata with released shared.

@@ -11,6 +11,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+- Require published gpu-shared 1.11.3 for renderer 0.3.0 compatibility in a strict installed consumer (#332).
+
 - Add opt-in bounded native translucent mesh alpha, sorted indexed blend passes
   with depth-tested opaque overlap and separately sorted water reflection,
   preserving default opaque ABI and source behavior (#332).
