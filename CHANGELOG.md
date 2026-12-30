@@ -11,6 +11,20 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+- **Added**
+  - (placeholder)
+
+- **Changed**
+  - (placeholder)
+
+- **Fixed**
+  - (placeholder)
+
+- **Security**
+  - (placeholder)
+
+## [0.3.0] - 2026-12-30
+
 - Require published gpu-shared 1.11.3 for renderer 0.3.0 compatibility in a strict installed consumer (#332).
 
 - Add opt-in bounded native translucent mesh alpha, sorted indexed blend passes
@@ -1612,3 +1626,4 @@ All notable changes to this project will be documented in this file.
 [0.2.69]: https://github.com/Plasius-LTD/gpu-renderer/releases/tag/v0.2.69
 [0.2.70]: https://github.com/Plasius-LTD/gpu-renderer/releases/tag/v0.2.70
 [0.2.71]: https://github.com/Plasius-LTD/gpu-renderer/releases/tag/v0.2.71
+[0.3.0]: https://github.com/Plasius-LTD/gpu-renderer/releases/tag/v0.3.0
