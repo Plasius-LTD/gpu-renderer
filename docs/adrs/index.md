@@ -58,3 +58,5 @@
 - [ADR 0055: Cooperative reference frames](adr-0055-cooperative-reference-frames.md)
 
 - [ADR 0057: Bounded translucent native mesh surfaces](adr-0057-native-translucent-surfaces.md)
+
+- [ADR 0058: One-release hosted metadata validation exception](adr-0058-one-release-metadata-hosted-exception.md)
