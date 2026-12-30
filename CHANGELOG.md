@@ -11,6 +11,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+- Add opt-in bounded native translucent mesh alpha, sorted indexed blend passes
+  with depth-tested opaque overlap and separately sorted water reflection,
+  preserving default opaque ABI and source behavior (#332).
+
 - Record the independently verified0.2.71 world-panel publication, actual
   installed consumers/native GPU checks and remaining host/mobile gates.
 

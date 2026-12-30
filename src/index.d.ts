@@ -1685,6 +1685,10 @@ export interface NativeSurfaceImage {
   data: Uint8Array | Uint8ClampedArray;
 }
 export interface NativeSurfaceMaterial {
+  /** Opaque by default, including baseColor alpha. Blend is ordinary raster source-over, not transmission. */
+  alphaMode?: "opaque" | "blend";
+  /** Multiplies baseColor texture alpha in blend mode; default 1. */
+  opacity?: number;
   /** sRGB colour; RGB is multiplied by each vertex's linear base-colour factor. */
   baseColor?: NativeSurfaceImage;
   /** Linear, OpenGL-style tangent-space normal map. */
@@ -1737,11 +1741,15 @@ export interface NativeSceneSnapshot {
   width: number;
   height: number;
   worldPanels?: { active: number; textureBytes: number; uploads: number };
+  /** Present only for a frame carrying bounded blend geometry. */
+  translucency?: { triangles:number; drawCalls:number; reflectionDrawCalls:number; indexBytes:number };
 }
 export function createNativeSceneRenderer(options: {
   canvas: HTMLCanvasElement;
   navigator?: Navigator | { gpu?: GPU };
   maxVertices?: number;
+  /** Maximum blended triangles per frame; defaults to 32768, range 1..200000. */
+  maxTransparentTriangles?: number;
   /** At most 16 materials, 64 MiB decoded RGBA8 total; maps are power-of-two, up to 2048. */
   materials?: NativeSurfaceMaterial[];
   /** Explicit opt-in to the lazily initialized native world-panel pass. */

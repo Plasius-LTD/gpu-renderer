@@ -30,6 +30,7 @@ ${nativeFrameWgsl}
 @group(2) @binding(3) var materialSampler: sampler;
 @group(2) @binding(4) var<uniform> materialParameters: vec4f;
 @group(2) @binding(5) var clearcoatMap: texture_2d<f32>;
+@group(2) @binding(6) var<uniform> blendParameters: vec4f;
 struct Surface {
   @builtin(position) clip: vec4f,
   @location(0) world: vec3f, @location(1) normal: vec3f,
@@ -178,6 +179,13 @@ fn surfaceRadiance(s: Surface, front: bool) -> vec3f {
 @fragment fn surfaceFragment(s: Surface, @builtin(front_facing) front: bool) -> @location(0) vec4f {
   return vec4f(display(surfaceRadiance(s,front)),1);
 }
+fn surfaceAlpha(uv: vec2f) -> f32 {
+  return clamp(textureSample(baseColourMap, materialSampler, uv).a * blendParameters.x, 0.0, 1.0);
+}
+@fragment fn surfaceBlendFragment(s: Surface, @builtin(front_facing) front: bool) -> @location(0) vec4f {
+  let c = display(surfaceRadiance(s,front));
+  return vec4f(c, surfaceAlpha(s.uv));
+}
 fn wave(p: vec2f) -> f32 {
   let t = frame.settings.z;
   return sin(dot(p,vec2f(0.35,0.23))-t*0.85)*0.13
@@ -230,5 +238,11 @@ struct WaterResult { @location(0) colour: vec4f, @builtin(frag_depth) depth: f32
   let radiance = surfaceRadiance(s,front);
   if (s.world.y < frame.viewport.z) { discard; }
   return vec4f(radiance,1);
+}
+@fragment fn reflectionBlendSurface(s: Surface, @builtin(front_facing) front: bool) -> @location(0) vec4f {
+  let radiance = surfaceRadiance(s,front);
+  let alpha = surfaceAlpha(s.uv);
+  if (s.world.y < frame.viewport.z) { discard; }
+  return vec4f(radiance,alpha);
 }
 `;

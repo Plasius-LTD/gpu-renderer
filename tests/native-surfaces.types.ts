@@ -57,3 +57,12 @@ const badDepth: NativeWorldPanel = { ...worldPanel, depth: 'screen' };
 // @ts-expect-error constructor admission is an explicit boolean.
 void createNativeSceneRenderer({ canvas, worldPanels: 'yes' });
 void badDepth;
+
+const translucent: NativeSurfaceMaterial = {alphaMode:"blend",opacity:.5};
+const blendedRenderer = await createNativeSceneRenderer({canvas,materials:[translucent],maxTransparentTriangles:32});
+const blendedSnapshot = blendedRenderer.render(frame);
+const blendIndices: number | undefined = blendedSnapshot.translucency?.indexBytes;
+void blendIndices;
+// @ts-expect-error native material opacity is numeric
+const invalidOpacity: NativeSurfaceMaterial = {alphaMode:"blend",opacity:"half"};
+void invalidOpacity;
