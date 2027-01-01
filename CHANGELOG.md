@@ -10,6 +10,20 @@ All notable changes to this project will be documented in this file.
 - Added unit tests, demo, and ADR documentation.
 
 ## [Unreleased]
+
+- **Added**
+  - (placeholder)
+
+- **Changed**
+  - (placeholder)
+
+- **Fixed**
+  - (placeholder)
+
+- **Security**
+  - (placeholder)
+
+## [0.3.1] - 2027-01-01
 - Track the native directional shadow map around the camera on a stable light-space texel grid, shared with reflections.
 
 - **Added**
@@ -1628,3 +1642,4 @@ All notable changes to this project will be documented in this file.
 [0.2.70]: https://github.com/Plasius-LTD/gpu-renderer/releases/tag/v0.2.70
 [0.2.71]: https://github.com/Plasius-LTD/gpu-renderer/releases/tag/v0.2.71
 [0.3.0]: https://github.com/Plasius-LTD/gpu-renderer/releases/tag/v0.3.0
+[0.3.1]: https://github.com/Plasius-LTD/gpu-renderer/releases/tag/v0.3.1
