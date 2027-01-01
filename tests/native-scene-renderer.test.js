@@ -743,3 +743,33 @@ test("translucent alpha and range metadata are captured before device wait and i
  assert.equal(reads,1);
  renderer.destroy();
 });
+
+test("shadow footprint tracks translated players on the light texel grid, including reflection", async () => {
+  const f = gpuFixture();
+  const renderer = await createNativeSceneRenderer(f);
+  const pitch = 68 / 2048;
+  function draw(eye) {
+    f.calls.length = 0;
+    renderer.render({ ...frame(), camera: { eye, target: [eye[0], eye[1], eye[2]-1] } });
+    const records = f.calls.filter(c => c[0] === "write" && c[2] === 64);
+    assert.equal(records.length, 2);
+    const data = records[0][3];
+    assert.deepEqual(data.slice(24,39), records[1][3].slice(24,39));
+    const origin = data.slice(36,39);
+    const dot = (p, offset) => p.reduce((a,x,i) => a+x*data[offset+i], 0);
+    const offset = eye.map((x,i) => x-origin[i]);
+    for (const axis of [24,28]) {
+      assert.ok(Math.abs(dot(offset,axis)) <= pitch/2 + 0.00002);
+      const pixel = dot(origin,axis)/pitch;
+      assert.ok(Math.abs(pixel-Math.round(pixel)) < 0.001);
+    }
+    assert.ok(Math.abs(dot(offset,32)-45)<0.00002);
+    return origin;
+  }
+  try {
+    assert.deepEqual(draw([0,0,0]),draw([0.001,0,0.001]));
+    draw([75,3,-60]);
+    draw([-72,9,-72]);
+    draw([70,4,70]);
+  } finally { renderer.destroy(); }
+});
