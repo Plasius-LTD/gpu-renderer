@@ -148,7 +148,16 @@ function frameUniforms(frame, width, height, reflected = false) {
   uniforms.set(lightRight, 24);
   uniforms.set(lightUp, 28);
   uniforms.set(lightForward, 32);
-  uniforms.set([sun[0] * 45, sun[1] * 45, sun[2] * 45 + 4], 36);
+  // lightProject spans +/-34 world units. Snap the unreflected camera
+  // in light space so both passes sample exactly the same depth texture.
+  const anchor = frame.camera.eye;
+  const pitch = 68 / SHADOW_SIZE;
+  const project = axis => axis.reduce((sum, value, i) => sum + value * anchor[i], 0);
+  const x = Math.round(project(lightRight) / pitch) * pitch;
+  const y = Math.round(project(lightUp) / pitch) * pitch;
+  const z = project(lightForward) - 45;
+  uniforms.set(lightForward.map((v, i) =>
+    lightRight[i] * x + lightUp[i] * y + v * z), 36);
   uniforms.set([width, height, waterLevel, 0], 40);
   (frame.wakes ?? []).forEach((wake, index) =>
     uniforms.set([...wake, 0], 44 + index * 4),

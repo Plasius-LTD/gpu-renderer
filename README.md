@@ -397,3 +397,11 @@ Releases use this repository’s main `cd.yml` workflow and protected production
 
 World-panel release qualification and its host limitations are recorded in
 [the0.2.71 evidence](docs/release-evidence/native-world-panels-0.2.71.json).
+
+### Directional shadows in moving scenes
+
+The native pass follows the unreflected camera eye. Its 68-unit square
+is snapped to 2048 light-space texels. Depth spans 45 units toward the sun
+and 55 away. Submit nearby opaque casters even outside the eye frustum
+when their shadows can reach a visible receiver. The renderer cannot shadow
+from geometry omitted by the caller. This is a single local map.

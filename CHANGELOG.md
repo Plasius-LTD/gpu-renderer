@@ -10,6 +10,7 @@ All notable changes to this project will be documented in this file.
 - Added unit tests, demo, and ADR documentation.
 
 ## [Unreleased]
+- Track the native directional shadow map around the camera on a stable light-space texel grid, shared with reflections.
 
 - **Added**
   - (placeholder)
