@@ -174,6 +174,7 @@ to the application's performance governor and require device-specific validation
 | --- | --- |
 | `createWavefrontPathTracingComputeRenderer` | Tiled, mesh-BVH path tracing with material transport, environment lighting and optional progressive accumulation |
 | `createNativeSceneRenderer` | Native raster triangles, authored maps, shadows and optional water; `renderAsync` supports bounded GPU completion |
+| `createStreamingSceneRenderer` | Bounded complete world chunk snapshots on the same native raster renderer, protected against stale asynchronous retrieval results |
 | `createGpuRenderer` | Device/canvas setup, clear pass, frame hooks and XR binding for a host-owned pipeline |
 | `createProfessionalAnimatedSceneRenderer` | The validated WebGPU animation scene path with skinned assets and root-motion requirements |
 | `createAnimatedSceneRenderer` | The existing canvas animation-adventure surface |
@@ -405,3 +406,28 @@ is snapped to 2048 light-space texels. Depth spans 45 units toward the sun
 and 55 away. Submit nearby opaque casters even outside the eye frustum
 when their shadows can reach a visible receiver. The renderer cannot shadow
 from geometry omitted by the caller. This is a single local map.
+
+
+### Native world chunk transitions
+
+`createStreamingSceneRenderer({ canvas, maxVertices: 300000, maxChunks: 256 })`
+accepts complete, already-loaded world-space geometry working sets. Supply
+`render({ revision, chunks, camera }, { signal })` with a strictly increasing
+safe integer revision captured by the host when requesting its working set.
+Each chunk has a unique ID, interleaved native triangles, and optionally two
+UV components per vertex and contiguous material ranges referencing a shared
+material table. All chunks in a frame use the same layout. Each material range
+is local to its chunk; the renderer rebases it into the aggregate draw set.
+A new complete set replaces the prior draw set, including an empty set.
+Use `getSnapshot()` to inspect the last submitted revision and chunk IDs;
+`available` indicates whether the renderer can submit further work.
+
+Admission rejects stale revisions, duplicate IDs, invalid geometry, exceeded
+vertex/chunk/range budgets and pre-aborted signals before GPU submission.
+The aggregate upload uses the existing native buffers, shadow/reflection
+passes and material pipelines. This is synchronous submission, not GPU
+completion; abort after submission cannot retract the frame. This first
+streaming slice does not fetch chunks, maintain a GPU chunk cache, predict
+visibility, clip, pick, or claim per-chunk incremental uploads. The caller
+owns retrieval, releasing its discarded arrays and scheduling; use
+`destroy()` for native resource teardown. No new render backend is introduced.

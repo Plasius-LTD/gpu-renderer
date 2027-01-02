@@ -1769,6 +1769,35 @@ export function createNativeSceneRenderer(options: {
   destroy(): void;
 }>;
 
+/** Already-loaded world-space triangles, using the shared native material table. */
+export interface StreamingSceneChunk {
+  readonly id: string;
+  readonly vertices: Float32Array;
+  readonly texcoords?: Float32Array;
+  readonly surfaces?: NativeSceneFrame["surfaces"];
+}
+export type StreamingSceneOptions = Parameters<typeof createNativeSceneRenderer>[0] & {
+  /** Hard maximum complete working-set chunks, default 256, range 1..4096. */
+  maxChunks?: number;
+};
+export interface StreamingSceneFrame extends Omit<NativeSceneFrame, "vertices" | "texcoords" | "surfaces"> {
+  /** Strictly increasing safe integer. Old asynchronous retrieval results must not overwrite newer frames. */
+  revision: number;
+  /** Exact current working set, not a delta. Empty snapshots clear the scene. */
+  chunks: readonly StreamingSceneChunk[];
+}
+export interface StreamingSceneSnapshot extends NativeSceneSnapshot {
+  revision: number | null;
+  chunkIds: readonly string[];
+}
+/** Bounded native chunk transitions. Retrieval, visibility and scheduling are owned by the caller. */
+export function createStreamingSceneRenderer(options: StreamingSceneOptions): Promise<{
+  /** Synchronous GPU submission; abort is checked before submission, not after it. */
+  render(frame: StreamingSceneFrame, control?: { signal?: AbortSignal }): StreamingSceneSnapshot;
+  getSnapshot(): StreamingSceneSnapshot;
+  destroy(): void;
+}>;
+
 export interface RendererHooks {
   /** Advanced multipass encoding replaces the default clear pass and onBeforeEncode. */
   encodeFrame?: (event: {

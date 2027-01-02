@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createNativeSceneRenderer } from "../src/native-scene-renderer.js";
+import { createNativeSceneRenderer, createStreamingSceneRenderer } from "../src/index.js";
 
 function gpuFixture() {
   const calls = [];
@@ -772,4 +772,120 @@ test("shadow footprint tracks translated players on the light texel grid, includ
     draw([-72,9,-72]);
     draw([70,4,70]);
   } finally { renderer.destroy(); }
+});
+
+const streamFrame = (revision, chunks, overrides = {}) => ({
+  ...frame(),
+  vertices: undefined,
+  revision,
+  chunks,
+  ...overrides,
+});
+const chunk = (id, x = 0) => ({
+  id,
+  vertices: vertices.map((value, index) => index % 12 === 0 ? value + x : value),
+});
+
+test("streaming scene traversals replace the exact native draw set and reject stale snapshots", async () => {
+  const f = gpuFixture();
+  const renderer = await createStreamingSceneRenderer({ ...f, maxVertices: 6, maxChunks: 2 });
+  assert.equal(renderer.getSnapshot().revision, null);
+  for (let i = 0; i < 100; i++) {
+    const result = renderer.render(streamFrame(i, [chunk(`tile-${i}`, i), chunk(`tile-${i+1}`, i+1)]));
+    assert.deepEqual(result.chunkIds, [`tile-${i}`, `tile-${i+1}`]);
+    assert.equal(result.vertexCount, 6);
+    assert.equal(result.revision, i);
+    const upload = f.calls.filter(c => c[0] === "write" && c[1] === "native.surface-vertices").at(-1);
+    assert.deepEqual(upload[3], [...chunk("first", i).vertices, ...chunk("second", i+1).vertices]);
+  }
+  const before = f.calls.length;
+  assert.throws(() => renderer.render(streamFrame(99, [chunk("stale")])), /revision/i);
+  assert.equal(f.calls.length, before);
+  const empty = renderer.render(streamFrame(100, []));
+  assert.equal(empty.vertexCount, 0);
+  assert.deepEqual(empty.chunkIds, []);
+  assert.equal(f.calls.filter(c => c[0] === "submit").length, 101);
+  renderer.destroy();
+  renderer.destroy();
+  assert.equal(f.calls.filter(c => c[0] === "device-destroy").length, 1);
+  assert.throws(() => renderer.render(streamFrame(101, [])), /destroyed/i);
+});
+
+test("streaming scene rejects invalid/cancelled snapshots before native GPU upload", async () => {
+  const f = gpuFixture();
+  const renderer = await createStreamingSceneRenderer({ ...f, maxChunks: 2, maxVertices: 6 });
+  renderer.render(streamFrame(0, [chunk("retained")]));
+  const before = f.calls.length;
+  const controller = new AbortController();
+  controller.abort();
+  assert.throws(() => renderer.render(streamFrame(1, [chunk("aborted")]), { signal: controller.signal }), /abort/i);
+  for (const [chunks, error] of [
+    [[chunk("a"), chunk("a")], /duplicate/i],
+    [[chunk("a"), chunk("b"), chunk("c")], /chunks/i],
+    [[{ id: "a", vertices: new Float32Array(108) }], /vertices/i],
+    [[{ id: "", vertices }], /id/i],
+    [[{ id: "a", vertices: new Float32Array(35) }], /triangle/i],
+    [[{ id: "a", vertices: new Float32Array(36).fill(NaN) }], /finite/i],
+    [[{ ...chunk("a"), texcoords: new Float32Array(5) }], /texcoords/i],
+    [[{ ...chunk("a"), texcoords: new Float32Array(6) }, chunk("b")], /layout/i],
+  ]) assert.throws(() => renderer.render(streamFrame(1, chunks)), error);
+  assert.equal(f.calls.length, before);
+  assert.deepEqual(renderer.getSnapshot().chunkIds, ["retained"]);
+  assert.equal(renderer.getSnapshot().revision, 0);
+  assert.equal(renderer.render(streamFrame(1, [chunk("replacement")])).revision, 1);
+  renderer.destroy();
+});
+
+test("streaming native chunk material ranges rebase into the existing GPU material draws", async () => {
+  const f = gpuFixture();
+  const renderer = await createStreamingSceneRenderer({
+    ...f, maxVertices: 6, materials: [{}, {}],
+  });
+  const textured = (id, materialIndex) => ({
+    ...chunk(id),
+    texcoords: new Float32Array([0,0,1,0,0,1]),
+    surfaces: [{ firstVertex: 0, vertexCount: 3, materialIndex }],
+  });
+  const before = f.calls.length;
+  const result = renderer.render(streamFrame(0, [textured("ground", 0), textured("structure", 1)]));
+  assert.equal(result.vertexCount, 6);
+  const draws = f.calls.slice(before).filter(c => c[0] === "draw");
+  assert.equal(draws.filter(c => c[1] === 3 && c[2] === 1 && c[3] === 3).length, 2);
+  const calls = f.calls.length;
+  assert.throws(() => renderer.render(streamFrame(1, [textured("bad", 2)])), /material/i);
+  assert.throws(() => renderer.render(streamFrame(1, [{ ...textured("bad", 0), surfaces: [] }])), /range/i);
+  assert.equal(f.calls.length, calls);
+  renderer.destroy();
+});
+
+test("streaming bounds and loss fail closed without submitting another frame", async () => {
+  const f = gpuFixture();
+  await assert.rejects(createStreamingSceneRenderer({ ...f, maxChunks: 4097 }), /maxChunks/);
+  assert.equal(f.calls.length, 0);
+  const renderer = await createStreamingSceneRenderer({ ...f, maxVertices: 900, materials: [{}] });
+  renderer.render(streamFrame(0, [chunk("first")]));
+  const before = f.calls.length;
+  assert.throws(() => renderer.render(streamFrame(NaN, [])), /revision/);
+  assert.throws(() => renderer.render(streamFrame(1, null)), /chunks/i);
+  assert.throws(() => renderer.render(streamFrame(1, []), { signal: {} }), /AbortSignal/);
+  assert.throws(() => renderer.render(streamFrame(1, [{
+    id: "oversized-ranges", vertices: new Float32Array(257 * 36),
+    texcoords: new Float32Array(257 * 6),
+    surfaces: Array.from({ length: 257 }, (_, i) => ({ firstVertex: i * 3, vertexCount: 3, materialIndex: 0 })),
+  }])), /256/);
+  assert.throws(() => renderer.render(streamFrame(1, [{
+    ...chunk("missing-uv"), surfaces: [{ firstVertex: 0, vertexCount: 3, materialIndex: 0 }],
+  }])), /UVs/);
+  assert.equal(f.calls.length, before);
+  const snapshot = renderer.getSnapshot();
+  snapshot.chunkIds.push("untrusted");
+  assert.deepEqual(renderer.getSnapshot().chunkIds, ["first"]);
+  f.loseDevice();
+  await Promise.resolve();
+  assert.equal(renderer.getSnapshot().available, false);
+  const submitted = f.calls.filter(c => c[0] === "submit").length;
+  assert.throws(() => renderer.render(streamFrame(1, [])), /unavailable/);
+  renderer.destroy();
+  assert.equal(f.calls.filter(c => c[0] === "submit").length, submitted);
+  assert.equal(f.calls.filter(c => c[0] === "device-destroy").length, 1);
 });

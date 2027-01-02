@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Native streaming scene physical WebGPU probe</title>
+<script type="importmap">
+{"imports":{
+  "@plasius/gpu-renderer":"../../dist/index.js",
+  "@plasius/gpu-camera":"../../node_modules/@plasius/gpu-camera/dist/index.js",
+  "@plasius/gpu-shared/feedback-diagnostics":"../../node_modules/@plasius/gpu-shared/dist/feedback-diagnostics.js",
+  "@plasius/schema/feedback-diagnostics-vocabulary":"../../node_modules/@plasius/schema/dist/feedback-diagnostics-vocabulary.js"
+}}
+</script>
+<style>body{margin:0}canvas{display:block;width:320px;height:240px}</style>
+<canvas width="320" height="240"></canvas>
+<script type="module">
+import {createStreamingSceneRenderer} from "@plasius/gpu-renderer";
+const canvas = document.querySelector("canvas");
+const adapter = await navigator.gpu?.requestAdapter();
+if (!adapter || adapter.info.isFallbackAdapter) throw new Error("Physical WebGPU adapter required.");
+const errors = [];
+let device;
+const gpu = {
+  getPreferredCanvasFormat: () => navigator.gpu.getPreferredCanvasFormat(),
+  requestAdapter: async () => ({
+    requestDevice: async options => {
+      device = await adapter.requestDevice(options);
+      device.addEventListener("uncapturederror", e => errors.push(e.error.message));
+      return device;
+    }
+  })
+};
+const renderer = await createStreamingSceneRenderer({canvas,navigator:{gpu},maxChunks:2,maxVertices:6});
+const chunk = (id, x, colour) => ({
+  id, vertices: new Float32Array([[-1,0,0],[1,0,0],[0,2,0]].flatMap(([a,b,c]) => [a+x,b,c,0,0,1,...colour,.6,0,0]))
+});
+const first = chunk("red",0,[1,0,0]);
+const second = chunk("green",0,[0,1,0]);
+const make = (revision,chunks) => ({revision,chunks,camera:{eye:[0,1,4],target:[0,1,0]},water:false,time:0});
+window.streamingProbe = {
+  adapter: {vendor:adapter.info.vendor,architecture:adapter.info.architecture,device:adapter.info.device},
+  async render(revision, colour) {
+    const result = renderer.render(make(revision, colour==="red"?[first]:colour==="green"?[second]:[]));
+    await device.queue.onSubmittedWorkDone();
+    await new Promise(requestAnimationFrame);
+    return result;
+  },
+  async negatives() {
+    const before=renderer.getSnapshot();
+    const controller=new AbortController();controller.abort();
+    let stale=false,aborted=false;
+    try{renderer.render(make(before.revision,[first]));}catch{stale=true;}
+    try{renderer.render(make(before.revision+1,[first]),{signal:controller.signal});}catch{aborted=true;}
+    return {stale,aborted,unchanged:renderer.getSnapshot().submittedFrames===before.submittedFrames};
+  },
+  destroy(){renderer.destroy();return {errors,available:renderer.getSnapshot().available};}
+};
+</script>
+</html>

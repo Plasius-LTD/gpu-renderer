@@ -12,6 +12,7 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 
 - **Added**
+  - Bounded revisioned native world chunk snapshots, with exact replacement, stale/duplicate/cancelled rejection and shared material-range rebasing (#343).
   - (placeholder)
 
 - **Changed**
