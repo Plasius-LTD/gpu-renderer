@@ -1,3 +1,4 @@
+export { createStreamingSceneRenderer } from "./streaming-scene-renderer.js";
 export { createNativeSceneRenderer } from "./native-scene-renderer.js";
 export { createCanonicalWavefrontMeshInputs } from "./canonical-wavefront-meshes.js";
 export {

@@ -66,3 +66,18 @@ void blendIndices;
 // @ts-expect-error native material opacity is numeric
 const invalidOpacity: NativeSurfaceMaterial = {alphaMode:"blend",opacity:"half"};
 void invalidOpacity;
+
+import { createStreamingSceneRenderer, type StreamingSceneFrame } from "../src/index.js";
+const stream = await createStreamingSceneRenderer({ canvas, maxChunks: 2, maxVertices: 6 });
+const chunkFrame: StreamingSceneFrame = {
+  revision: 0, chunks: [{ id: "ground", vertices: new Float32Array(36) }], camera: frame.camera,
+};
+const chunkRevision: number | null = stream.render(chunkFrame, { signal: new AbortController().signal }).revision;
+void chunkRevision;
+// @ts-expect-error incoming snapshots require a numeric revision
+stream.render({ ...chunkFrame, revision: "0" });
+// @ts-expect-error voxel mesh uploads use float vertices
+stream.render({ ...chunkFrame, chunks: [{ id: "ground", vertices: new Uint8Array(36) }] });
+// @ts-expect-error each incoming chunk requires an identity
+stream.render({ ...chunkFrame, chunks: [{ vertices: new Float32Array(36) }] });
+stream.destroy();

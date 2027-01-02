@@ -58,3 +58,5 @@
 - [ADR 0055: Cooperative reference frames](adr-0055-cooperative-reference-frames.md)
 
 - [ADR 0057: Bounded translucent native mesh surfaces](adr-0057-native-translucent-surfaces.md)
+
+- [ADR 0058: Bounded revisioned native scene transitions](adr-0058-native-streaming-chunk-transitions.md)
