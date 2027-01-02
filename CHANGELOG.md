@@ -12,6 +12,20 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 
 - **Added**
+  - (placeholder)
+
+- **Changed**
+  - (placeholder)
+
+- **Fixed**
+  - (placeholder)
+
+- **Security**
+  - (placeholder)
+
+## [0.4.0] - 2027-01-02
+
+- **Added**
   - Bounded revisioned native world chunk snapshots, with exact replacement, stale/duplicate/cancelled rejection and shared material-range rebasing (#343).
   - (placeholder)
 
@@ -1644,3 +1658,4 @@ All notable changes to this project will be documented in this file.
 [0.2.71]: https://github.com/Plasius-LTD/gpu-renderer/releases/tag/v0.2.71
 [0.3.0]: https://github.com/Plasius-LTD/gpu-renderer/releases/tag/v0.3.0
 [0.3.1]: https://github.com/Plasius-LTD/gpu-renderer/releases/tag/v0.3.1
+[0.4.0]: https://github.com/Plasius-LTD/gpu-renderer/releases/tag/v0.4.0
